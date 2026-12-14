@@ -1,0 +1,94 @@
+import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
+import { cn } from '@/lib/utils'
+
+export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={cn('mx-auto w-full max-w-5xl px-5', className)}>{children}</div>
+}
+
+export function ContentBlock({ className, children }: { className?: string; children: React.ReactNode }) {
+  return <div className={cn('flex flex-col gap-4 bg-muted p-6 md:p-8', className)}>{children}</div>
+}
+
+export function SectionHeading({
+  id,
+  title,
+  sub,
+  lead,
+}: {
+  id?: string
+  title: React.ReactNode
+  sub?: string
+  lead?: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-6">
+      <h2
+        id={id}
+        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-8 border-primary pl-3 text-2xl leading-tight font-medium text-primary lg:text-3xl"
+      >
+        {title}
+        {sub && <span className="text-sm font-normal text-foreground">{sub}</span>}
+      </h2>
+      {lead && <p className="leading-relaxed text-pretty">{lead}</p>}
+    </div>
+  )
+}
+
+export function SubHeading({ children }: { children: React.ReactNode }) {
+  return <h3 className="border-b-2 border-primary pb-2 text-xl font-bold md:text-2xl">{children}</h3>
+}
+
+export function MoreButton({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <div className="flex justify-center">
+      <Link
+        href={href}
+        className="relative flex h-10 w-full max-w-80 items-center justify-center bg-secondary px-10 text-sm text-secondary-foreground transition-opacity hover:opacity-80"
+      >
+        {children}
+        <ChevronRight className="absolute right-3 size-4" aria-hidden="true" />
+      </Link>
+    </div>
+  )
+}
+
+export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link href={href} className="inline-flex w-fit items-center gap-1 text-sm text-primary hover:underline">
+      {children}
+      <ChevronRight className="size-4" aria-hidden="true" />
+    </Link>
+  )
+}
+
+export function PageBanner({ en, sub, image }: { en: string; sub?: string; image: string }) {
+  return (
+    <div className="relative h-48 w-full overflow-hidden bg-muted md:h-80 lg:h-[28rem]">
+      <img src={image || '/placeholder.svg'} alt="" className="absolute inset-0 size-full object-cover" />
+      <div className="banner-overlay absolute inset-0" aria-hidden="true" />
+      <div className="relative flex flex-col items-center gap-2 pt-10 text-background md:pt-14">
+        <p className="border-b-2 border-background pb-1 text-3xl font-bold md:text-4xl">{en}</p>
+        {sub && <p className="text-sm font-medium">{sub}</p>}
+      </div>
+    </div>
+  )
+}
+
+export function PageTitle({
+  eyebrow,
+  title,
+  lead,
+}: {
+  eyebrow?: string
+  title: React.ReactNode
+  lead?: React.ReactNode
+}) {
+  return (
+    <header className="flex flex-col items-center gap-6">
+      {eyebrow && <p className="text-sm font-medium text-primary">{eyebrow}</p>}
+      <h1 className="text-center text-2xl leading-snug font-bold text-balance md:text-4xl">{title}</h1>
+      {lead && <p className="max-w-3xl leading-relaxed text-pretty">{lead}</p>}
+    </header>
+  )
+}
