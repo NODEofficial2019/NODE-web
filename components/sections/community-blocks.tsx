@@ -1,12 +1,27 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react'
-import { nodeGroups, nodeSides, type NodeSide } from '@/lib/content'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import {
+  internCohorts,
+  membersSourceUrl,
+  nodeGroups,
+  nodeSides,
+  type NodeMember,
+  type NodeSide,
+} from '@/lib/content'
 import { WellbeingLabSection } from '@/components/sections/insights-block'
-import { MoreButton, SubHeading } from '@/components/site/ui-parts'
+import { MoreButton, SubHeading, TextLink } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
 
 const sideTone: Record<Exclude<NodeSide, 'core'>, { chip: string; text: string }> = {
   economic: { chip: 'bg-secondary text-secondary-foreground', text: 'text-secondary' },
   social: { chip: 'bg-accent text-accent-foreground', text: 'text-accent' },
+}
+
+const internCount = new Set(internCohorts.flatMap((c) => c.names)).size
+
+function groupCount(id: string) {
+  if (id === 'talents') return `${internCount}名`
+  const g = nodeGroups.find((x) => x.id === id)!
+  return id === 'partners' ? `${g.members.length}社・団体` : `${g.members.length}名`
 }
 
 function SideColumn({ side }: { side: 'economic' | 'social' }) {
@@ -19,17 +34,20 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
       <p className="text-lg font-bold">{meta.label}</p>
       <ul className="flex w-full flex-col gap-2">
         {groups.map((g) => (
-          <li
-            key={g.id}
-            className={cn(
-              'flex items-center justify-between gap-3 border bg-background px-4 py-3',
-              side === 'economic' ? 'md:flex-row' : 'md:flex-row-reverse',
-            )}
-          >
-            <a href={`/community#${g.id}`} className="text-sm font-bold hover:text-primary hover:underline">
-              {g.short}
+          <li key={g.id}>
+            <a
+              href={`/community#${g.id}`}
+              className={cn(
+                'flex items-center justify-between gap-3 border bg-background px-4 py-3 transition-colors hover:border-primary',
+                side === 'social' && 'md:flex-row-reverse',
+              )}
+            >
+              <span className={cn('flex flex-col', side === 'economic' ? 'md:items-end' : 'md:items-start')}>
+                <span className="text-sm font-bold">{g.short}</span>
+                <span className="text-xs text-muted-foreground">{groupCount(g.id)}</span>
+              </span>
+              <Arrow className={cn('hidden size-4 shrink-0 md:block', sideTone[side].text)} aria-hidden="true" />
             </a>
-            <Arrow className={cn('hidden size-4 shrink-0 md:block', sideTone[side].text)} aria-hidden="true" />
           </li>
         ))}
       </ul>
@@ -39,7 +57,7 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
 }
 
 export function NodeDiagram() {
-  const core = nodeSides.core
+  const coreCount = nodeGroups.filter((g) => g.side === 'core').reduce((n, g) => n + g.members.length, 0)
   return (
     <figure className="flex flex-col gap-4">
       <div className="flex flex-col gap-8 border bg-muted p-6 md:p-10">
@@ -56,11 +74,15 @@ export function NodeDiagram() {
             <span className="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-bold tracking-widest text-accent [writing-mode:vertical-rl] md:right-4">
               社会価値
             </span>
-            <div className="flex size-44 flex-col items-center justify-center gap-1 rounded-full bg-primary p-5 text-center text-primary-foreground md:size-48">
+            <a
+              href="/community#management"
+              className="flex size-44 flex-col items-center justify-center gap-1 rounded-full bg-primary p-5 text-center text-primary-foreground transition-opacity hover:opacity-90 md:size-48"
+            >
               <span className="text-xs font-bold tracking-widest opacity-80">CORE NODE</span>
-              <span className="text-xl font-bold">{core.label}</span>
+              <span className="text-xl font-bold">コアノード</span>
               <span className="text-xs leading-relaxed text-balance">実践の場を運営し、経済価値と社会価値の両立を担う</span>
-            </div>
+              <span className="mt-1 text-xs font-bold">{`社員 ${coreCount}名`}</span>
+            </a>
           </div>
           <div className="order-3">
             <SideColumn side="social" />
@@ -80,12 +102,43 @@ export function NodeDiagram() {
   )
 }
 
-function MemberList({ members }: { members: { name: string; role: string }[] }) {
+function MemberCard({ member }: { member: NodeMember }) {
+  return (
+    <li className="flex flex-col gap-3">
+      <div className="aspect-[4/5] overflow-hidden bg-muted">
+        {member.photo ? (
+          <img src={member.photo || '/placeholder.svg'} alt={`${member.name}の写真`} className="size-full object-cover" />
+        ) : (
+          <div className="flex size-full items-center justify-center text-3xl font-bold text-muted-foreground" aria-hidden="true">
+            {member.name.charAt(0)}
+          </div>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <p className="font-bold">{member.name}</p>
+        <p className="text-xs leading-relaxed text-primary">{member.role}</p>
+        {member.quote && <p className="text-xs leading-relaxed text-muted-foreground">{`「${member.quote}」`}</p>}
+      </div>
+    </li>
+  )
+}
+
+function MemberGrid({ members, dense = false }: { members: NodeMember[]; dense?: boolean }) {
+  return (
+    <ul className={cn('grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3', dense ? 'lg:grid-cols-5' : 'lg:grid-cols-4')}>
+      {members.map((m) => (
+        <MemberCard key={m.name} member={m} />
+      ))}
+    </ul>
+  )
+}
+
+function MemberList({ members }: { members: NodeMember[] }) {
   return (
     <ul className="flex flex-col border-t">
       {members.map((m) => (
         <li key={m.name} className="flex flex-col gap-1 border-b py-4 sm:flex-row sm:gap-8">
-          <span className="shrink-0 font-bold sm:w-56">{m.name}</span>
+          <span className="shrink-0 font-bold sm:w-72">{m.name}</span>
           <span className="text-sm leading-relaxed text-muted-foreground">{m.role}</span>
         </li>
       ))}
@@ -93,22 +146,27 @@ function MemberList({ members }: { members: { name: string; role: string }[] }) 
   )
 }
 
-function GroupBlock({ id }: { id: string }) {
+function GroupBlock({ id, dense }: { id: string; dense?: boolean }) {
   const g = nodeGroups.find((x) => x.id === id)!
+  const hasPhotos = g.members.some((m) => m.photo)
   return (
-    <div id={g.id} className="flex scroll-mt-24 flex-col gap-4">
-      <h4 className="text-lg font-bold">{g.title}</h4>
+    <div id={g.id} className="flex scroll-mt-24 flex-col gap-5">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <h4 className="text-lg font-bold">{g.title}</h4>
+        <span className="text-xs text-muted-foreground">{groupCount(g.id)}</span>
+      </div>
       <p className="text-sm leading-relaxed">{g.desc}</p>
-      {g.members.length > 0 && <MemberList members={g.members} />}
+      {g.members.length > 0 &&
+        (hasPhotos ? <MemberGrid members={g.members} dense={dense} /> : <MemberList members={g.members} />)}
     </div>
   )
 }
 
-function SideSection({ side, children }: { side: NodeSide; children?: React.ReactNode }) {
+function SideSection({ side, children }: { side: NodeSide; children: React.ReactNode }) {
   const meta = nodeSides[side]
   const chip = side === 'core' ? 'bg-primary text-primary-foreground' : sideTone[side].chip
   return (
-    <section aria-labelledby={`side-${side}`} className="flex flex-col gap-8">
+    <section aria-labelledby={`side-${side}`} className="flex flex-col gap-10">
       <div className="flex flex-col gap-3">
         <span className={cn('w-fit px-2 py-0.5 text-xs font-bold', chip)}>{`${meta.en}｜${meta.role}`}</span>
         <div id={`side-${side}`}>
@@ -116,42 +174,81 @@ function SideSection({ side, children }: { side: NodeSide; children?: React.Reac
         </div>
         <p className="leading-relaxed">{meta.desc}</p>
       </div>
-      {children ??
-        nodeGroups
-          .filter((g) => g.side === side)
-          .map((g) => <GroupBlock key={g.id} id={g.id} />)}
+      {children}
     </section>
   )
 }
 
+function InternCohorts() {
+  return (
+    <ul className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+      {internCohorts.map((c) => (
+        <li key={c.year} className="flex flex-col gap-2 bg-background p-5">
+          <span className="text-xs font-bold text-accent">{`${c.year}年 インターン`}</span>
+          <p className="text-sm leading-loose">{c.names.join('／')}</p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function CommunityContent() {
+  const lab = nodeGroups.find((g) => g.id === 'social-entrepreneurs')!
   return (
     <>
       <section aria-labelledby="structure" className="flex flex-col gap-6">
         <div id="structure">
-          <SubHeading>共感価値経済圏をつくるための組織体制</SubHeading>
+          <SubHeading>全体像 ― 共感価値経済圏をつくるための組織体制</SubHeading>
         </div>
         <p className="leading-relaxed">
-          NODEは、志を共有した仲間が集う場です。社員だけで完結せず、自社の枠組みを越えて多様な立場の人と企業が協働することで、経済価値と社会価値を両立させる実践の場をつくっています。
+          「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。
         </p>
         <NodeDiagram />
+        <div className="flex flex-wrap gap-x-8 gap-y-2">
+          <TextLink href="/purpose/purpose">NODEのパーパスを見る</TextLink>
+          <TextLink href="/approach/how-we-work">この体制で実現する、NODE独自のアプローチ</TextLink>
+        </div>
       </section>
 
-      <SideSection side="core" />
-      <SideSection side="economic" />
+      <SideSection side="core">
+        <GroupBlock id="management" />
+        <GroupBlock id="consultants" dense />
+        <a
+          href={membersSourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-1 text-sm text-primary hover:underline"
+        >
+          メンバーインタビューを読む
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+          <span className="sr-only">（外部サイト・新しいタブで開きます）</span>
+        </a>
+      </SideSection>
+
+      <SideSection side="economic">
+        <GroupBlock id="advisors" />
+        <GroupBlock id="partners" />
+      </SideSection>
+
       <SideSection side="social">
-        <div id="social-entrepreneurs" className="flex scroll-mt-24 flex-col gap-4">
-          <h4 className="text-lg font-bold">社会起業家ネットワーク ― Well-being Lab</h4>
-          <p className="text-sm leading-relaxed">{nodeGroups.find((g) => g.id === 'social-entrepreneurs')!.desc}</p>
+        <div id={lab.id} className="flex scroll-mt-24 flex-col gap-5">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h4 className="text-lg font-bold">{`${lab.title} ― Well-being Lab`}</h4>
+          </div>
+          <p className="text-sm leading-relaxed">{lab.desc}</p>
           <WellbeingLabSection />
+          <MemberGrid members={lab.members} />
         </div>
-        <GroupBlock id="talents" />
+        <div className="flex flex-col gap-5">
+          <GroupBlock id="talents" />
+          <InternCohorts />
+        </div>
       </SideSection>
 
       <div className="flex flex-col items-center gap-4 bg-muted p-6 text-center md:p-10">
-        <p className="text-lg font-bold text-balance">オープンノードとして、ともにゆく仲間を募っています</p>
+        <p className="text-lg font-bold text-balance">共感価値経営を、ともに創る仲間を募っています</p>
         <p className="text-sm leading-relaxed text-pretty">
-          顧問・客員としての参画、共創パートナーとしての協業、社会起業家としての連携など、関わり方はさまざまです。
+          社員としての参画、顧問・客員としての参画、共創パートナーとしての協業、社会起業家としての連携など、関わり方はさまざまです。
         </p>
         <MoreButton href="/contact">参画・協業について相談する</MoreButton>
       </div>
