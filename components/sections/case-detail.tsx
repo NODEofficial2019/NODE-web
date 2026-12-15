@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { cases, domains, focusThemes, type CaseItem } from '@/lib/content'
 import { casesHref } from '@/components/sections/related-cases'
 import { PartyChain } from '@/components/sections/cases-explorer'
@@ -46,6 +47,17 @@ export function CaseDetail({ item }: { item: CaseItem }) {
           <p className="text-sm leading-relaxed">{item.learning}</p>
         </div>
       )}
+
+      <a
+        href={item.sourceUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex w-full max-w-80 items-center justify-between gap-3 self-center bg-foreground px-6 py-4 text-sm font-bold text-background transition-opacity hover:opacity-80"
+      >
+        インタビュー記事の全文を読む
+        <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+        <span className="sr-only">（NODE公式サイトを新しいタブで開く）</span>
+      </a>
 
       <dl className="grid gap-x-8 gap-y-5 border-t pt-8 text-sm sm:grid-cols-2">
         <div className="flex flex-col gap-1">

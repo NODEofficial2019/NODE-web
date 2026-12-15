@@ -85,9 +85,9 @@ export const focusThemes = [
   },
   {
     id: 'cocreation',
-    label: '共創・越境コミュニティ',
+    label: '共創',
     desc: '企業・業界・組織の枠を越え、思いを共有する仲間とともに価値をつくる領域です。',
-    tag: '共創・越境コミュニティ',
+    tag: '共創',
   },
 ] as const
 
@@ -349,11 +349,13 @@ export type CaseItem = {
   approach: string
   outcome: string
   learning: string
+  sourceUrl: string
 }
 
 export const cases: CaseItem[] = [
   {
     id: 'sumitomo',
+    sourceUrl: 'https://node-labo.com/works/05/',
     client: '住友生命保険相互会社',
     title: '保険を「健康に寄り添い続ける存在」へ。信頼から生まれた、新しい顧客体験',
     image: '/images/4498_image.jpeg',
@@ -381,6 +383,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'tokyu',
+    sourceUrl: 'https://node-labo.com/works/07/',
     client: '東急リゾーツ＆ステイ株式会社',
     title: '満足の先の「感動」を、会員とスタッフがともに創るリゾート体験へ',
     image: '/images/6137_image.jpeg',
@@ -407,6 +410,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'jt',
+    sourceUrl: 'https://node-labo.com/works/04/',
     client: '日本たばこ産業株式会社',
     title: '顧客と事業部、経営を一つの顧客像でつなぐ「共創のハブ」を社内に生み出す',
     image: '/images/2514_image.jpeg',
@@ -431,6 +435,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'istyle',
+    sourceUrl: 'https://node-labo.com/works/08/',
     client: 'アイスタイル×NODE',
     title: '生活者とブランドが共感でつながる、共創マーケティングの新会社を立ち上げる',
     image: '/images/2515_image.jpeg',
@@ -464,10 +469,12 @@ export const insights: {
   summary: string
   date?: string
   image: string
+  url: string
 }[] = [
   {
     kind: '調査レポート',
     theme: '心の動きの研究',
+    url: 'https://node-labo.com/column/',
     title: '生活者の「心の動き」から読む、次の市場の兆し',
     summary:
       '人はいま、何に心を動かされ、何にお金と時間を使いたいのか。独自の調査・分析から、時代の変化と生活者の本音を読み解き、経営・事業の「次の一手」を考える材料にします。',
@@ -476,6 +483,7 @@ export const insights: {
   {
     kind: 'コラム',
     theme: '共創・コマーケティング',
+    url: 'https://node-labo.com/column/19/',
     title: '“Co-Marketing”という新しい打ち手 ― 単体CXの限界を超える',
     summary: '1社だけの顧客体験改善には限界がある。思いの近い企業どうしが体験を持ち寄る、共感価値経済圏の広げ方を考えます。',
     date: '2026.02.05',
@@ -484,6 +492,7 @@ export const insights: {
   {
     kind: '視察レポート',
     theme: '心の動きの研究',
+    url: 'https://node-labo.com/column/18/',
     title: '熱を生む国の“お店”から考える、これからの買い物体験 ― 韓国視察現地レポート',
     summary: '人が集まり、熱が生まれる売り場には何があるのか。現地の店舗から、共感が購買につながる体験の条件を探ります。',
     date: '2026.01.09',
@@ -492,6 +501,7 @@ export const insights: {
   {
     kind: 'コラム',
     theme: '心の動きの研究',
+    url: 'https://node-labo.com/column/14/',
     title: 'AI時代に効果的なUX設計の3ステップ ― ユーザニーズを外さない秘訣',
     summary: '合理性がコモディティ化するAI時代に、言葉にならない顧客の本音をどう捉え、体験の設計に活かすか。',
     date: '2024.06.27',
@@ -500,6 +510,7 @@ export const insights: {
   {
     kind: '対談',
     theme: '共感価値経済圏',
+    url: 'https://node-labo.com/column/13/',
     title: 'サステナビリティをどうマネタイズするのか ― 金 均 × 菱木信介',
     summary: '社会価値と経済価値は、どうすれば両立できるのか。サステナビリティを事業の成果につなげる道筋を語り合います。',
     date: '2024.05.07',
