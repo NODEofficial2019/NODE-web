@@ -8,37 +8,31 @@ const themePackages = [
   {
     title: '事業方針・経営指標づくり',
     desc: '目指す姿と、経済価値・顧客価値・従業員価値で何を測るかを決めます。',
-    depts: '経営企画部・事業企画部',
     caseIds: ['jt', 'tokyu'],
   },
   {
     title: '商品体験づくり／リブランディング',
     desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
-    depts: '商品部・ブランド部',
     caseIds: ['tokyu'],
   },
   {
     title: '新規事業・サービス開発',
     desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
-    depts: '新規事業開発部・CX企画部・デジタルサービス部',
     caseIds: ['sumitomo', 'istyle'],
   },
   {
     title: '会員・ファンとの長期関係づくり',
     desc: '一度きりの取引ではなく、長く応援してくれるお客さまとの関係を育て、LTVを高めます。',
-    depts: '事業部・マーケティング部・CRM推進部',
     caseIds: ['tokyu'],
   },
   {
     title: 'パーパス浸透（インナーブランディング）',
     desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
-    depts: '経営企画部・人事部門・ブランドコミュニケーション部',
     caseIds: ['tokyu'],
   },
   {
     title: '企業間の共創・データ連携',
     desc: '取引先やパートナー企業と思いとデータを共有し、共同で新しい価値と事業機会を生み出します。',
-    depts: '事業部・営業企画部・アライアンス推進部',
     caseIds: ['istyle', 'jt'],
   },
 ]
@@ -66,7 +60,6 @@ export function ServicesPage() {
             <li key={p.title} className="flex flex-col gap-3 border p-6">
               <span className="text-lg font-bold">{p.title}</span>
               <span className="leading-relaxed">{p.desc}</span>
-              <span className="text-xs leading-relaxed text-muted-foreground">{`よくご相談いただく部署：${p.depts}`}</span>
               <div className="mt-auto flex flex-col gap-2 border-t pt-3">
                 <span className="text-xs font-bold">関連事例</span>
                 <CaseLinks ids={p.caseIds} />
