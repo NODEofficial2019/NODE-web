@@ -6,11 +6,11 @@ export function ServiceMatrix() {
     <div className="flex flex-col gap-4">
       <div className="hidden grid-cols-[15rem_1fr_1fr] gap-px md:grid" aria-hidden="true">
         <div className="flex items-end p-4 text-xs text-muted-foreground">
-          {'構成パーツ（手段） ＼ 事業創造テーマ'}
+          {'支援領域（サービス） ＼ 注力テーマ'}
         </div>
         {focusThemes.map((t) => (
           <div key={t.id} className="flex flex-col gap-1 bg-primary p-4 text-primary-foreground">
-            <span className="text-xs font-bold opacity-80">事業創造テーマ</span>
+            <span className="text-xs font-bold opacity-80">主軸テーマ</span>
             <span className="text-lg font-bold">{t.label}</span>
             <span className="text-xs leading-relaxed opacity-90">{t.desc}</span>
           </div>
@@ -21,7 +21,7 @@ export function ServiceMatrix() {
         {domains.map((d) => (
           <li key={d.id} className="grid gap-px bg-border md:grid-cols-[15rem_1fr_1fr]">
             <div className="flex flex-col gap-2 bg-muted p-4">
-              <span className="text-xs font-bold text-primary">構成パーツ</span>
+              <span className="text-xs font-bold text-primary">{`支援領域 ${d.id}`}</span>
               <h3 className="leading-snug font-bold text-balance">{d.title}</h3>
               <p className="text-xs leading-relaxed text-muted-foreground">{d.catch}</p>
               <FilteredCasesLink domain={d.id} label="この領域の事例を見る" />
