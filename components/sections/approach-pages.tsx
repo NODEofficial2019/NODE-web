@@ -1,101 +1,42 @@
 import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
-import { KpiView } from '@/components/sections/kpi-view'
+import { BusinessCreationStructure } from '@/components/sections/business-creation'
 import { ProcessStepper } from '@/components/sections/process-stepper'
-import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
+import { RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceMatrix } from '@/components/sections/service-matrix'
 import { StakeholderMap } from '@/components/sections/stakeholder-map'
 import { MoreButton, SubHeading, TextLink } from '@/components/site/ui-parts'
 
-const themePackages = [
-  {
-    title: '事業方針・経営指標づくり',
-    desc: '目指す姿と、経済価値・顧客価値・従業員価値で何を測るかを決めます。',
-    depts: '経営企画部・事業企画部',
-    caseIds: ['jt', 'tokyu'],
-  },
-  {
-    title: '商品体験づくり／リブランディング',
-    desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
-    depts: '商品部・ブランド部',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: '新規事業・サービス開発',
-    desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
-    depts: '新規事業開発部・CX企画部・デジタルサービス部',
-    caseIds: ['sumitomo', 'istyle'],
-  },
-  {
-    title: '会員・ファンとの長期関係づくり',
-    desc: '一度きりの取引ではなく、長く応援してくれるお客さまとの関係を育て、LTVを高めます。',
-    depts: '事業部・マーケティング部・CRM推進部',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: 'パーパス浸透（インナーブランディング）',
-    desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
-    depts: '経営企画部・人事部門・ブランドコミュニケーション部',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: '企業間の共創・データ連携',
-    desc: '取引先やパートナー企業と思いとデータを共有し、共同で新しい価値と事業機会を生み出します。',
-    depts: '事業部・営業企画部・アライアンス推進部',
-    caseIds: ['istyle', 'jt'],
-  },
-]
-
 export function ServicesPage() {
   return (
     <>
-      <section aria-labelledby="matrix" className="flex flex-col gap-6">
-        <div id="matrix">
-          <SubHeading>支援領域 × 注力テーマ</SubHeading>
+      <section aria-labelledby="structure" className="flex flex-col gap-6">
+        <div id="structure">
+          <SubHeading>事業・サービス創造の支援の全体像</SubHeading>
         </div>
         <p className="leading-relaxed">
-          NODEの支援は、4つの支援領域（サービス）と、NODEが主軸として取り組む2つの社会テーマの掛け合わせで成り立っています。同じ「ユーザーリサーチ」でも、ウェルビーイングの領域では人の幸せの実感を、共創の領域では企業を越えたデータと兆しを扱います。
+          NODEの支援の主軸は、新しい時代の事業・サービスを生み出すことです。「共創」と「ウェルビーイング」の2つのテーマを柱に、ユーザーリサーチやCX設計、データ分析といった手段を、事業創造を実現するための構成パーツとして組み合わせます。
+        </p>
+        <BusinessCreationStructure />
+      </section>
+
+      <section aria-labelledby="matrix" className="flex flex-col gap-6">
+        <div id="matrix">
+          <SubHeading>テーマ × 構成パーツの組み合わせ</SubHeading>
+        </div>
+        <p className="leading-relaxed">
+          同じ「ユーザーリサーチ」でも、ウェルビーイング事業創造では人の幸せの実感を、共創による事業創造では企業を越えたデータと兆しを扱います。テーマごとに、各パーツの使い方と関連事例をまとめました。
         </p>
         <ServiceMatrix />
       </section>
 
       <section aria-labelledby="stakeholder" className="flex flex-col gap-6">
         <div id="stakeholder">
-          <SubHeading>よくある悩みと、効く支援領域・KPI</SubHeading>
+          <SubHeading>よくある悩みと、効く支援領域</SubHeading>
         </div>
         <p className="leading-relaxed">
-          共感価値経営に取り組む企業からよく寄せられる悩みに対して、どの支援領域が効き、どんなKPIで成果を測るのかを整理しました。
+          事業・サービス創造に取り組む企業からよく寄せられる悩みに対して、どの支援領域がどう効くのかを整理しました。
         </p>
         <StakeholderMap />
-      </section>
-
-      <section aria-labelledby="kpi" className="flex scroll-mt-24 flex-col gap-6">
-        <div id="kpi">
-          <SubHeading>成果を測る、3つの価値</SubHeading>
-        </div>
-        <p className="leading-relaxed">
-          売上・利益（経済価値）に、顧客価値と従業員価値を加えた3つのものさしで、共感への投資が将来の収益につながっているかを測ります。
-        </p>
-        <KpiView />
-      </section>
-
-      <section aria-labelledby="themes" className="flex flex-col gap-6">
-        <div id="themes">
-          <SubHeading>経営テーマ別のサービス</SubHeading>
-        </div>
-        <ul className="grid gap-4 md:grid-cols-2">
-          {themePackages.map((p) => (
-            <li key={p.title} className="flex flex-col gap-3 border p-6">
-              <span className="text-lg font-bold">{p.title}</span>
-              <span className="leading-relaxed">{p.desc}</span>
-              <span className="text-xs leading-relaxed text-muted-foreground">{`よくご相談いただく部署：${p.depts}`}</span>
-              <div className="mt-auto flex flex-col gap-2 border-t pt-3">
-                <span className="text-xs font-bold">関連事例</span>
-                <CaseLinks ids={p.caseIds} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <TextLink href="/lab/cases">すべての事例を見る</TextLink>
       </section>
 
       <MoreButton href="/contact">支援について相談する</MoreButton>

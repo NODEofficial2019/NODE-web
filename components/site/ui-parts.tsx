@@ -23,21 +23,30 @@ export function SectionHeading({
   lead?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-6">
-      <h2
-        id={id}
-        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-8 border-primary pl-3 text-2xl leading-tight font-medium text-primary lg:text-3xl"
-      >
-        {title}
-        {sub && <span className="text-sm font-normal text-foreground">{sub}</span>}
-      </h2>
-      {lead && <p className="leading-relaxed text-pretty">{lead}</p>}
+    <div className="flex flex-col gap-5">
+      <div className="flex flex-col gap-3">
+        {sub && (
+          <p className="flex items-center gap-3 font-condensed text-sm font-medium tracking-[0.2em] text-primary uppercase">
+            <span className="h-px w-8 bg-primary" aria-hidden="true" />
+            {title}
+          </p>
+        )}
+        <h2 id={id} className="text-2xl leading-snug font-bold text-balance md:text-4xl md:leading-tight">
+          {sub ?? title}
+        </h2>
+      </div>
+      {lead && <p className="max-w-3xl leading-relaxed text-pretty">{lead}</p>}
     </div>
   )
 }
 
 export function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="border-b-2 border-primary pb-2 text-xl font-bold md:text-2xl">{children}</h3>
+  return (
+    <h3 className="flex items-center gap-3 text-xl leading-snug font-bold text-balance md:text-2xl">
+      <span className="h-6 w-1 shrink-0 bg-primary" aria-hidden="true" />
+      {children}
+    </h3>
+  )
 }
 
 export function MoreButton({ href, children }: { href: string; children: React.ReactNode }) {
@@ -45,10 +54,10 @@ export function MoreButton({ href, children }: { href: string; children: React.R
     <div className="flex justify-center">
       <Link
         href={href}
-        className="relative flex h-10 w-full max-w-80 items-center justify-center bg-secondary px-10 text-sm text-secondary-foreground transition-opacity hover:opacity-80"
+        className="flex h-12 w-full max-w-80 items-center justify-between gap-4 border border-foreground px-6 text-sm font-bold transition-colors hover:bg-foreground hover:text-background"
       >
         {children}
-        <ChevronRight className="absolute right-3 size-4" aria-hidden="true" />
+        <ChevronRight className="size-4" aria-hidden="true" />
       </Link>
     </div>
   )
@@ -68,21 +77,41 @@ export function PageBanner({
   sub,
   image,
   visual,
+  art,
 }: {
   en: string
   sub?: string
   image?: string
   visual?: BannerVisual
+  art?: React.ReactNode
 }) {
+  if (art) {
+    return (
+      <div className="border-b bg-muted">
+        <Container className="grid items-center gap-6 py-10 md:grid-cols-[1fr_22rem] md:py-12">
+          <BannerTitle en={en} sub={sub} />
+          <div className="mx-auto w-full max-w-72 md:max-w-none">{art}</div>
+        </Container>
+      </div>
+    )
+  }
   if (!image && visual) return <PlaceholderBanner en={en} sub={sub} visual={visual} />
   return (
-    <div className="relative h-48 w-full overflow-hidden bg-muted md:h-80 lg:h-[28rem]">
+    <div className="relative h-44 w-full overflow-hidden bg-muted md:h-64 lg:h-72">
       <img src={image || '/placeholder.svg'} alt="" className="absolute inset-0 size-full object-cover" />
       <div className="banner-overlay absolute inset-0" aria-hidden="true" />
-      <div className="relative flex flex-col items-center gap-2 pt-10 text-background md:pt-14">
-        <p className="border-b-2 border-background pb-1 text-3xl font-bold md:text-4xl">{en}</p>
-        {sub && <p className="text-sm font-medium">{sub}</p>}
-      </div>
+      <Container className="relative flex h-full items-end pb-8 text-background md:pb-10">
+        <BannerTitle en={en} sub={sub} />
+      </Container>
+    </div>
+  )
+}
+
+function BannerTitle({ en, sub }: { en: string; sub?: string }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="font-condensed text-5xl leading-none font-medium tracking-wide md:text-7xl">{en}</p>
+      {sub && <p className="text-sm font-bold md:text-base">{sub}</p>}
     </div>
   )
 }

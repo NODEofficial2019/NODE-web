@@ -83,17 +83,49 @@ export const domains = [
 export const focusThemes = [
   {
     id: 'wellbeing',
-    label: 'ウェルビーイング',
-    desc: '健康、心の豊かさ、生きがい。人の幸せそのものを、事業の価値に変えていく領域です。',
+    label: 'ウェルビーイング事業創造',
+    desc: '健康、心の豊かさ、生きがい。人の幸せの実感を起点に、選ばれ続ける事業・サービスをつくります。',
     tag: 'ウェルビーイング',
   },
   {
     id: 'cocreation',
-    label: '共創・越境コミュニティ',
-    desc: '企業・業界・組織の枠を越え、思いを共有する仲間とともに価値をつくる領域です。',
-    tag: '共創・越境コミュニティ',
+    label: '共創による事業・サービス創造',
+    desc: '企業・業界・組織の枠を越えて思いを共有する仲間と組み、1社では生み出せない事業・サービスをつくります。',
+    tag: '共創',
   },
 ] as const
+
+export const creationPillars: {
+  id: 'cocreation' | 'wellbeing'
+  en: string
+  title: string
+  desc: string
+  elements: string[]
+  caseIds: string[]
+}[] = [
+  {
+    id: 'cocreation',
+    en: 'Co-Creation',
+    title: '共創による事業・サービス創造支援',
+    desc: '企業・業界・組織の枠を越えて思いを共有する仲間と組み、1社では生み出せない事業・サービスを生み出します。',
+    elements: ['企業間の共創プロジェクトの企画・推進', '越境コミュニティ（組織・業界を越えた実践者の場）の活用', 'データ連携による共同マーケティング'],
+    caseIds: ['istyle', 'jt'],
+  },
+  {
+    id: 'wellbeing',
+    en: 'Well-being',
+    title: 'ウェルビーイング事業創造支援',
+    desc: '健康、心の豊かさ、生きがい。人の幸せの実感を起点に、お客さまに選ばれ続ける事業・サービスをつくります。',
+    elements: ['ウェルビーイング調査による生活者理解', 'ヘルスケア・生活領域の新サービス開発', '会員・ファンとの長期的な関係づくり'],
+    caseIds: ['sumitomo', 'tokyu'],
+  },
+]
+
+export const dataFoundation = {
+  title: 'AI・データ分析基盤の活用',
+  desc: 'アクセスログ解析や顧客データの統合、業務ダッシュボードの構築など、AIとデータ分析基盤を活かして課題を抽出し、改善を回し続けます。',
+  items: ['アクセスログ解析', '顧客データ統合', '業務ダッシュボード構築', 'AIを用いた分析・試作'],
+}
 
 export type ThemeId = (typeof focusThemes)[number]['id']
 

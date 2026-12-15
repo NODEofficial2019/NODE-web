@@ -1,13 +1,6 @@
-import { Barlow_Condensed } from 'next/font/google'
 import { ArrowUpRight } from 'lucide-react'
 import { insights, wellbeingLab } from '@/lib/content'
 import { cn } from '@/lib/utils'
-
-const barlowCondensed = Barlow_Condensed({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  variable: '--font-barlow-condensed',
-})
 
 export function InsightsList({ limit, featured = false }: { limit?: number; featured?: boolean }) {
   const items = limit ? insights.slice(0, limit) : insights
@@ -46,7 +39,7 @@ export function WellbeingLabSection() {
   return (
     <section
       aria-labelledby="wellbeing-lab"
-      className={cn(barlowCondensed.variable, 'grid border border-wll-ink bg-wll-ground text-wll-ink md:grid-cols-[2fr_3fr]')}
+      className="grid border border-wll-ink bg-wll-ground text-wll-ink md:grid-cols-[2fr_3fr]"
     >
       <div className="flex flex-col justify-between gap-10 border-b border-wll-ink p-8 md:border-r md:border-b-0 md:p-10">
         <div className="flex flex-col gap-3">
