@@ -16,14 +16,6 @@ const sideTone: Record<Exclude<NodeSide, 'core'>, { chip: string; text: string }
   social: { chip: 'bg-accent text-accent-foreground', text: 'text-accent' },
 }
 
-const internCount = new Set(internCohorts.flatMap((c) => c.names)).size
-
-function groupCount(id: string) {
-  if (id === 'talents') return `${internCount}名`
-  const g = nodeGroups.find((x) => x.id === id)!
-  return id === 'partners' ? `${g.members.length}社・団体` : `${g.members.length}名`
-}
-
 function SideColumn({ side }: { side: 'economic' | 'social' }) {
   const meta = nodeSides[side]
   const groups = nodeGroups.filter((g) => g.side === side)
@@ -42,10 +34,7 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
                 side === 'social' && 'md:flex-row-reverse',
               )}
             >
-              <span className={cn('flex flex-col', side === 'economic' ? 'md:items-end' : 'md:items-start')}>
-                <span className="text-sm font-bold">{g.short}</span>
-                <span className="text-xs text-muted-foreground">{groupCount(g.id)}</span>
-              </span>
+              <span className="text-sm font-bold">{g.short}</span>
               <Arrow className={cn('hidden size-4 shrink-0 md:block', sideTone[side].text)} aria-hidden="true" />
             </a>
           </li>
@@ -57,7 +46,6 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
 }
 
 export function NodeDiagram() {
-  const coreCount = nodeGroups.filter((g) => g.side === 'core').reduce((n, g) => n + g.members.length, 0)
   return (
     <figure className="flex flex-col gap-4">
       <div className="flex flex-col gap-8 border bg-muted p-6 md:p-10">
@@ -81,7 +69,6 @@ export function NodeDiagram() {
               <span className="text-xs font-bold tracking-widest opacity-80">CORE NODE</span>
               <span className="text-xl font-bold">コアノード</span>
               <span className="text-xs leading-relaxed text-balance">実践の場を運営し、経済価値と社会価値の両立を担う</span>
-              <span className="mt-1 text-xs font-bold">{`社員 ${coreCount}名`}</span>
             </a>
           </div>
           <div className="order-3">
@@ -151,10 +138,7 @@ function GroupBlock({ id, dense }: { id: string; dense?: boolean }) {
   const hasPhotos = g.members.some((m) => m.photo)
   return (
     <div id={g.id} className="flex scroll-mt-24 flex-col gap-5">
-      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h4 className="text-lg font-bold">{g.title}</h4>
-        <span className="text-xs text-muted-foreground">{groupCount(g.id)}</span>
-      </div>
+      <h4 className="text-lg font-bold">{g.title}</h4>
       <p className="text-sm leading-relaxed">{g.desc}</p>
       {g.members.length > 0 &&
         (hasPhotos ? <MemberGrid members={g.members} dense={dense} /> : <MemberList members={g.members} />)}
