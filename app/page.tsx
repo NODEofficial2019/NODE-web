@@ -1,98 +1,145 @@
-import Link from 'next/link'
-import { ChevronRight } from 'lucide-react'
-import { pathSteps } from '@/lib/content'
+import { ArrowUpRight } from 'lucide-react'
+import { clientVoices, newsTopics, newsTopicsUrl } from '@/lib/content'
 import { getSection } from '@/lib/sitemap'
 import { HeroSlider } from '@/components/sections/hero-slider'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
-import { StakeholderMap } from '@/components/sections/stakeholder-map'
 import { NodeDiagram } from '@/components/sections/community-blocks'
 import { CasesExplorer } from '@/components/sections/cases-explorer'
 import { InsightsList } from '@/components/sections/insights-block'
 import { ChildCards } from '@/components/site/page-shells'
-import { ContentBlock, Container, MoreButton, SectionHeading } from '@/components/site/ui-parts'
+import { Container, MoreButton, SectionHeading } from '@/components/site/ui-parts'
+
+const servicePoints = [
+  '生活者への「プロトタイピング検証」を通じて、事業・サービスアイデアを創造',
+  '実験的アプローチを高速で繰り返し、顧客価値向上・高収益の実現をサポート',
+  '事業・サービスの創造からローンチまでのプロセスを、お客様とともに現場に立って共創',
+]
+
+function HomeSection({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id: string
+  title: string
+  lead?: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <section aria-labelledby={id} className="flex flex-col gap-8">
+      <SectionHeading id={id} title={title} lead={lead} />
+      {children}
+    </section>
+  )
+}
 
 export default function Home() {
-  const purpose = getSection('purpose')
   const approach = getSection('approach')
-  const lab = getSection('lab')
-  const community = getSection('community')
 
   return (
     <>
+      <h1 className="sr-only">株式会社NODE ― 事業・サービス創造を共創するオープンコミュニティ型ファーム</h1>
       <HeroSlider />
 
-      <Container className="flex flex-col gap-20 py-12">
-        <section aria-labelledby="intro-title" className="flex flex-col items-center gap-8">
-          <p className="text-sm font-medium text-primary">共感価値経営の実現パートナー</p>
-          <h1 id="intro-title" className="text-center text-2xl leading-snug font-bold md:text-4xl md:leading-snug">
-            <span className="inline-block">合理性が</span>
-            <span className="inline-block">コモディティ化する時代、</span>
-            <br />
-            <span className="inline-block">経営の要は</span>
-            <span className="inline-block">「人の心」に</span>
-            <span className="inline-block">戻ってくる。</span>
-          </h1>
-          <div className="flex max-w-3xl flex-col gap-4 leading-relaxed text-pretty">
-            <p>
-              AIの進化で、効率や合理性は誰もが手に入れられるものになりました。これからの企業の差を生むのは、お客さまに「この会社が好きだ」と思われ、社員が誇りを持って働き、取引先が「ともに成長したい」と感じる、人と人との共感です。
-            </p>
-            <p>
-              NODEは、経営者・事業責任者のパートナーとして、掲げたパーパスを売上・利益、お客さまの推奨、社員のやりがいという目に見える成果へとつなげ、社会価値と経済価値を両立させる経営への変革を、構想から自走まで伴走します。
-            </p>
-          </div>
-          <ContentBlock className="w-full max-w-3xl items-center text-center">
-            <p className="text-xl font-bold text-primary md:text-2xl">わが未知をゆく人と、ともにゆく</p>
-            <p className="text-sm leading-relaxed text-pretty">
-              ともにゆく先は、人の思いと共感が事業の成長を支える「共感価値経済圏」。
-            </p>
-          </ContentBlock>
+      <Container className="flex max-w-3xl flex-col gap-24 pt-12 pb-24">
+        <HomeSection
+          id="works"
+          title="Our Works"
+          lead="お客様とNODEコミュニティメンバーが現場でワンチームとなり、事業やサービスが生み出す価値の向上を実現する『共創型プロジェクト』の実例をご紹介します。"
+        >
+          <CasesExplorer limit={6} showFilter={false} />
+          <MoreButton href="/lab/cases">Works - 実例</MoreButton>
+        </HomeSection>
 
-          <nav aria-label="共感経路" className="w-full">
-            <ol className="grid grid-cols-2 gap-px bg-border md:grid-cols-4">
-              {pathSteps.map((s) => (
-                <li key={s.step} className="flex bg-background">
-                  <Link href={s.href} className="group flex w-full flex-col gap-1 p-4 hover:bg-muted">
-                    <span className="text-xs text-primary">{`${s.step} ｜ ${s.label}`}</span>
-                    <span className="flex items-center gap-1 font-bold group-hover:text-primary">
-                      {s.verb}
-                      <ChevronRight className="size-4" aria-hidden="true" />
-                    </span>
-                    <span className="text-xs leading-relaxed text-muted-foreground">{s.desc}</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </section>
-
-        <section aria-labelledby="purpose" className="flex flex-col gap-8">
-          <SectionHeading id="purpose" title={purpose.label} sub={purpose.ja} lead={purpose.lead} />
-          <CycleDiagram />
-          <ChildCards section={purpose} />
-          <MoreButton href={purpose.href}>{`${purpose.label} - ${purpose.ja}`}</MoreButton>
-        </section>
-
-        <section aria-labelledby="approach" className="flex flex-col gap-8">
-          <SectionHeading id="approach" title={approach.label} sub={approach.ja} lead={approach.lead} />
-          <StakeholderMap />
+        <HomeSection
+          id="service"
+          title="Our Service"
+          lead="「生活者に長く継続して寄り添いつづける」そんな事業やサービスを創造することで、“企業の成長”と“生活者の幸せ”を支援します。"
+        >
+          <ul className="flex flex-col gap-2">
+            {servicePoints.map((p) => (
+              <li key={p} className="flex items-start gap-3 leading-relaxed">
+                <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                {p}
+              </li>
+            ))}
+          </ul>
           <ChildCards section={approach} />
-          <MoreButton href={approach.href}>{`${approach.label} - ${approach.ja}`}</MoreButton>
-        </section>
+          <MoreButton href={approach.href}>Service - サービス概要</MoreButton>
+        </HomeSection>
 
-        <section aria-labelledby="lab" className="flex flex-col gap-8">
-          <SectionHeading id="lab" title={lab.label} sub={lab.ja} lead={lab.lead} />
-          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Cases</h3>
-          <CasesExplorer limit={3} showFilter={false} />
-          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Insights ― 共感価値研究</h3>
-          <InsightsList />
-          <MoreButton href={lab.href}>{`${lab.label} - ${lab.ja}`}</MoreButton>
-        </section>
+        <HomeSection
+          id="purpose"
+          title="Our Purpose"
+          lead="わが未知をゆく人と、ともにゆく。人の思いと共感が事業の成長を支える「共感価値経済圏」を、お客様とともに築いていきます。"
+        >
+          <div className="lg:-mx-32">
+            <CycleDiagram />
+          </div>
+          <MoreButton href="/purpose">Purpose - パーパス</MoreButton>
+        </HomeSection>
 
-        <section aria-labelledby="community" className="flex flex-col gap-8">
-          <SectionHeading id="community" title={community.label} sub={community.ja} lead={community.lead} />
-          <NodeDiagram />
-          <MoreButton href={community.href}>{`${community.label} - ${community.ja}`}</MoreButton>
-        </section>
+        <HomeSection
+          id="community"
+          title="Our Community"
+          lead="お客様の事業やサービス創造に適任なプロフェッショナル人材を集めて、コミュニティを編成。NODEが全体PMとコミュニティのオーケストレーションを遂行することで、初期アイデアの創出から事業立ち上げ後の運用までのステップを一貫して伴走します。"
+        >
+          <div className="lg:-mx-32">
+            <NodeDiagram />
+          </div>
+          <MoreButton href="/community">Community - コミュニティ</MoreButton>
+        </HomeSection>
+
+        <HomeSection id="voice" title="Client Voice">
+          <ul className="flex flex-col gap-6">
+            {clientVoices.map((v) => (
+              <li key={v.name} className="flex flex-col gap-4 bg-muted p-6 md:flex-row md:gap-8">
+                <div className="flex shrink-0 flex-col gap-1 md:w-52">
+                  <span className="font-bold">{v.company}</span>
+                  <span className="text-xs leading-relaxed text-muted-foreground">{v.title}</span>
+                  <span className="text-sm font-bold">{v.name}</span>
+                </div>
+                <p className="text-sm leading-relaxed">{v.body}</p>
+              </li>
+            ))}
+          </ul>
+        </HomeSection>
+
+        <HomeSection id="column" title="Column">
+          <InsightsList limit={4} />
+          <MoreButton href="/lab">Column - 研究・レポート</MoreButton>
+        </HomeSection>
+
+        <HomeSection id="news" title="News & Topics">
+          <ul className="flex flex-col border-t">
+            {newsTopics.map((n) => (
+              <li key={n.title} className="border-b">
+                <a
+                  href={newsTopicsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col gap-1 py-4 md:flex-row md:gap-8"
+                >
+                  <time className="shrink-0 text-sm text-muted-foreground md:w-24">{n.date}</time>
+                  <span className="text-sm leading-relaxed group-hover:text-primary group-hover:underline">{n.title}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex justify-center">
+            <a
+              href={newsTopicsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative flex h-10 w-full max-w-80 items-center justify-center bg-secondary px-10 text-sm text-secondary-foreground transition-opacity hover:opacity-80"
+            >
+              News & Topics - お知らせ
+              <ArrowUpRight className="absolute right-3 size-4" aria-hidden="true" />
+              <span className="sr-only">（外部サイト・新しいタブで開きます）</span>
+            </a>
+          </div>
+        </HomeSection>
       </Container>
     </>
   )
