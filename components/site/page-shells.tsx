@@ -2,7 +2,6 @@ import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { childHref, type SiteSection, type SubPage } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
-import { SanpoYoshiDiagram } from '@/components/sections/sanpo-yoshi-diagram'
 import {
   Container,
   MoreButton,
@@ -10,10 +9,6 @@ import {
   PageTitle,
   SectionHeading,
 } from './ui-parts'
-
-function sectionArt(section: SiteSection) {
-  return section.key === 'purpose' ? <SanpoYoshiDiagram /> : undefined
-}
 
 export function ChildCards({ section, items }: { section: SiteSection; items?: SubPage[] }) {
   return (
@@ -85,7 +80,7 @@ export function SectionIndex({
 
   return (
     <>
-      <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} art={sectionArt(section)} />
+      <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
       <Container className="flex flex-col gap-16 py-14">
         <PageTitle title={section.title} lead={section.lead} />
@@ -127,7 +122,6 @@ export function SubpageShell({
         sub={section.ja}
         image={banner ?? current.banner ?? section.banner}
         visual={current.visual ?? section.visual}
-        art={sectionArt(section)}
       />
       <SectionTabs section={section} currentSlug={current.slug} />
       <Container className="flex flex-col gap-14 py-14">
