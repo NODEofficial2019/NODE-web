@@ -26,26 +26,30 @@ export const pathSteps = [
   { step: 'STEP 4', verb: '関わる', desc: '組織を超えて、ともに挑む仲間たち', href: '/community', label: 'Community' },
 ]
 
-export const cycleSteps = [
+// Set `image` to a file under /public (e.g. '/images/sanpo-yoshi.png') to replace the drawn diagram with a custom illustration.
+export const sanpoYoshiVisual = {
+  image: '',
+  alt: '三方よしの循環図。自社・社会が顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が自社と社会に新しい価値をもたらす。三者が価値を循環させながら共に成長する様子。',
+}
+
+export const sanpoYoshiFlows = [
   {
-    title: 'パーパス・思い',
-    short: 'Purpose',
-    desc: '「誰かを幸せにしたい」という、企業とそこで働く人の思い。社会にとっての価値は、すべてここから生まれます。',
+    from: '自社・社会',
+    to: '顧客',
+    label: '共感される価値を届ける',
+    desc: '「誰かを幸せにしたい」という思いを込めた商品・サービスが、お客さまに共感される体験として届きます。',
   },
   {
-    title: '社員の熱量',
-    short: 'Employee',
-    desc: '思いに共感した人が、誇りとやりがいを持って働く。AIの時代にも、価値を生む最初の源泉は人です。',
+    from: '顧客',
+    to: 'パートナー',
+    label: '共感と推奨が広がる',
+    desc: 'お客さまの共感と推奨が、取引先や協業パートナーにとっての新しい需要と事業機会を広げます。',
   },
   {
-    title: '顧客・取引先の共感',
-    short: 'Customer',
-    desc: '思いが体験を通じて伝わり、お客さまや取引先の心を動かす。そこで生まれた感謝が、また働く人の喜びになります。',
-  },
-  {
-    title: '事業成果と再投資',
-    short: 'Value',
-    desc: '共感は事業の成果となって返り、再び人と社会へ投じられる。企業の成長と社会の豊かさが、ひとつの循環になります。',
+    from: 'パートナー',
+    to: '自社・社会',
+    label: '共創が新しい価値を生む',
+    desc: '組織や業界を越えた共創が、1社ではつくれない価値を生み、自社の成長と社会の豊かさへ還っていきます。',
   },
 ]
 

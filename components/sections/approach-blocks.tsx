@@ -48,7 +48,7 @@ export function PurposeContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>NODEが信じる、価値が循環する経営のかたち</SubHeading>
         <p className="leading-relaxed">
-          人の思いが共感を生み、共感が事業の成果となり、その成果がまた人へと還っていく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。
+          顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。
         </p>
         <CycleDiagram />
       </div>
