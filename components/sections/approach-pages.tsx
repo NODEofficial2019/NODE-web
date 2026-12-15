@@ -52,9 +52,10 @@ export function ServicesPage() {
           <SubHeading>注力テーマ × 支援領域</SubHeading>
         </div>
         <p className="leading-relaxed">
-          NODEが支援する企業が向き合う社会課題を、「ウェルビーイング」と「共創」の2つの注力テーマとして掲げています。それぞれの課題に対して、プロジェクトの流れに沿った4つの支援領域でアプローチします。同じ「ユーザーリサーチ」でも、ウェルビーイングでは人の幸せの実感を、共創では企業を越えたデータと兆しを扱います。
+          NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。
         </p>
         <ServiceMatrix />
+        <TextLink href="/lab/cases">具体的な事例はLabで紹介しています</TextLink>
       </section>
 
       <section aria-labelledby="stakeholder" className="flex flex-col gap-6">
