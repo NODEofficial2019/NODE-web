@@ -49,10 +49,10 @@ export function ServicesPage() {
     <>
       <section aria-labelledby="matrix" className="flex flex-col gap-6">
         <div id="matrix">
-          <SubHeading>支援領域 × 注力テーマ</SubHeading>
+          <SubHeading>注力テーマ × 支援領域</SubHeading>
         </div>
         <p className="leading-relaxed">
-          NODEの支援は、4つの支援領域（サービス）と、NODEが主軸として取り組む2つの社会テーマの掛け合わせで成り立っています。同じ「ユーザーリサーチ」でも、ウェルビーイングの領域では人の幸せの実感を、共創の領域では企業を越えたデータと兆しを扱います。
+          NODEが支援する企業が向き合う社会課題を、「ウェルビーイング」と「共創」の2つの注力テーマとして掲げています。それぞれの課題に対して、プロジェクトの流れに沿った4つの支援領域でアプローチします。同じ「ユーザーリサーチ」でも、ウェルビーイングでは人の幸せの実感を、共創では企業を越えたデータと兆しを扱います。
         </p>
         <ServiceMatrix />
       </section>
