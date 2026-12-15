@@ -10,14 +10,7 @@ export const subNav = [
   { label: 'Contact', href: '/contact' },
 ]
 
-export const heroSlides = [
-  {
-    src: '/images/3013_image3_pc.png',
-    alt: 'Interview アイスタイル×NODE 押野卓也氏 データの海から「兆し」をつかむ楽しさを',
-  },
-  { src: '/images/3013_image1_pc.png', alt: 'NODE 特集バナー' },
-  { src: '/images/3013_image2_pc.jpeg', alt: 'NODE 特集バナー' },
-]
+export const heroCaseIds = ['sumitomo', 'tokyu', 'istyle']
 
 export const pathSteps = [
   { step: 'STEP 1', verb: '共感する', desc: 'NODEが信じる、これからの経営のあり方', href: '/purpose', label: 'Purpose' },

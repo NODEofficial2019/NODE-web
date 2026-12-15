@@ -6,6 +6,8 @@
 
 @theme inline {
   --font-sans: var(--font-noto-sans-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
   --color-cta: var(--cta);
   --color-cta-foreground: var(--cta-foreground);
   --color-link: var(--link);
@@ -58,6 +60,8 @@
   --accent: #8e251f;
   --accent-foreground: #ffffff;
   --destructive: #b3261e;
+  --hero: #124a66;
+  --hero-foreground: #ffffff;
   --cta: #8e251f;
   --cta-foreground: #ffffff;
   --link: #1a5fb4;
