@@ -60,10 +60,10 @@ export function ServicesPage() {
 
       <section aria-labelledby="stakeholder" className="flex flex-col gap-6">
         <div id="stakeholder">
-          <SubHeading>よくある悩みと、効く支援領域・KPI</SubHeading>
+          <SubHeading>立場ごとの悩みと、効く支援領域・KPI</SubHeading>
         </div>
         <p className="leading-relaxed">
-          共感価値経営に取り組む企業からよく寄せられる悩みに対して、どの支援領域が効き、どんなKPIで成果を測るのかを整理しました。
+          同じ「共感価値経営」でも、経営層、事業部長、人事・ブランド部門では、悩みの形が違います。それぞれの悩みに、どの支援領域が効き、どんなKPIで成果を測るのかを整理しました。
         </p>
         <StakeholderMap />
       </section>
