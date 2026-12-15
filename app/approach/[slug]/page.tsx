@@ -9,6 +9,7 @@ import {
   CxConnectContent,
   CxExContent,
   DiscussionContent,
+  OpenCommunityContent,
   PackageContent,
   StrengthsContent,
 } from '@/components/sections/approach-blocks'
@@ -18,6 +19,7 @@ const section = getSection('approach')
 const contents: Record<string, () => React.ReactNode> = {
   'cx-connect': CxConnectContent,
   strengths: StrengthsContent,
+  'open-community': OpenCommunityContent,
   domains: DomainMatcher,
   kpi: KpiView,
   process: ProcessStepper,

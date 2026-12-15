@@ -46,6 +46,14 @@ export function PurposeContent() {
       </div>
 
       <div className="flex flex-col gap-6">
+        <SubHeading>NODEが信じる、価値が循環する経営のかたち</SubHeading>
+        <p className="leading-relaxed">
+          人の思いが共感を生み、共感が事業の成果となり、その成果がまた人へと還っていく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。
+        </p>
+        <CycleDiagram />
+      </div>
+
+      <div className="flex flex-col gap-6">
         <SubHeading>なぜ今、共感が経営の要になるのか</SubHeading>
         <ol className="grid gap-4 md:grid-cols-3">
           {backgrounds.map((b, i) => (
@@ -80,35 +88,16 @@ export function PurposeContent() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-8">
-        <SubHeading>答えを渡すのではなく、成果まで一緒につくる</SubHeading>
-        <p className="leading-loose">
-          売上や利益は、数字というひとつのものさしで測れます。
-          <br />
-          けれど「社会や人にとって何がよいか」には、決まった答えがありません。
+      <div className="flex flex-col gap-6">
+        <SubHeading>NODEが存在する理由</SubHeading>
+        <p className="text-lg leading-relaxed font-bold text-balance text-primary md:text-xl">
+          人と人との意思をつなぎ、社会を変える
         </p>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-2 border p-6">
-            <span className="text-xs font-bold text-muted-foreground">よくある進め方</span>
-            <p className="font-bold leading-relaxed">
-              専門家が答えを用意して、
-              <br />
-              報告書として納品する
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 bg-primary p-6 text-primary-foreground">
-            <span className="text-xs font-bold">NODEの進め方</span>
-            <p className="font-bold leading-relaxed">
-              経営と現場が自らの力で変革を進め、
-              <br />
-              成果を出し続けられる状態を一緒につくる
-            </p>
-          </div>
-        </div>
         <p className="leading-loose">
-          新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代へ。
-          <br className="hidden md:block" />
-          NODEは小さな、しかし粘り強い一歩を、クライアントとともに踏み出し続けます。
+          日本企業がパーパス経営の時代の扉を開け、新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代をつくる。それが、NODEが存在する理由です。
+        </p>
+        <p className="leading-loose">
+          その道のりは決して平坦ではありません。けれど私たちにとってそれは、営利のための事業ではなく、存在意義そのものです。前例のない道に挑む人の隣で、小さな、しかし粘り強い一歩を踏み出し続けます。
         </p>
       </div>
     </>
@@ -116,26 +105,95 @@ export function PurposeContent() {
 }
 
 const ripples = [
-  { who: '社員', role: '共感の熱源', body: 'パーパスやリーダーシップに火をつけられた社員が、誇りを持って働く。' },
-  { who: '家族・友人', role: '感謝と共感', body: '社員の情熱が、身近な人への推奨やコミュニティを通じて広がる。' },
-  { who: '取引先', role: '理解と共感', body: '思いを理解した取引先が、商品とともに情熱を届ける担い手になる。' },
-  { who: '社会全体', role: '共感価値経済圏', body: '思いでつながる人の輪が広がり、事業の成長と社会の豊かさが重なっていく。' },
+  { who: '社員', role: '共感の熱源', body: 'パーパスに共感した社員が、自社の商品やサービスを自分の言葉で語る。' },
+  { who: '家族・友人', role: 'BtoCの経路', body: '身近な人への推奨やコミュニティを通じて、商品とともに情熱が伝わる。' },
+  { who: '取引先', role: 'BtoBの経路', body: '思いを理解した取引先が、商品とともに思いを届けるもう一人の担い手になる。' },
+  { who: '社会全体', role: '共感価値経済圏', body: '共感でつながる人の輪が、継続購入・推奨・取引拡大として事業を支える。' },
+]
+
+const comparisons = [
+  { axis: '主語', before: '会社（自社商品のシェアを拡大する）', after: 'お客さま・社員（ファンと仲間を増やす）' },
+  { axis: '届けるもの', before: '商品・機能・価格の情報', after: '商品とともに、込めた思いと体験' },
+  { axis: '顧客理解', before: 'アンケートで言語化されたニーズ', after: '本人も言葉にできない心の動きまで' },
+  { axis: '担い手', before: '広告・販促・営業部門', after: '社員・お客さま・取引先の全員' },
+  { axis: 'お客さまとの関係', before: '一回ごとの取引', after: '長く応援し合う関係（LTV）' },
+  { axis: '成果の測り方', before: '売上・シェア', after: '経済価値 ＋ 顧客価値 ＋ 従業員価値' },
+]
+
+const keywords = [
+  {
+    term: '共感経路のデザイン',
+    body: '商品が「届く」だけでなく、思いが「伝わる」道筋を設計すること。広告に頼らず、人から人へ価値が伝播する経路をつくり、マネジメントします。',
+  },
+  {
+    term: '社員インフルエンサー',
+    body: '自社を誇りに思う社員の推奨は、有名人の起用以上に人の心を動かすという調査結果もあります。社員の熱量そのものが、最も信頼される発信力になります。',
+  },
+  {
+    term: 'CX×EXトータルエクスペリエンス',
+    body: 'お客さまの体験（CX）と社員の体験（EX）を別々に改善するのではなく、連動させて設計すること。お客さまの喜びが社員の喜びとなり、次の良い体験を生みます。',
+  },
+  {
+    term: '深奥ニーズ',
+    body: '「顕在ニーズ」「潜在ニーズ」のさらに奥にある、問われても言葉にできない心の動き。ここを捉えることが、他社に真似されない価値の起点になります。',
+  },
+  {
+    term: 'ファン化・コミュニティ化',
+    body: '一度きりの購入者ではなく、継続して選び、周囲に勧めてくれるファンを育てること。NPS（推奨度）やLTV（顧客生涯価値）の向上として成果に表れます。',
+  },
+  {
+    term: 'コマーケティング（企業間共創）',
+    body: '思いの近い企業どうしが顧客体験を持ち寄り、1社では届けられない価値をつくること。単独のCX改善の限界を超え、共感の輪を企業の外へ広げます。',
+  },
 ]
 
 export function EmpathyEconomyContent() {
   return (
     <>
       <div className="flex flex-col gap-6">
-        <SubHeading>社会価値と経済価値を、対立ではなく循環で両立させる</SubHeading>
+        <SubHeading>共感が、事業の成果に変わる経済圏</SubHeading>
         <p className="leading-relaxed">
-          共感価値経済圏とは、企業の思いに共感した人の輪が、事業の成長そのものを支えていく経済のあり方です。社会によいことをするほど、事業の成果も高まっていく。その循環を、意図して設計し、経営としてマネジメントしていきます。
+          共感価値経済圏とは、商品やサービスが「売れる」だけでなく、企業の思いに共感した人が買い続け、周囲に勧め、ともに価値を広げてくれる状態のことです。機能や価格では差がつきにくい時代に、共感でつながる人の輪そのものが、競合に真似されにくい成長の基盤になります。
         </p>
       </div>
-      <CycleDiagram />
+
       <div className="flex flex-col gap-6">
-        <SubHeading>社員を中心に、共感は外へ広がっていく</SubHeading>
+        <SubHeading>従来のマーケティングと、何が違うのか</SubHeading>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+            <caption className="sr-only">従来のマーケティングと共感価値経済圏の比較</caption>
+            <thead>
+              <tr className="border-b-2 border-primary">
+                <th scope="col" className="w-32 py-3 pr-4 font-bold">
+                  観点
+                </th>
+                <th scope="col" className="py-3 pr-4 font-bold text-muted-foreground">
+                  従来のマーケティング
+                </th>
+                <th scope="col" className="py-3 font-bold text-primary">
+                  共感価値経済圏
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparisons.map((c) => (
+                <tr key={c.axis} className="border-b">
+                  <th scope="row" className="py-4 pr-4 font-bold">
+                    {c.axis}
+                  </th>
+                  <td className="py-4 pr-4 leading-relaxed text-muted-foreground">{c.before}</td>
+                  <td className="py-4 leading-relaxed font-bold">{c.after}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-6">
+        <SubHeading>共感が広がる仕組み ― 社員を起点にした2つの経路</SubHeading>
         <p className="leading-relaxed">
-          商品やサービスが届くだけでなく、そこに込めた思いまで伝わる「共感の経路」をデザインする。その起点にいるのは、いつも社員です。
+          共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。
         </p>
         <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
           {ripples.map((r) => (
@@ -147,6 +205,25 @@ export function EmpathyEconomyContent() {
           ))}
         </ol>
       </div>
+
+      <div className="flex flex-col gap-6">
+        <SubHeading>鍵となるキーワード</SubHeading>
+        <dl className="grid gap-4 md:grid-cols-2">
+          {keywords.map((k) => (
+            <div key={k.term} className="flex flex-col gap-2 bg-muted p-6">
+              <dt className="text-lg font-bold text-primary">{k.term}</dt>
+              <dd className="text-sm leading-relaxed">{k.body}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <ContentBlock className="items-center text-center">
+        <p className="leading-relaxed font-bold text-pretty">
+          共感への投資が成果につながっているかは、経済価値・顧客価値・従業員価値の3つのものさしで測ります。
+        </p>
+        <MoreButton href="/approach/kpi">新しい経営指標（3つの価値）</MoreButton>
+      </ContentBlock>
     </>
   )
 }

@@ -2,18 +2,13 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getChild, getSection } from '@/lib/sitemap'
 import { SubpageShell } from '@/components/site/page-shells'
-import {
-  EmpathyEconomyContent,
-  OpenCommunityContent,
-  PurposeContent,
-} from '@/components/sections/approach-blocks'
+import { EmpathyEconomyContent, PurposeContent } from '@/components/sections/approach-blocks'
 
 const section = getSection('purpose')
 
 const contents: Record<string, () => React.ReactNode> = {
   purpose: PurposeContent,
   'empathy-economy': EmpathyEconomyContent,
-  'open-community': OpenCommunityContent,
 }
 
 export function generateStaticParams() {

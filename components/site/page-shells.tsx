@@ -71,7 +71,7 @@ export function SectionIndex({ section, children }: { section: SiteSection; chil
 
   return (
     <>
-      <PageBanner en={section.label} sub={section.ja} image={section.banner} />
+      <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
       <Container className="flex flex-col gap-16 py-14">
         <PageTitle title={section.title} lead={section.lead} />
@@ -108,7 +108,12 @@ export function SubpageShell({
 }) {
   return (
     <>
-      <PageBanner en={section.label} sub={section.ja} image={banner ?? current.banner ?? section.banner} />
+      <PageBanner
+        en={section.label}
+        sub={section.ja}
+        image={banner ?? current.banner ?? section.banner}
+        visual={current.visual ?? section.visual}
+      />
       <SectionTabs section={section} currentSlug={current.slug} />
       <Container className="flex flex-col gap-14 py-14">
         <PageTitle eyebrow={current.group ?? section.ja} title={title ?? current.label} lead={lead ?? current.summary} />

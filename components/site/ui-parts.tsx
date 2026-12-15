@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import type { BannerVisual } from '@/lib/sitemap'
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-5xl px-5', className)}>{children}</div>
@@ -62,7 +63,18 @@ export function TextLink({ href, children }: { href: string; children: React.Rea
   )
 }
 
-export function PageBanner({ en, sub, image }: { en: string; sub?: string; image: string }) {
+export function PageBanner({
+  en,
+  sub,
+  image,
+  visual,
+}: {
+  en: string
+  sub?: string
+  image?: string
+  visual?: BannerVisual
+}) {
+  if (!image && visual) return <PlaceholderBanner en={en} sub={sub} visual={visual} />
   return (
     <div className="relative h-48 w-full overflow-hidden bg-muted md:h-80 lg:h-[28rem]">
       <img src={image || '/placeholder.svg'} alt="" className="absolute inset-0 size-full object-cover" />
@@ -70,6 +82,31 @@ export function PageBanner({ en, sub, image }: { en: string; sub?: string; image
       <div className="relative flex flex-col items-center gap-2 pt-10 text-background md:pt-14">
         <p className="border-b-2 border-background pb-1 text-3xl font-bold md:text-4xl">{en}</p>
         {sub && <p className="text-sm font-medium">{sub}</p>}
+      </div>
+    </div>
+  )
+}
+
+// Temporary stand-in until the generated key visual is supplied; `visual.prompt` is the brief for the image.
+function PlaceholderBanner({ en, sub, visual }: { en: string; sub?: string; visual: BannerVisual }) {
+  return (
+    <div
+      role="img"
+      aria-label={visual.alt}
+      data-image-prompt={visual.prompt}
+      className="relative flex h-48 w-full flex-col items-center overflow-hidden bg-primary text-primary-foreground md:h-80 lg:h-[28rem]"
+    >
+      <div className="relative flex flex-col items-center gap-2 pt-10 md:pt-14" aria-hidden="true">
+        <p className="border-b-2 border-primary-foreground pb-1 text-3xl font-bold md:text-4xl">{en}</p>
+        {sub && <p className="text-sm font-medium">{sub}</p>}
+      </div>
+      <div
+        className="mx-5 mt-auto mb-5 hidden max-w-3xl flex-col gap-2 border border-dashed border-primary-foreground/60 p-4 text-xs leading-relaxed md:flex"
+        aria-hidden="true"
+      >
+        <p className="font-bold">{`ビジュアル差し替え予定：${visual.concept}`}</p>
+        <p className="opacity-90">{`alt：${visual.alt}`}</p>
+        <p className="line-clamp-3 opacity-75">{`生成用プロンプト：${visual.prompt}`}</p>
       </div>
     </div>
   )
