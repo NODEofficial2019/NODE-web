@@ -140,16 +140,9 @@ export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseI
   },
 }
 
-export const stakeholderLayers = [
-  { id: 'executive', label: '経営層', sub: '社長・取締役・経営企画' },
-  { id: 'business', label: '事業部長', sub: '事業責任者・マーケティング責任者' },
-  { id: 'people', label: '人事・ブランド部門', sub: '人事・広報・インナーブランディング' },
-] as const
-
 export type KpiValueId = 'economic' | 'customer' | 'employee'
 
 export const stakeholderIssues: {
-  layer: (typeof stakeholderLayers)[number]['id']
   issue: string
   domains: number[]
   kpis: { value: KpiValueId; metric: string }[]
@@ -157,7 +150,6 @@ export const stakeholderIssues: {
   caseId?: string
 }[] = [
   {
-    layer: 'executive',
     issue: '共感や満足度といった感覚的な指標が、どう収益や客観的なKPIに結びつくのかわからない',
     domains: [3, 1],
     kpis: [
@@ -169,7 +161,6 @@ export const stakeholderIssues: {
     caseId: 'sumitomo',
   },
   {
-    layer: 'executive',
     issue: '社会価値への投資を、取締役会や株主に説明しきれない',
     domains: [3, 2],
     kpis: [
@@ -181,7 +172,6 @@ export const stakeholderIssues: {
     caseId: 'tokyu',
   },
   {
-    layer: 'executive',
     issue: 'AIで効率化は進んだが、競合との差が見えにくくなった',
     domains: [1, 2],
     kpis: [
@@ -193,7 +183,6 @@ export const stakeholderIssues: {
     caseId: 'istyle',
   },
   {
-    layer: 'business',
     issue: '顧客が本当に何に心を動かされているのか、データからは見えない',
     domains: [1],
     kpis: [{ value: 'customer', metric: 'ウェルビーイング実感' }],
@@ -202,7 +191,6 @@ export const stakeholderIssues: {
     caseId: 'sumitomo',
   },
   {
-    layer: 'business',
     issue: '短期の売上目標に追われ、中長期の顧客関係づくりが評価されない',
     domains: [3, 4],
     kpis: [
@@ -214,7 +202,6 @@ export const stakeholderIssues: {
     caseId: 'tokyu',
   },
   {
-    layer: 'business',
     issue: '新しい施策やサービスが単発で終わり、現場に定着しない',
     domains: [4, 2],
     kpis: [
@@ -226,7 +213,6 @@ export const stakeholderIssues: {
     caseId: 'jt',
   },
   {
-    layer: 'people',
     issue: 'パーパスを策定したが、社員の行動や事業成果につながっていない',
     domains: [4, 2],
     kpis: [
@@ -238,7 +224,6 @@ export const stakeholderIssues: {
     caseId: 'tokyu',
   },
   {
-    layer: 'people',
     issue: 'エンゲージメント施策が、事業の成果と切り離されてしまっている',
     domains: [4, 3],
     kpis: [
