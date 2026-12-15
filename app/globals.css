@@ -44,17 +44,17 @@
 :root {
   color-scheme: light;
   --background: #ffffff;
-  --foreground: #1f2a2e;
+  --foreground: #333333;
   --card: #ffffff;
-  --card-foreground: #1f2a2e;
+  --card-foreground: #333333;
   --popover: #ffffff;
-  --popover-foreground: #1f2a2e;
+  --popover-foreground: #333333;
   --primary: #16839a;
   --primary-foreground: #ffffff;
-  --secondary: #1f2a2e;
+  --secondary: #333333;
   --secondary-foreground: #ffffff;
-  --muted: #f2f5f5;
-  --muted-foreground: #5f6b6f;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
   --accent: #8e251f;
   --accent-foreground: #ffffff;
   --destructive: #b3261e;
@@ -76,7 +76,7 @@
 }
 
 .banner-overlay {
-  background: linear-gradient(to top, rgba(18, 34, 40, 0.72) 0%, rgba(18, 34, 40, 0.15) 75%);
+  background: linear-gradient(rgba(72, 93, 108, 0.6) 0%, rgba(34, 71, 99, 0) 100%);
 }
 
 @layer base {
