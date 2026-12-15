@@ -40,6 +40,24 @@ function FilterRow<T extends string | number>({
   )
 }
 
+export function PartyChain({ parties, className }: { parties: string[]; className?: string }) {
+  return (
+    <p className={cn('flex flex-wrap items-center gap-1 text-xs font-bold text-primary', className)}>
+      <span className="sr-only">共感でつながった関係者：</span>
+      {parties.map((p, i) => (
+        <span key={p} className="flex items-center gap-1">
+          {i > 0 && (
+            <span aria-hidden="true" className="font-normal text-primary/60">
+              {'⇄'}
+            </span>
+          )}
+          <span className="border border-primary/40 bg-background px-1.5 py-0.5">{p}</span>
+        </span>
+      ))}
+    </p>
+  )
+}
+
 export function CaseCard({ item }: { item: CaseItem }) {
   return (
     <Link href={`/lab/cases/${item.id}`} className="group flex h-full flex-col gap-4 border bg-background transition-colors hover:border-primary">
@@ -50,34 +68,41 @@ export function CaseCard({ item }: { item: CaseItem }) {
           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-3 px-5 pb-5">
-        <ul className="flex flex-wrap gap-1.5" aria-label="タグ">
-          {item.themes.map((t) => (
-            <li key={t} className="bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
-              {focusThemes.find((f) => f.id === t)?.label}
-            </li>
-          ))}
-          {item.domains.map((id) => (
-            <li key={id} className="border border-primary px-2 py-0.5 text-xs text-primary">
-              {domains.find((d) => d.id === id)?.title}
-            </li>
-          ))}
-        </ul>
-        <div className="flex flex-col gap-1">
-          <p className="text-xs text-muted-foreground">{item.client}</p>
-          <h3 className="leading-snug font-bold text-balance group-hover:text-primary">{item.title}</h3>
+      <div className="flex flex-1 flex-col gap-4 px-5 pb-5">
+        <div className="flex flex-col gap-1.5">
+          <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
+            {item.themes.map((t) => (
+              <span key={t} className="font-bold text-primary">
+                {focusThemes.find((f) => f.id === t)?.label}
+              </span>
+            ))}
+            <span>{item.client}</span>
+          </p>
+          <h3 className="leading-snug font-bold text-pretty group-hover:text-primary">{item.title}</h3>
         </div>
-        <p className="text-sm leading-relaxed">{item.summary}</p>
-        <dl className="mt-auto flex flex-col gap-2 border-t pt-3 text-sm">
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-bold leading-6">経済価値</dt>
-            <dd className="leading-relaxed">{item.outcomes.economic}</dd>
+
+        <dl className="flex flex-col gap-4 text-sm">
+          <div className="flex flex-col gap-2 bg-muted p-3">
+            <dt className="text-xs font-bold">生まれた共感・共創</dt>
+            <dd className="flex flex-col gap-2">
+              <PartyChain parties={item.empathy.parties} />
+              <span className="leading-relaxed">{item.empathy.body}</span>
+            </dd>
           </div>
-          <div className="flex gap-3">
-            <dt className="w-16 shrink-0 text-xs font-bold leading-6 text-primary">社会価値</dt>
-            <dd className="leading-relaxed">{item.outcomes.social}</dd>
+          <div className="flex flex-col gap-1 border-l-2 border-primary pl-3">
+            <dt className="text-xs font-bold text-primary">創出した事業・サービス</dt>
+            <dd className="leading-relaxed font-bold">{item.created}</dd>
           </div>
         </dl>
+
+        <div className="mt-auto flex flex-col gap-1.5 border-t pt-3">
+          <p className="text-xs text-muted-foreground">支えたアプローチ</p>
+          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+            {item.supports.map((s) => (
+              <li key={s}>{`#${s}`}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </Link>
   )
@@ -106,13 +131,13 @@ export function CasesExplorer({
       {showFilter && (
         <div className="flex flex-col gap-4 bg-muted p-5 md:p-6">
           <FilterRow
-            label="社会課題軸"
+            label="共感のテーマ"
             options={focusThemes.map((t) => ({ value: t.id, label: t.label }))}
             value={theme}
             onChange={setTheme}
           />
           <FilterRow
-            label="サービス領域"
+            label="支えたアプローチ"
             options={domains.map((d) => ({ value: d.id, label: d.title }))}
             value={domain}
             onChange={setDomain}

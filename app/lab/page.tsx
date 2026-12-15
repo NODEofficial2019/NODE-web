@@ -18,7 +18,7 @@ export default function LabIndex() {
   return (
     <SectionIndex section={section} hideCards>
       <section aria-labelledby="lab-cases" className="flex flex-col gap-8">
-        <SectionHeading id="lab-cases" title="Cases" sub="事例" lead={casesPage.summary} />
+        <SectionHeading id="lab-cases" title="Cases" sub="共感が生んだ事業・サービス" lead={casesPage.summary} />
         <CasesExplorer limit={3} showFilter={false} />
         <MoreButton href="/lab/cases">事例一覧を見る</MoreButton>
       </section>

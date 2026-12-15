@@ -83,7 +83,7 @@ export function SectionIndex({
       <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
       <Container className="flex flex-col gap-16 py-14">
-        <PageTitle title={section.title} lead={section.lead} />
+        <PageTitle eyebrow={section.eyebrow} title={section.title} lead={section.lead} foundation={section.foundation} />
         {children}
         {hideCards ? null : groups.length > 0 ? (
           groups.map((g) => (
@@ -125,7 +125,12 @@ export function SubpageShell({
       />
       <SectionTabs section={section} currentSlug={current.slug} />
       <Container className="flex flex-col gap-14 py-14">
-        <PageTitle eyebrow={current.group ?? section.ja} title={title ?? current.label} lead={lead ?? current.summary} />
+        <PageTitle
+          eyebrow={title || current.catch ? current.label : (current.group ?? section.ja)}
+          title={title ?? current.catch ?? current.label}
+          lead={lead ?? current.summary}
+          foundation={title ? undefined : current.foundation}
+        />
         <div className="flex flex-col gap-10">{children}</div>
 
         <nav aria-labelledby="sibling-nav" className="flex flex-col gap-6 border-t pt-12">
