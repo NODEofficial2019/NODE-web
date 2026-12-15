@@ -2,30 +2,14 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getChild, getSection } from '@/lib/sitemap'
 import { SubpageShell } from '@/components/site/page-shells'
-import { DomainMatcher } from '@/components/sections/domain-matcher'
-import { KpiView } from '@/components/sections/kpi-view'
-import { ProcessStepper } from '@/components/sections/process-stepper'
-import {
-  CxConnectContent,
-  CxExContent,
-  DiscussionContent,
-  OpenCommunityContent,
-  PackageContent,
-  StrengthsContent,
-} from '@/components/sections/approach-blocks'
+import { HowWeWorkPage, ProcessPage, ServicesPage } from '@/components/sections/approach-pages'
 
 const section = getSection('approach')
 
 const contents: Record<string, () => React.ReactNode> = {
-  'cx-connect': CxConnectContent,
-  strengths: StrengthsContent,
-  'open-community': OpenCommunityContent,
-  domains: DomainMatcher,
-  kpi: KpiView,
-  process: ProcessStepper,
-  discussion: DiscussionContent,
-  'cx-ex': CxExContent,
-  package: PackageContent,
+  services: ServicesPage,
+  process: ProcessPage,
+  'how-we-work': HowWeWorkPage,
 }
 
 export function generateStaticParams() {

@@ -52,33 +52,204 @@ export const cycleSteps = [
 export const domains = [
   {
     id: 1,
-    title: '顧客と社員の「心」を知る',
+    title: 'ユーザーリサーチ',
+    catch: '顧客と社員の「心」を知る',
     desc: 'アンケートや行動データでは見えない、言葉にならない心の動きまで捉え、経営判断の確かな起点をつくります。',
+    tag: '顧客・社員理解',
   },
   {
     id: 2,
-    title: '共感が収益になる事業・体験の設計',
+    title: '共感と成果を両立するCX設計',
+    catch: '共感が収益になる事業・体験をつくる',
     desc: 'パーパスを商品・サービス・接客の体験に落とし込み、社会への価値と事業の成果が同時に生まれる形を設計します。',
+    tag: 'CX×EX循環',
   },
   {
     id: 3,
     title: '経営指標の再構成',
+    catch: '共感への投資を、成果として測る',
     desc: '売上・利益に加え、顧客価値と従業員価値を測れる指標を整え、共感への投資を経営として説明できる状態にします。',
+    tag: '経営指標',
   },
   {
     id: 4,
-    title: '社員の熱量を育て、現場を自走させる',
+    title: '継続的PDCA伴走・EX活性化',
+    catch: '社員の熱量を育て、現場を自走させる',
     desc: '社員のやりがいがお客さまへの価値に響き合う仕組みをつくり、自分たちで改善を回し続ける組織と人を育てます。',
+    tag: '自走支援',
   },
 ]
 
-export const blockages = [
-  { text: 'AIで効率化は進んだが、競合との差が見えにくくなった', domains: [1, 2] },
-  { text: 'パーパスを掲げたが、事業の数字につながっていない', domains: [2, 3] },
-  { text: '顧客が本当に何に心を動かされているか、データからは見えない', domains: [1] },
-  { text: '社会価値への投資を、取締役会や株主に説明しきれない', domains: [3] },
-  { text: '変革の施策が単発で終わり、現場に根づかない', domains: [4] },
-  { text: '社員の熱量が下がり、お客さまへの価値提供に影響している', domains: [4, 2] },
+export const focusThemes = [
+  {
+    id: 'wellbeing',
+    label: 'ウェルビーイング',
+    desc: '健康、心の豊かさ、生きがい。人の幸せそのものを、事業の価値に変えていく領域です。',
+    tag: 'ウェルビーイング',
+  },
+  {
+    id: 'cocreation',
+    label: '共創・越境コミュニティ',
+    desc: '企業・業界・組織の枠を越え、思いを共有する仲間とともに価値をつくる領域です。',
+    tag: '共創・越境コミュニティ',
+  },
+] as const
+
+export type ThemeId = (typeof focusThemes)[number]['id']
+
+export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseIds: string[] }>> = {
+  1: {
+    wellbeing: {
+      text: 'ウェルビーイング調査や深層インタビューで、生活者の「幸せの実感」を捉え、新しい事業機会を見つける',
+      caseIds: ['sumitomo'],
+    },
+    cocreation: {
+      text: '複数企業の購買・クチコミ・感性のデータを掛け合わせ、市場の兆しを共同で読み解く',
+      caseIds: ['istyle'],
+    },
+  },
+  2: {
+    wellbeing: {
+      text: '健康増進や心の豊かさを、続けたくなる体験と、事業として成り立つ収益モデルとして設計する',
+      caseIds: ['sumitomo', 'tokucha'],
+    },
+    cocreation: {
+      text: '思いの近い企業どうしが顧客体験を持ち寄り、1社では届けられない価値をつくる（コマーケティング）',
+      caseIds: ['dozo'],
+    },
+  },
+  3: {
+    wellbeing: {
+      text: 'お客さまと社員のウェルビーイング実感を、売上・利益と並べて測れる経営指標に落とし込む',
+      caseIds: ['tokyu'],
+    },
+    cocreation: {
+      text: '共創先との協業の成果を共通のものさしで測り、継続投資の判断につなげる',
+      caseIds: ['jt'],
+    },
+  },
+  4: {
+    wellbeing: {
+      text: '社員の働きがいとお客さまの感動体験が響き合う現場を、改善サイクルの中で育てる',
+      caseIds: ['tokyu', 'tokucha'],
+    },
+    cocreation: {
+      text: '部門や企業を越えた横断チームを立ち上げ、自分たちで回せるようになるまで伴走する',
+      caseIds: ['jt', 'istyle'],
+    },
+  },
+}
+
+export const stakeholderLayers = [
+  { id: 'executive', label: '経営層', sub: '社長・取締役・経営企画' },
+  { id: 'business', label: '事業部長', sub: '事業責任者・マーケティング責任者' },
+  { id: 'people', label: '人事・ブランド部門', sub: '人事・広報・インナーブランディング' },
+] as const
+
+export type KpiValueId = 'economic' | 'customer' | 'employee'
+
+export const stakeholderIssues: {
+  layer: (typeof stakeholderLayers)[number]['id']
+  issue: string
+  domains: number[]
+  kpis: { value: KpiValueId; metric: string }[]
+  effect: string
+  caseId?: string
+}[] = [
+  {
+    layer: 'executive',
+    issue: '共感や満足度といった感覚的な指標が、どう収益や客観的なKPIに結びつくのかわからない',
+    domains: [3, 1],
+    kpis: [
+      { value: 'customer', metric: 'NPS（推奨度）' },
+      { value: 'economic', metric: 'LTV・売上' },
+    ],
+    effect:
+      '自社の顧客データで「推奨度が上がると、どれだけ継続率や売上が変わるか」を検証し、感覚的な指標を、収益と結びついた経営指標として定義します。',
+    caseId: 'sumitomo',
+  },
+  {
+    layer: 'executive',
+    issue: '社会価値への投資を、取締役会や株主に説明しきれない',
+    domains: [3, 2],
+    kpis: [
+      { value: 'customer', metric: 'ウェルビーイング実感' },
+      { value: 'economic', metric: '資本効率・時価総額' },
+    ],
+    effect:
+      'パーパスから収益までの因果の道筋を描き、非財務への投資を「将来の経済価値」として説明できる指標体系を整えます。',
+    caseId: 'tokyu',
+  },
+  {
+    layer: 'executive',
+    issue: 'AIで効率化は進んだが、競合との差が見えにくくなった',
+    domains: [1, 2],
+    kpis: [
+      { value: 'customer', metric: 'NPS（推奨度）' },
+      { value: 'economic', metric: '売上・利益' },
+    ],
+    effect:
+      '言葉にならない顧客の本音から、真似されにくい体験価値を見つけ、価格競争に頼らない成長の柱を設計します。',
+    caseId: 'istyle',
+  },
+  {
+    layer: 'business',
+    issue: '顧客が本当に何に心を動かされているのか、データからは見えない',
+    domains: [1],
+    kpis: [{ value: 'customer', metric: 'ウェルビーイング実感' }],
+    effect:
+      '定量データに加え、深層インタビューや感性の分析で「なぜ選ばれるのか」を言語化し、打つべき施策を明確にします。',
+    caseId: 'sumitomo',
+  },
+  {
+    layer: 'business',
+    issue: '短期の売上目標に追われ、中長期の顧客関係づくりが評価されない',
+    domains: [3, 4],
+    kpis: [
+      { value: 'customer', metric: 'NPS（推奨度）' },
+      { value: 'economic', metric: 'LTV' },
+    ],
+    effect:
+      '短期の売上と並べて、推奨度やLTVといった先行指標を追う仕組みをつくり、中長期の取り組みを正当に評価できるようにします。',
+    caseId: 'tokyu',
+  },
+  {
+    layer: 'business',
+    issue: '新しい施策やサービスが単発で終わり、現場に定着しない',
+    domains: [4, 2],
+    kpis: [
+      { value: 'employee', metric: 'やりがい・熱狂度' },
+      { value: 'economic', metric: '売上・利益' },
+    ],
+    effect:
+      '小さく試して成果を証明し、改善サイクルと担い手の育成をセットで回すことで、施策を現場の仕事として根づかせます。',
+    caseId: 'jt',
+  },
+  {
+    layer: 'people',
+    issue: 'パーパスを策定したが、社員の行動や事業成果につながっていない',
+    domains: [4, 2],
+    kpis: [
+      { value: 'employee', metric: 'eNPS' },
+      { value: 'customer', metric: 'NPS（推奨度）' },
+    ],
+    effect:
+      'パーパスを社員一人ひとりの「仕事の意味」に翻訳し、お客さまへの価値提供の場面と結びつけることで、行動と成果の変化を測れるようにします。',
+    caseId: 'tokucha',
+  },
+  {
+    layer: 'people',
+    issue: 'エンゲージメント施策が、事業の成果と切り離されてしまっている',
+    domains: [4, 3],
+    kpis: [
+      { value: 'employee', metric: 'eNPS' },
+      { value: 'customer', metric: 'NPS（推奨度）' },
+      { value: 'economic', metric: '売上・利益' },
+    ],
+    effect:
+      '従業員価値 → 顧客価値 → 経済価値のつながりを指標で可視化し、人への投資が事業成果に効いていることを示せるようにします。',
+    caseId: 'tokyu',
+  },
 ]
 
 export const kpiValues = [
@@ -108,20 +279,43 @@ export const kpiValues = [
 export const processStages = [
   { id: 'vision', label: '構想', en: 'Vision' },
   { id: 'proof', label: '実証', en: 'Proof' },
-  { id: 'self', label: '自走', en: 'Self-run' },
+  { id: 'implement', label: '実装・自走', en: 'Implement' },
 ]
 
-export const processPhases = [
+export const processPhases: {
+  stage: string
+  title: string
+  node: string
+  client: string
+  lead: number
+  topics?: string[]
+  trial?: string
+}[] = [
   {
     stage: 'vision',
-    title: '経営課題と「心」の現状把握',
-    node: '経営層・社員・お客さまの声を聞き、共感が生まれている所と止まっている所を可視化',
-    client: '経営と現場が、同じ事実をもとに課題を語れている',
-    lead: 80,
+    title: '方針立案ディスカッション',
+    node: '発注やRFPを前提にせず、経営・事業の悩みをそのまま伺い、問いを立てながら議論すべき論点を整理',
+    client: '何から変革に着手すべきか、経営としての論点がそろっている',
+    lead: 90,
+    topics: [
+      '自社にとっての「共感価値」とは何か',
+      'どの事業から変革に着手すべきか',
+      '社会価値への投資を、どう成果として測り説明するか',
+      '社内の誰を、どう巻き込むべきか',
+    ],
+    trial: '経営課題・仮説ディスカッション／経営層向け勉強会',
   },
   {
     stage: 'vision',
-    title: '変革構想・方針立案',
+    title: '現状把握・ユーザーリサーチ',
+    node: '経営層・社員・お客さまの声を聞き、共感が生まれている所と止まっている所を可視化',
+    client: '経営と現場が、同じ事実をもとに課題を語れている',
+    lead: 80,
+    trial: '2週間クイック顧客理解調査',
+  },
+  {
+    stage: 'vision',
+    title: '変革構想・KPI設計',
     node: 'パーパスから収益までの道筋と、3つの価値で何を測るかを描く',
     client: '目指す姿と成果の測り方に、経営と現場が合意している',
     lead: 70,
@@ -129,9 +323,10 @@ export const processPhases = [
   {
     stage: 'proof',
     title: 'プロトタイピング',
-    node: '新しい体験や業務を小さく試作し、お客さまと社員の反応で磨き込む',
+    node: '新しい体験や業務を、AIも使ってすばやく試作し、お客さまと社員の反応で磨き込む',
     client: '仮説を自分たちで立て、反応から学ぶ進め方を体感している',
     lead: 55,
+    trial: '3週間クイックプロトタイプ開発＆検証',
   },
   {
     stage: 'proof',
@@ -141,15 +336,31 @@ export const processPhases = [
     lead: 40,
   },
   {
-    stage: 'self',
-    title: '本格展開・自走化',
-    node: '改善サイクルの業務設計と、実践を通じた人材育成（OJT）で展開を支援',
+    stage: 'implement',
+    title: '本格展開・実装',
+    node: '成果の出た施策を事業と組織に実装し、パーパス浸透（インナーブランディング）とあわせて現場に根づかせる',
+    client: '現場が「自分ごと」として施策を運用し始めている',
+    lead: 30,
+  },
+  {
+    stage: 'implement',
+    title: '自走化・継続改善',
+    node: '改善サイクルの業務設計と、実践を通じた人材育成（PBL・OJT）で、自分たちで回せる状態をつくる',
     client: '3つの価値を見ながら、自分たちで改善を回し続けている',
-    lead: 20,
+    lead: 15,
+    trial: '4週間クイックPBL（課題解決型の研修）',
   },
 ]
 
-export const caseTags = ['共感価値経営', 'ウェルビーイング', 'CX×EX循環', '顧客・社員理解', '経営指標', '自走支援']
+export const caseTags = [
+  '共感価値経営',
+  'ウェルビーイング',
+  '共創・越境コミュニティ',
+  'CX×EX循環',
+  '顧客・社員理解',
+  '経営指標',
+  '自走支援',
+]
 
 export const cases = [
   {
@@ -198,7 +409,7 @@ export const cases = [
     client: 'dōzo',
     title: 'dōzo における共感価値の事業づくり',
     image: '/images/6821_image.jpeg',
-    tags: ['共感価値経営', '顧客・社員理解'],
+    tags: ['共感価値経営', '共創・越境コミュニティ', 'CX×EX循環'],
     result: '',
     background: 'dōzo において、共感価値を軸にした事業づくりに取り組んだ事例です。',
     approach: '',
@@ -210,7 +421,7 @@ export const cases = [
     client: '日本たばこ産業株式会社',
     title: 'マーケティング・インテリジェンスチームを創生し、変革の架け橋へ',
     image: '/images/2514_image.jpeg',
-    tags: ['経営指標', '自走支援'],
+    tags: ['共創・越境コミュニティ', '経営指標', '自走支援'],
     result: '変革を担う横断チームの立ち上げ',
     background: '市場の変化に対応し、データと顧客理解をもとに意思決定できる組織が求められていた。',
     approach: '社内のキーパーソンとともに、マーケティング・インテリジェンスチームの役割と運用の型を設計した。',
@@ -222,7 +433,7 @@ export const cases = [
     client: 'アイスタイル×NODE',
     title: '新会社設立で実現する「共創マーケティング」の可能性',
     image: '/images/2515_image.jpeg',
-    tags: ['共感価値経営', '顧客・社員理解'],
+    tags: ['共創・越境コミュニティ', '顧客・社員理解', '自走支援'],
     result: 'アイスタイルデータコンサルティング株式会社を共同設立',
     background: '購買・クチコミ・感性のデータを、ブランドと生活者の共創につなげたい。',
     approach: '両社の強みを持ち寄り、共同で新会社を設立。データから「兆し」をつかむ共創マーケティングを推進。',

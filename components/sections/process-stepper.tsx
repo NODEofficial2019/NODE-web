@@ -60,6 +60,24 @@ export function ProcessStepper() {
           <p className="text-xs font-bold tracking-widest text-accent uppercase">クライアントの状態</p>
           <p className="leading-relaxed">{phase.client}</p>
         </div>
+        {phase.topics && (
+          <div className="flex flex-col gap-2 md:col-span-2">
+            <p className="text-xs font-bold text-primary">たとえば、こんな論点から</p>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {phase.topics.map((t) => (
+                <li key={t} className="bg-muted px-4 py-3 text-sm leading-relaxed font-bold">
+                  {`「${t}」`}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {phase.trial && (
+          <p className="text-sm leading-relaxed md:col-span-2">
+            <span className="mr-2 text-xs font-bold text-primary">小さく始めるなら</span>
+            {phase.trial}
+          </p>
+        )}
         <div className="flex flex-col gap-2 md:col-span-2">
           <div className="flex justify-between text-xs font-bold">
             <span className="text-primary">{`NODEの主導 ${phase.lead}%`}</span>

@@ -222,7 +222,7 @@ export function EmpathyEconomyContent() {
         <p className="leading-relaxed font-bold text-pretty">
           共感への投資が成果につながっているかは、経済価値・顧客価値・従業員価値の3つのものさしで測ります。
         </p>
-        <MoreButton href="/approach/kpi">新しい経営指標（3つの価値）</MoreButton>
+        <MoreButton href="/approach/services#kpi">成果を測る、3つの価値</MoreButton>
       </ContentBlock>
     </>
   )
@@ -354,36 +354,6 @@ export function StrengthsContent() {
   )
 }
 
-export function DiscussionContent() {
-  const topics = [
-    '自社にとっての「共感価値」とは何か',
-    'どの事業から変革に着手すべきか',
-    '社会価値への投資を、どう成果として測り説明するか',
-    '社内の誰を、どう巻き込むべきか',
-  ]
-  return (
-    <>
-      <div className="flex flex-col gap-6">
-        <SubHeading>RFPの前に、まず経営課題の壁打ちから</SubHeading>
-        <p className="leading-relaxed">
-          発注を前提にせず、経営・事業の悩みをそのまま持ち込んでいただく場です。まだ言葉になっていない問題意識でも構いません。NODEのメンバーが問いを立て、課題を整理しながら、経営として議論すべき論点を一緒に洗い出します。
-        </p>
-      </div>
-      <div className="flex flex-col gap-4">
-        <p className="text-sm font-bold">たとえば、こんな論点から</p>
-        <ul className="grid gap-3 sm:grid-cols-2">
-          {topics.map((t) => (
-            <li key={t} className="bg-muted px-5 py-4 text-sm leading-relaxed font-bold">
-              {`「${t}」`}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <MoreButton href="/contact">お問い合わせ</MoreButton>
-    </>
-  )
-}
-
 const supports = [
   {
     label: 'CX',
@@ -445,139 +415,6 @@ export function CxExContent() {
         <p className="text-sm leading-relaxed text-muted-foreground">
           エンゲージメントの高い企業ほど業績も好調であること、そして世代を問わず「お客さまからの感謝」が働きがいの源泉であることは、各種の調査でも示されています。
         </p>
-      </div>
-    </>
-  )
-}
-
-const serviceLineup = [
-  { title: '共感価値経営への変革支援', note: '目指す姿と成果の測り方を定め、何から始めるかを経営とともに決めます。' },
-  { title: '顧客・価値づくり（CX）', note: 'お客さまに選ばれ続け、推奨される体験と事業をつくります。' },
-  { title: '社員・人づくり（EX）', note: '社員のやりがいと熱量を高め、変革を担う人と組織を育てます。' },
-  { title: '共創・仲間づくり', note: '思いの近い企業と組み、1社では生み出せない成長機会をつくります。' },
-]
-
-const trialPacks = [
-  { for: 'まずは経営課題を整理したい', name: '経営課題・仮説ディスカッション' },
-  { for: 'お客さまの本音を、意思決定の材料にしたい', name: '2週間クイック顧客理解調査' },
-  { for: '新しい事業・サービスの勝ち筋を早く確かめたい', name: '3週間クイックプロトタイプ開発＆検証' },
-  { for: '変革を担う人材を、実践の中で育てたい', name: '4週間クイックPBL（課題解決型の研修）' },
-  { for: '経営陣で、これからの経営の考え方をそろえたい', name: '経営層向け勉強会（共感価値経営）' },
-]
-
-const themePackages = [
-  {
-    title: '事業方針・経営指標づくり',
-    desc: '目指す姿と、経済価値・顧客価値・従業員価値で何を測るかを決めます。',
-    depts: '経営企画部・事業企画部',
-  },
-  {
-    title: '商品体験づくり／リブランディング',
-    desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
-    depts: '商品部・ブランド部',
-  },
-  {
-    title: '新規事業・サービス開発',
-    desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
-    depts: '新規事業開発部・CX企画部・デジタルサービス部',
-  },
-  {
-    title: '会員・ファンとの長期関係づくり',
-    desc: '一度きりの取引ではなく、長く応援してくれるお客さまとの関係を育て、LTVを高めます。',
-    depts: '事業部・マーケティング部・CRM推進部',
-  },
-  {
-    title: 'CX変革・組織づくり',
-    desc: 'お客さまへの価値を高め続けられる組織とチームをつくります。',
-    depts: 'CX企画部・事業企画部・顧客価値創造部',
-  },
-  {
-    title: 'パーパス浸透（インナーブランディング）',
-    desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
-    depts: '経営企画部・人事部門・ブランドコミュニケーション部・企業内大学',
-  },
-  {
-    title: '変革人材の育成（PBL）',
-    desc: '実際の経営課題に取り組みながら、次の変革を担う人材を育てます。',
-    depts: '人事部門・企業内大学・新規事業開発部',
-  },
-  {
-    title: '企業間の共創による成長',
-    desc: '取引先やパートナー企業と思いを共有し、共同で新しい価値と事業機会を生み出します。',
-    depts: '事業部・営業企画部・アライアンス推進部',
-  },
-]
-
-export function PackageContent() {
-  const steps = [
-    { title: '構想する', desc: '経営と社員の思いを聞き、自社にとっての共感価値を言葉にする' },
-    { title: '実践する', desc: '現場の業務や体験に落とし込み、小さく試して手ごたえを確かめる' },
-    { title: '浸透させる', desc: '成果と物語を社内で共有し、日々の行動と文化として根づかせる' },
-  ]
-  return (
-    <>
-      <div className="flex flex-col gap-6">
-        <SubHeading>NODEのサービスは、大きく4つです</SubHeading>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          {serviceLineup.map((s) => (
-            <li key={s.title} className="flex flex-col gap-2 bg-muted p-6">
-              <span className="text-lg font-bold text-primary">{s.title}</span>
-              <span className="leading-relaxed">{s.note}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-6">
-        <SubHeading>まずは、小さく試すことから</SubHeading>
-        <p className="leading-loose">
-          最初から大きな投資を決める必要はありません。
-          <br />
-          短い期間で試し、経営として手ごたえを確かめてから次の判断ができます。
-        </p>
-        <ul className="flex flex-col border-t">
-          {trialPacks.map((t) => (
-            <li key={t.name} className="flex flex-col gap-1 border-b py-5 md:flex-row md:items-center md:gap-10">
-              <span className="text-sm text-muted-foreground md:w-80 md:shrink-0">{`「${t.for}」という方に`}</span>
-              <span className="text-lg font-bold">{t.name}</span>
-            </li>
-          ))}
-        </ul>
-        <MoreButton href="/contact">お問い合わせ</MoreButton>
-      </div>
-
-      <div className="flex flex-col gap-6">
-        <SubHeading>経営テーマに合わせた進め方</SubHeading>
-        <p className="leading-loose">取り組みたい経営テーマに合わせて、進め方の型をご用意しています。</p>
-        <ul className="grid gap-4 md:grid-cols-2">
-          {themePackages.map((p) => (
-            <li key={p.title} className="flex flex-col gap-3 border p-6">
-              <span className="text-lg font-bold">{p.title}</span>
-              <span className="leading-relaxed">{p.desc}</span>
-              <span className="mt-auto border-t pt-3 text-xs leading-relaxed text-muted-foreground">
-                {`よくご相談いただく部署：${p.depts}`}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="flex flex-col gap-6 border p-6 md:p-10">
-        <span className="text-xs font-bold text-primary">Package 例</span>
-        <SubHeading>共感価値経営のためのパーパス浸透支援</SubHeading>
-        <ol className="grid gap-4 md:grid-cols-3">
-          {steps.map((s, i) => (
-            <li key={s.title} className="flex flex-col gap-2 bg-muted p-5">
-              <span className="text-xs font-bold text-primary">{`STEP ${i + 1}`}</span>
-              <span className="font-bold">{s.title}</span>
-              <span className="text-sm leading-relaxed">{s.desc}</span>
-            </li>
-          ))}
-        </ol>
-        <dl className="flex flex-col gap-1 border-t pt-6 text-sm">
-          <dt className="font-bold">こんな方に</dt>
-          <dd className="text-muted-foreground">パーパスを策定したが、社員の行動や事業の成果につながっていない</dd>
-        </dl>
       </div>
     </>
   )

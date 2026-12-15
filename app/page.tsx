@@ -4,7 +4,7 @@ import { pathSteps } from '@/lib/content'
 import { getSection } from '@/lib/sitemap'
 import { HeroSlider } from '@/components/sections/hero-slider'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
-import { DomainMatcher } from '@/components/sections/domain-matcher'
+import { StakeholderMap } from '@/components/sections/stakeholder-map'
 import { CasesExplorer } from '@/components/sections/cases-explorer'
 import { InsightsList } from '@/components/sections/insights-block'
 import { ChildCards } from '@/components/site/page-shells'
@@ -73,8 +73,8 @@ export default function Home() {
 
         <section aria-labelledby="approach" className="flex flex-col gap-8">
           <SectionHeading id="approach" title={approach.label} sub={approach.ja} lead={approach.lead} />
-          <DomainMatcher />
-          <ChildCards section={approach} items={approach.children.slice(1)} />
+          <StakeholderMap />
+          <ChildCards section={approach} />
           <MoreButton href={approach.href}>{`${approach.label} - ${approach.ja}`}</MoreButton>
         </section>
 

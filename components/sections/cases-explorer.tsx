@@ -5,8 +5,16 @@ import Link from 'next/link'
 import { caseTags, cases } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
-export function CasesExplorer({ limit, showFilter = true }: { limit?: number; showFilter?: boolean }) {
-  const [tag, setTag] = useState<string | null>(null)
+export function CasesExplorer({
+  limit,
+  showFilter = true,
+  initialTag = null,
+}: {
+  limit?: number
+  showFilter?: boolean
+  initialTag?: string | null
+}) {
+  const [tag, setTag] = useState<string | null>(initialTag)
   const filtered = cases.filter((c) => !tag || c.tags.includes(tag))
   const visible = limit ? filtered.slice(0, limit) : filtered
 
