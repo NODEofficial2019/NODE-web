@@ -512,15 +512,70 @@ export const wellbeingLab = {
   ],
 }
 
-export const communityGroups = [
+export type NodeSide = 'core' | 'economic' | 'social'
+
+export const nodeSides: Record<NodeSide, { en: string; label: string; role: string; desc: string }> = {
+  core: {
+    en: 'Core NODE',
+    label: 'コアノード',
+    role: '思想とビジネスモデルの共有者',
+    desc: '実践の場を運営し、クライアントとともに経済価値と社会価値の両立に責任を持つ、NODEの経営陣と社員です。',
+  },
+  economic: {
+    en: 'Open NODE',
+    label: '経済価値を支える仲間',
+    role: '事業成果づくりの支援',
+    desc: '経営の知見、事業の基盤、協業の機会を持ち寄り、共感を売上・利益といった事業の成果へと変える力を支えます。',
+  },
+  social: {
+    en: 'Open NODE',
+    label: '社会価値を支える仲間',
+    role: '社会への価値づくりの支援',
+    desc: '社会課題の現場や次の世代とつながり、人の幸せにつながる価値の源泉と、その問いを支えます。',
+  },
+}
+
+export const nodeGroups: {
+  id: string
+  side: NodeSide
+  title: string
+  short: string
+  desc: string
+  members: { name: string; role: string }[]
+}[] = [
+  {
+    id: 'management',
+    side: 'core',
+    title: '経営陣',
+    short: '経営陣',
+    desc: '共感価値経営の思想を掲げ、NODEという実践の場の舵を取ります。',
+    members: [
+      { name: '金 均', role: '代表取締役' },
+      { name: '下浦 敦史', role: '取締役COO' },
+      { name: '合田 未怜', role: '取締役 コンサルティング事業担当' },
+      { name: '佃 慎一郎', role: '社外取締役／STARTO ENTERTAINMENT 取締役COO（元アットコスメストア初代社長、元PPIH 執行役員/CDO）' },
+    ],
+  },
+  {
+    id: 'consultants',
+    side: 'core',
+    title: 'NODEコンサルタント',
+    short: 'コンサルタント',
+    desc: '経営と現場の間に立ち、クライアントの社員とともに汗をかきながら、変革を成果まで運びます。',
+    members: [
+      { name: '豊永 泰士', role: 'シニアディレクター' },
+      { name: '山内 健太郎', role: 'ディレクター' },
+      { name: '伊藤 英里', role: 'マネージャー' },
+      { name: '井上 晃徳', role: 'マネージャー' },
+    ],
+  },
   {
     id: 'advisors',
-    title: '顧問・客員／経営陣',
-    desc: '企業経営の最前線を歩んできた経営者・実務家が、変革の方向性と覚悟をともに描きます。',
+    side: 'economic',
+    title: '顧問・客員ディレクター',
+    short: '顧問・客員',
+    desc: '企業経営の最前線を歩んできた経営者・実務家が、思想を共有する個人協働者として、変革の方向性と事業成果づくりを支えます。',
     members: [
-      { name: '金 均', role: 'NODE 代表取締役' },
-      { name: '下浦 敦史', role: 'NODE 取締役COO' },
-      { name: '佃 慎一郎', role: 'NODE 社外取締役／STARTO ENTERTAINMENT 取締役COO（元アットコスメストア初代社長、元PPIH 執行役員/CDO）' },
       { name: '相澤 利彦', role: '顧問・イノベーションプロデューサー／TSUNAGU・パートナーズ 代表取締役（元am/pmジャパン 代表取締役社長、元ダイエーCIO）' },
       { name: '竹内 崇也', role: 'エグゼクティブディレクター／Q-inks 代表取締役（元デジタルガレージ 上級執行役員、元カカクコム 上席執行役員）' },
       { name: '八木 克全', role: '客員ディレクター／電通コンサルティング 代表取締役 社長執行役員' },
@@ -530,8 +585,10 @@ export const communityGroups = [
   },
   {
     id: 'partners',
-    title: '共同設立会社・パートナー',
-    desc: '1社では生み出せない価値を、強みを持ち寄ってともにつくる共創パートナーです。',
+    side: 'economic',
+    title: '共同設立会社・パートナー企業',
+    short: '共創パートナー企業',
+    desc: '新しいソリューションをともに生み出す協業企業と、NODEの事業を支えるアライアンス企業です。',
     members: [
       { name: 'アイスタイルデータコンサルティング', role: '共同設立会社' },
       { name: '電通コンサルティング', role: 'パートナー' },
@@ -541,19 +598,22 @@ export const communityGroups = [
     ],
   },
   {
-    id: 'consultants',
-    title: 'NODEコンサルタント',
-    desc: '経営と現場の間に立ち、クライアントの社員とともに汗をかきながら、変革を成果まで運ぶメンバーです。',
-    members: [
-      { name: '合田 未怜', role: '取締役 コンサルティング事業担当' },
-      { name: '豊永 泰士', role: 'シニアディレクター' },
-      { name: '山内 健太郎', role: 'ディレクター' },
-      { name: '伊藤 英里', role: 'マネージャー' },
-      { name: '井上 晃徳', role: 'マネージャー' },
-    ],
+    id: 'social-entrepreneurs',
+    side: 'social',
+    title: '社会起業家ネットワーク',
+    short: 'Well-being Lab',
+    desc: '社会課題に向き合う起業家・実践者・研究者が集まるコミュニティの場です。ここで生まれる問いと知見が、NODEの支援の源泉になります。',
+    members: [],
+  },
+  {
+    id: 'talents',
+    side: 'social',
+    title: '次世代の担い手',
+    short: '学生・若手人材',
+    desc: '学生やインターン、若手人材が実践の場に加わり、新しい世代の視点を持ち込みながら、「人のために働く」次の社会の担い手へと育ちます。',
+    members: [],
   },
 ]
-
 
 export const mvv = [
   {

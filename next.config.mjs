@@ -25,6 +25,10 @@ const nextConfig = {
       })),
       { source: '/purpose/open-community', destination: '/approach/how-we-work', permanent: true },
       { source: '/lab/insights/:slug', destination: '/lab/insights', permanent: true },
+      { source: '/community/advisors', destination: '/community#advisors', permanent: true },
+      { source: '/community/partners', destination: '/community#partners', permanent: true },
+      { source: '/community/consultants', destination: '/community#consultants', permanent: true },
+      { source: '/community/social-entrepreneurs', destination: '/community#social-entrepreneurs', permanent: true },
       { source: '/lab/cases/tokucha', destination: '/lab/cases', permanent: false },
       { source: '/lab/cases/dozo', destination: '/lab/cases', permanent: false },
     ]

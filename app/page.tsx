@@ -5,6 +5,7 @@ import { getSection } from '@/lib/sitemap'
 import { HeroSlider } from '@/components/sections/hero-slider'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
 import { StakeholderMap } from '@/components/sections/stakeholder-map'
+import { NodeDiagram } from '@/components/sections/community-blocks'
 import { CasesExplorer } from '@/components/sections/cases-explorer'
 import { InsightsList } from '@/components/sections/insights-block'
 import { ChildCards } from '@/components/site/page-shells'
@@ -89,7 +90,7 @@ export default function Home() {
 
         <section aria-labelledby="community" className="flex flex-col gap-8">
           <SectionHeading id="community" title={community.label} sub={community.ja} lead={community.lead} />
-          <ChildCards section={community} />
+          <NodeDiagram />
           <MoreButton href={community.href}>{`${community.label} - ${community.ja}`}</MoreButton>
         </section>
       </Container>

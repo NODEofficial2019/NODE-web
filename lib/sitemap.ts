@@ -118,28 +118,7 @@ export const sections: SiteSection[] = [
     banner: '/images/banner-community.jpeg',
     title: '志を同じくする人と企業が、組織を超えて集まる',
     lead: 'NODEにとって、人の幸せを事業の目的とする企業・パートナー・志ある人材は、すべてお客さまであり仲間です。テーマごとに組織や年代を超えて集まり、知恵と情熱と苦労を分かち合いながら、変革を成果へと運びます。',
-    children: [
-      {
-        slug: 'advisors',
-        label: '顧問・客員／経営陣',
-        summary: '企業経営の最前線を歩んできた経営者・実務家が、変革の方向性と覚悟をともに描きます。',
-      },
-      {
-        slug: 'partners',
-        label: '共同設立会社・パートナー',
-        summary: '1社では生み出せない価値を、強みを持ち寄ってともにつくる共創パートナーです。',
-      },
-      {
-        slug: 'social-entrepreneurs',
-        label: '社会起業家ネットワーク（Well-living LAB）',
-        summary: '社会課題に向き合う起業家とつながり、社会価値を生み出す取り組みを、NODEの事業とは切り分けて育てています。',
-      },
-      {
-        slug: 'consultants',
-        label: 'NODEコンサルタント',
-        summary: '経営と現場の間に立ち、クライアントの社員とともに汗をかきながら、変革を成果まで運ぶメンバーです。',
-      },
-    ],
+    children: [],
   },
 ]
 
