@@ -27,6 +27,13 @@
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
+  --font-condensed: var(--font-barlow-condensed), var(--font-noto-sans-jp), sans-serif;
+  --color-wll-ground: var(--wll-ground);
+  --color-wll-ink: var(--wll-ink);
+  --color-wll-sub: var(--wll-sub);
+  --color-wll-accent: var(--wll-accent);
+  --color-wll-mark-from: var(--wll-mark-from);
+  --color-wll-mark-to: var(--wll-mark-to);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -58,6 +65,14 @@
   --input: #e3e3e3;
   --ring: #16839a;
   --radius: 0.125rem;
+
+  /* Scoped to the Well-being Lab section, sampled from well-living-lab.life */
+  --wll-ground: #f0f0f0;
+  --wll-ink: #000000;
+  --wll-sub: #777777;
+  --wll-accent: #ef8a4c;
+  --wll-mark-from: #a9bde4;
+  --wll-mark-to: #f6c9a6;
 }
 
 .banner-overlay {

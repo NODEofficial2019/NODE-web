@@ -97,7 +97,7 @@ export const sections: SiteSection[] = [
     children: [
       {
         slug: 'cases',
-        group: 'Cases ― 成果で証明する',
+        group: 'Cases',
         label: '事例一覧',
         summary: 'クライアント支援の過去事例です。社会課題軸 × サービス領域で絞り込め、経済価値・社会価値の両面の成果をご覧いただけます。',
       },

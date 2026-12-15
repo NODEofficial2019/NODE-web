@@ -1,6 +1,13 @@
+import { Barlow_Condensed } from 'next/font/google'
 import { ArrowUpRight } from 'lucide-react'
 import { insights, wellbeingLab } from '@/lib/content'
 import { cn } from '@/lib/utils'
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['300', '400'],
+  variable: '--font-barlow-condensed',
+})
 
 export function InsightsList({ limit, featured = false }: { limit?: number; featured?: boolean }) {
   const items = limit ? insights.slice(0, limit) : insights
@@ -37,23 +44,40 @@ export function InsightsList({ limit, featured = false }: { limit?: number; feat
 
 export function WellbeingLabSection() {
   return (
-    <section aria-labelledby="wellbeing-lab" className="grid gap-px bg-border md:grid-cols-[2fr_3fr]">
-      <div className="flex flex-col justify-between gap-6 bg-primary p-6 text-primary-foreground md:p-8">
-        <div className="flex flex-col gap-1">
-          <span className="text-xs font-bold opacity-80">先行研究のメディア・取り組み</span>
-          <h2 id="wellbeing-lab" className="text-2xl font-bold md:text-3xl">
-            {wellbeingLab.name}
-          </h2>
-          <span className="text-sm">{wellbeingLab.ja}</span>
+    <section
+      aria-labelledby="wellbeing-lab"
+      className={cn(barlowCondensed.variable, 'grid border border-wll-ink bg-wll-ground text-wll-ink md:grid-cols-[2fr_3fr]')}
+    >
+      <div className="flex flex-col justify-between gap-10 border-b border-wll-ink p-8 md:border-r md:border-b-0 md:p-10">
+        <div className="flex flex-col gap-3">
+          <div className="relative w-fit pt-3 pl-3">
+            <span
+              className="absolute top-0 left-0 h-7 w-16 rounded-full bg-linear-to-r from-wll-mark-from to-wll-mark-to"
+              aria-hidden="true"
+            />
+            <h2 id="wellbeing-lab" className="relative font-condensed text-5xl leading-none font-light md:text-6xl">
+              {wellbeingLab.name}
+            </h2>
+          </div>
+          <p className="text-sm tracking-[0.3em]">{wellbeingLab.ja}</p>
         </div>
-        <p className="text-lg leading-relaxed font-bold text-balance">{wellbeingLab.question}</p>
+        <p className="text-base leading-loose tracking-[0.2em] text-pretty md:text-lg">
+          {'より良く'}
+          <span className="text-wll-accent">生きる</span>
+          {'ために、社会価値と経済価値をどう折り合わせるか。'}
+        </p>
       </div>
-      <div className="flex flex-col gap-5 bg-background p-6 md:p-8">
-        <p className="leading-relaxed">{wellbeingLab.body}</p>
-        <ul className="flex flex-col gap-2">
+
+      <div className="flex flex-col gap-8 p-8 md:p-10">
+        <div className="flex flex-col gap-3">
+          <p className="font-condensed text-sm tracking-[0.2em] uppercase">About</p>
+          <p className="text-sm leading-loose tracking-wider">{wellbeingLab.body}</p>
+        </div>
+        <ul className="flex flex-col border-b border-wll-ink">
           {wellbeingLab.points.map((p) => (
-            <li key={p} className="border-b pb-2 text-sm font-bold">
-              {p}
+            <li key={p.en} className="flex items-baseline gap-6 border-t border-wll-ink py-3">
+              <span className="w-20 shrink-0 font-condensed text-base tracking-[0.15em] uppercase">{p.en}</span>
+              <span className="text-sm tracking-wider text-wll-sub">{p.ja}</span>
             </li>
           ))}
         </ul>
@@ -61,11 +85,14 @@ export function WellbeingLabSection() {
           href={wellbeingLab.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-11 w-full max-w-80 items-center justify-between gap-2 bg-secondary px-5 text-sm font-bold text-secondary-foreground transition-opacity hover:opacity-80"
+          className="group flex h-12 w-full max-w-80 items-center justify-between border border-wll-ink px-6 font-condensed text-lg tracking-[0.15em] uppercase transition-colors hover:bg-wll-ink hover:text-wll-ground"
         >
-          {`${wellbeingLab.name}のサイトへ`}
-          <ArrowUpRight className="size-4" aria-hidden="true" />
-          <span className="sr-only">（外部サイト・新しいタブで開きます）</span>
+          Visit the site
+          <span className="flex items-center gap-2">
+            <span className="size-3 rounded-full bg-wll-mark-to" aria-hidden="true" />
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+          <span className="sr-only">{`${wellbeingLab.ja}のサイト（外部サイト・新しいタブで開きます）`}</span>
         </a>
       </div>
     </section>
