@@ -2,7 +2,6 @@ import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/component
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceMatrix } from '@/components/sections/service-matrix'
-import { StakeholderMap } from '@/components/sections/stakeholder-map'
 import { MoreButton, SubHeading, TextLink } from '@/components/site/ui-parts'
 
 const themePackages = [
@@ -55,17 +54,7 @@ export function ServicesPage() {
           NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。
         </p>
         <ServiceMatrix />
-        <TextLink href="/lab/cases">具体的な事例はLabで紹介しています</TextLink>
-      </section>
-
-      <section aria-labelledby="stakeholder" className="flex flex-col gap-6">
-        <div id="stakeholder">
-          <SubHeading>よくある悩みと、効く支援領域</SubHeading>
-        </div>
-        <p className="leading-relaxed">
-          共感価値経営に取り組む企業から、よく寄せられる悩みです。それぞれの悩みに、どの支援領域が効き、どう価値の循環を生み出すのかを整理しました。
-        </p>
-        <StakeholderMap />
+        <TextLink href="/lab/cases">事例を見る</TextLink>
       </section>
 
       <section aria-labelledby="themes" className="flex flex-col gap-6">
