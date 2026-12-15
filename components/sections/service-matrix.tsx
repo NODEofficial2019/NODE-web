@@ -1,5 +1,5 @@
 import { domains, focusThemes, serviceMatrix } from '@/lib/content'
-import { CaseLinks, TagCasesLink } from '@/components/sections/related-cases'
+import { CaseLinks, FilteredCasesLink } from '@/components/sections/related-cases'
 
 export function ServiceMatrix() {
   return (
@@ -24,7 +24,7 @@ export function ServiceMatrix() {
               <span className="text-xs font-bold text-primary">{`支援領域 ${d.id}`}</span>
               <h3 className="leading-snug font-bold text-balance">{d.title}</h3>
               <p className="text-xs leading-relaxed text-muted-foreground">{d.catch}</p>
-              <TagCasesLink tag={d.tag} />
+              <FilteredCasesLink domain={d.id} label="この領域の事例を見る" />
             </div>
             {focusThemes.map((t) => {
               const cell = serviceMatrix[d.id][t.id]
@@ -32,7 +32,10 @@ export function ServiceMatrix() {
                 <div key={t.id} className="flex flex-col gap-3 bg-background p-4">
                   <span className="text-xs font-bold text-primary md:hidden">{`× ${t.label}`}</span>
                   <p className="text-sm leading-relaxed">{cell.text}</p>
-                  <CaseLinks ids={cell.caseIds} className="mt-auto" />
+                  <div className="mt-auto flex flex-col gap-2">
+                    <CaseLinks ids={cell.caseIds} />
+                    <FilteredCasesLink theme={t.id} domain={d.id} label="この掛け合わせで絞り込む" />
+                  </div>
                 </div>
               )
             })}
@@ -42,7 +45,7 @@ export function ServiceMatrix() {
 
       <div className="flex flex-wrap gap-x-6 gap-y-2">
         {focusThemes.map((t) => (
-          <TagCasesLink key={t.id} tag={t.tag} label={`${t.label}の事例をすべて見る`} />
+          <FilteredCasesLink key={t.id} theme={t.id} label={`${t.label}の事例をすべて見る`} />
         ))}
       </div>
     </div>

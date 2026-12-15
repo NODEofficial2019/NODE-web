@@ -24,6 +24,9 @@ const nextConfig = {
         permanent: true,
       })),
       { source: '/purpose/open-community', destination: '/approach/how-we-work', permanent: true },
+      { source: '/lab/insights/:slug', destination: '/lab/insights', permanent: true },
+      { source: '/lab/cases/tokucha', destination: '/lab/cases', permanent: false },
+      { source: '/lab/cases/dozo', destination: '/lab/cases', permanent: false },
     ]
   },
 }

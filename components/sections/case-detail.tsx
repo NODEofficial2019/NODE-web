@@ -1,10 +1,9 @@
 import Link from 'next/link'
-import { cases } from '@/lib/content'
+import { cases, domains, focusThemes, type CaseItem } from '@/lib/content'
+import { casesHref } from '@/components/sections/related-cases'
 import { SubHeading } from '@/components/site/ui-parts'
 
-type Case = (typeof cases)[number]
-
-export function CaseDetail({ item }: { item: Case }) {
+export function CaseDetail({ item }: { item: CaseItem }) {
   const steps = [
     { label: '背景・課題', body: item.background },
     { label: 'アプローチ・共創のプロセス', body: item.approach },
@@ -20,19 +19,28 @@ export function CaseDetail({ item }: { item: Case }) {
           <dt className="text-xs font-bold text-primary">クライアント</dt>
           <dd className="text-sm">{item.client}</dd>
         </div>
-        {item.result && (
-          <div className="flex flex-col gap-1">
-            <dt className="text-xs font-bold text-primary">主な成果</dt>
-            <dd className="text-sm font-bold">{item.result}</dd>
-          </div>
-        )}
-        <div className="flex flex-col gap-1 sm:col-span-2">
-          <dt className="text-xs font-bold text-primary">領域タグ</dt>
-          <dd className="flex flex-wrap gap-2 text-sm">
-            {item.tags.map((t) => (
-              <span key={t}>{`#${t}`}</span>
+        <div className="flex flex-col gap-1">
+          <dt className="text-xs font-bold text-primary">社会課題軸 × サービス領域</dt>
+          <dd className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+            {item.themes.map((t) => (
+              <Link key={t} href={casesHref({ theme: t })} className="font-bold hover:text-primary hover:underline">
+                {focusThemes.find((f) => f.id === t)?.label}
+              </Link>
+            ))}
+            {item.domains.map((id) => (
+              <Link key={id} href={casesHref({ domain: id })} className="hover:text-primary hover:underline">
+                {domains.find((d) => d.id === id)?.title}
+              </Link>
             ))}
           </dd>
+        </div>
+        <div className="flex flex-col gap-1">
+          <dt className="text-xs font-bold text-primary">成果（経済価値）</dt>
+          <dd className="text-sm font-bold">{item.outcomes.economic}</dd>
+        </div>
+        <div className="flex flex-col gap-1">
+          <dt className="text-xs font-bold text-primary">成果（社会価値）</dt>
+          <dd className="text-sm font-bold">{item.outcomes.social}</dd>
         </div>
       </dl>
 

@@ -17,13 +17,13 @@ const themePackages = [
     title: '商品体験づくり／リブランディング',
     desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
     depts: '商品部・ブランド部',
-    caseIds: ['tokucha'],
+    caseIds: ['tokyu'],
   },
   {
     title: '新規事業・サービス開発',
     desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
     depts: '新規事業開発部・CX企画部・デジタルサービス部',
-    caseIds: ['sumitomo', 'dozo'],
+    caseIds: ['sumitomo', 'istyle'],
   },
   {
     title: '会員・ファンとの長期関係づくり',
@@ -35,13 +35,13 @@ const themePackages = [
     title: 'パーパス浸透（インナーブランディング）',
     desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
     depts: '経営企画部・人事部門・ブランドコミュニケーション部',
-    caseIds: ['tokucha'],
+    caseIds: ['tokyu'],
   },
   {
     title: '企業間の共創・データ連携',
     desc: '取引先やパートナー企業と思いとデータを共有し、共同で新しい価値と事業機会を生み出します。',
     depts: '事業部・営業企画部・アライアンス推進部',
-    caseIds: ['istyle', 'dozo'],
+    caseIds: ['istyle', 'jt'],
   },
 ]
 

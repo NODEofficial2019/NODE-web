@@ -111,11 +111,11 @@ export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseI
   2: {
     wellbeing: {
       text: '健康増進や心の豊かさを、続けたくなる体験と、事業として成り立つ収益モデルとして設計する',
-      caseIds: ['sumitomo', 'tokucha'],
+      caseIds: ['sumitomo', 'tokyu'],
     },
     cocreation: {
-      text: '思いの近い企業どうしが顧客体験を持ち寄り、1社では届けられない価値をつくる（コマーケティング）',
-      caseIds: ['dozo'],
+      text: '思いの近い企業どうしが顧客体験とデータを持ち寄り、1社では届けられない価値をつくる（コマーケティング）',
+      caseIds: ['istyle'],
     },
   },
   3: {
@@ -131,7 +131,7 @@ export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseI
   4: {
     wellbeing: {
       text: '社員の働きがいとお客さまの感動体験が響き合う現場を、改善サイクルの中で育てる',
-      caseIds: ['tokyu', 'tokucha'],
+      caseIds: ['tokyu'],
     },
     cocreation: {
       text: '部門や企業を越えた横断チームを立ち上げ、自分たちで回せるようになるまで伴走する',
@@ -235,7 +235,7 @@ export const stakeholderIssues: {
     ],
     effect:
       'パーパスを社員一人ひとりの「仕事の意味」に翻訳し、お客さまへの価値提供の場面と結びつけることで、行動と成果の変化を測れるようにします。',
-    caseId: 'tokucha',
+    caseId: 'tokyu',
   },
   {
     layer: 'people',
@@ -352,24 +352,35 @@ export const processPhases: {
   },
 ]
 
-export const caseTags = [
-  '共感価値経営',
-  'ウェルビーイング',
-  '共創・越境コミュニティ',
-  'CX×EX循環',
-  '顧客・社員理解',
-  '経営指標',
-  '自走支援',
-]
+export type CaseItem = {
+  id: string
+  client: string
+  title: string
+  image: string
+  themes: ThemeId[]
+  domains: number[]
+  summary: string
+  outcomes: { economic: string; social: string }
+  background: string
+  approach: string
+  outcome: string
+  learning: string
+}
 
-export const cases = [
+export const cases: CaseItem[] = [
   {
     id: 'sumitomo',
     client: '住友生命保険相互会社',
     title: 'リスク管理から健康増進へ。「保険サービス」の価値を展開する挑戦',
     image: '/images/4498_image.jpeg',
-    tags: ['ウェルビーイング', 'CX×EX循環', '顧客・社員理解'],
-    result: 'NPS +31pt / 相談意向 37% → 76%',
+    themes: ['wellbeing'],
+    domains: [1, 2],
+    summary:
+      '健康増進型保険「Vitality」で、デジタル施策より先に「人としての信頼づくり」を起点にしたカスタマーサクセスを、1,400名のモニター顧客と実証。',
+    outcomes: {
+      economic: '相談意向 37% → 76%。営業成果につながる顧客接点を拡大',
+      social: 'NPS +31pt。お客さまの健康増進に、人として寄り添う関係を実現',
+    },
     background:
       'ウェルビーイングを経営の中心に据える住友生命様。健康増進型保険「Vitality」の価値を、お客さまとの長期的な信頼関係と事業成果の両方につなげたい。一方で、営業成果との折り合いや技術先行の施策など、多くの壁があった。',
     approach:
@@ -379,24 +390,18 @@ export const cases = [
     learning: 'デジタル施策より先に「人としての信頼づくり」が関係を強くする、という学びを社内で共有できた。',
   },
   {
-    id: 'tokucha',
-    client: 'サントリー（特茶）',
-    title: '特茶ブランドにおける共感起点の顧客体験づくり',
-    image: '/images/2516_image.jpeg',
-    tags: ['共感価値経営', 'ウェルビーイング', '自走支援'],
-    result: '',
-    background: '特茶ブランドにおいて、生活者の共感を起点とした顧客体験づくりに取り組んだ事例です。',
-    approach: '',
-    outcome: '',
-    learning: '',
-  },
-  {
     id: 'tokyu',
     client: '東急リゾーツ＆ステイ株式会社',
     title: '東急ハーヴェストクラブは顧客満足を超え、感動体験の提供へ',
     image: '/images/6137_image.jpeg',
-    tags: ['CX×EX循環', '経営指標', '自走支援'],
-    result: '日本全国でもっとも会員CXの高いクラブへ',
+    themes: ['wellbeing'],
+    domains: [2, 3, 4],
+    summary:
+      '会員とスタッフ双方の声から「感動体験の型」を言語化。現場とともに改善を回し、体験の質とスタッフのやりがいが響き合う仕組みをつくった。',
+    outcomes: {
+      economic: '日本全国でもっとも会員CXの高いクラブへ。継続・推奨の基盤を強化',
+      social: 'スタッフのやりがい実感が高まり、会員の感動体験を生む現場に',
+    },
     background:
       '会員制リゾートとして高い満足度を得ながらも、「満足」の先にある感動体験と、それを支えるスタッフの熱量をどう高めるかが課題だった。',
     approach:
@@ -405,24 +410,18 @@ export const cases = [
     learning: 'CXの質は、スタッフが自分の仕事に誇りを持てるかどうかと強く結びついている。',
   },
   {
-    id: 'dozo',
-    client: 'dōzo',
-    title: 'dōzo における共感価値の事業づくり',
-    image: '/images/6821_image.jpeg',
-    tags: ['共感価値経営', '共創・越境コミュニティ', 'CX×EX循環'],
-    result: '',
-    background: 'dōzo において、共感価値を軸にした事業づくりに取り組んだ事例です。',
-    approach: '',
-    outcome: '',
-    learning: '',
-  },
-  {
     id: 'jt',
     client: '日本たばこ産業株式会社',
     title: 'マーケティング・インテリジェンスチームを創生し、変革の架け橋へ',
     image: '/images/2514_image.jpeg',
-    tags: ['共創・越境コミュニティ', '経営指標', '自走支援'],
-    result: '変革を担う横断チームの立ち上げ',
+    themes: ['cocreation'],
+    domains: [3, 4],
+    summary:
+      'データと顧客理解にもとづいて意思決定できる組織へ。部門を越えたマーケティング・インテリジェンスチームの役割と運用の型を、社内のキーパーソンとともに設計。',
+    outcomes: {
+      economic: 'データと顧客理解にもとづく、事業の意思決定の仕組みを確立',
+      social: '部門を越えた横断チームが自走し、事業部と経営をつなぐ存在に',
+    },
     background: '市場の変化に対応し、データと顧客理解をもとに意思決定できる組織が求められていた。',
     approach: '社内のキーパーソンとともに、マーケティング・インテリジェンスチームの役割と運用の型を設計した。',
     outcome: 'チームが自走し、事業部と経営をつなぐ役割を担うようになった。',
@@ -433,8 +432,14 @@ export const cases = [
     client: 'アイスタイル×NODE',
     title: '新会社設立で実現する「共創マーケティング」の可能性',
     image: '/images/2515_image.jpeg',
-    tags: ['共創・越境コミュニティ', '顧客・社員理解', '自走支援'],
-    result: 'アイスタイルデータコンサルティング株式会社を共同設立',
+    themes: ['cocreation'],
+    domains: [1, 2, 4],
+    summary:
+      '購買・クチコミ・感性のデータを、ブランドと生活者の共創につなげるため、両社の強みを持ち寄って新会社を共同設立。データから「兆し」をつかむ共創マーケティングを推進。',
+    outcomes: {
+      economic: 'アイスタイルデータコンサルティング株式会社を共同設立し、新たな事業を創出',
+      social: '生活者の声と感性を、ブランドとの共創に活かす企業横断の基盤を構築',
+    },
     background: '購買・クチコミ・感性のデータを、ブランドと生活者の共創につなげたい。',
     approach: '両社の強みを持ち寄り、共同で新会社を設立。データから「兆し」をつかむ共創マーケティングを推進。',
     outcome: '',
@@ -442,41 +447,66 @@ export const cases = [
   },
 ]
 
-export const jasonReport = {
-  label: 'Jason Report',
-  title: '生活者の「心の動き」から読む、次の市場の兆し',
-  question: '人はいま、何に心を動かされ、何にお金と時間を使いたいと思っているのか？',
-  summary:
-    'ウェルビーイング調査や感性の分析など、NODE独自の研究から、時代の変化と生活者の本音を読み解くレポートです。「次の一手」を考える経営・事業の議論の材料としてお使いください。',
-  findings: [] as string[],
-}
+export const insightThemes = ['共感価値経済圏', 'ウェルビーイング', '心の動きの研究', '共創・コマーケティング'] as const
 
-export const insights = [
+export const insights: {
+  kind: string
+  theme: (typeof insightThemes)[number]
+  title: string
+  summary: string
+  date?: string
+  image: string
+}[] = [
   {
-    theme: '共感と市場の潮流',
+    kind: '調査レポート',
+    theme: '心の動きの研究',
+    title: '生活者の「心の動き」から読む、次の市場の兆し',
+    summary:
+      '人はいま、何に心を動かされ、何にお金と時間を使いたいのか。独自の調査・分析から、時代の変化と生活者の本音を読み解き、経営・事業の「次の一手」を考える材料にします。',
+    image: '/images/banner-insights.jpeg',
+  },
+  {
+    kind: 'コラム',
+    theme: '共創・コマーケティング',
     title: '“Co-Marketing”という新しい打ち手 ― 単体CXの限界を超える',
+    summary: '1社だけの顧客体験改善には限界がある。思いの近い企業どうしが体験を持ち寄る、共感価値経済圏の広げ方を考えます。',
     date: '2026.02.05',
     image: '/images/326_thumbnail.png',
   },
   {
+    kind: '視察レポート',
     theme: '心の動きの研究',
     title: '熱を生む国の“お店”から考える、これからの買い物体験 ― 韓国視察現地レポート',
+    summary: '人が集まり、熱が生まれる売り場には何があるのか。現地の店舗から、共感が購買につながる体験の条件を探ります。',
     date: '2026.01.09',
     image: '/images/328_thumbnail.jpeg',
   },
   {
-    theme: '共感と経済価値',
-    title: 'サステナビリティをどうマネタイズするのか ― 金 均 × 菱木信介',
-    date: '2024.05.07',
-    image: '/images/327_thumbnail.jpeg',
-  },
-  {
+    kind: 'コラム',
     theme: '心の動きの研究',
     title: 'AI時代に効果的なUX設計の3ステップ ― ユーザニーズを外さない秘訣',
+    summary: '合理性がコモディティ化するAI時代に、言葉にならない顧客の本音をどう捉え、体験の設計に活かすか。',
     date: '2024.06.27',
     image: '/images/331_thumbnail.jpeg',
   },
+  {
+    kind: '対談',
+    theme: '共感価値経済圏',
+    title: 'サステナビリティをどうマネタイズするのか ― 金 均 × 菱木信介',
+    summary: '社会価値と経済価値は、どうすれば両立できるのか。サステナビリティを事業の成果につなげる道筋を語り合います。',
+    date: '2024.05.07',
+    image: '/images/327_thumbnail.jpeg',
+  },
 ]
+
+export const wellbeingLab = {
+  name: 'Well-being Lab',
+  ja: 'ウェルビーイングラボ',
+  url: 'https://well-living-lab.life/',
+  question: 'より良く生きるために、社会価値と経済価値をどう折り合わせるか。',
+  body: 'NODEが運営する、ウェルビーイングと共感価値の先行研究のメディア・取り組みです。社会課題に向き合う起業家やビジネスリーダー、研究者が組織や立場を越えて集まり、人の幸せを事業として持続させる方法を、対話と実践を通じて探っています。ここで生まれた問いと知見が、NODEのクライアント支援の土台になっています。',
+  points: ['社会起業家・実践者との対話と共創', 'ウェルビーイングに関する調査・研究', '社会価値と経済価値を両立させる事業の実験'],
+}
 
 export const communityGroups = [
   {

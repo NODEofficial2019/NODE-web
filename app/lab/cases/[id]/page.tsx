@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params
   const item = cases.find((c) => c.id === id)
-  return { title: `${item?.title ?? '事例詳細'} | Cases | 株式会社NODE`, description: item?.background }
+  return { title: `${item?.title ?? '事例詳細'} | Cases | 株式会社NODE`, description: item?.summary }
 }
 
 export default async function CaseDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -28,7 +28,7 @@ export default async function CaseDetailPage({ params }: { params: Promise<{ id:
       section={section}
       current={child}
       title={item.title}
-      lead={`${item.client}｜事例詳細（共通の型：背景・課題 → アプローチ → 変化・成果・学び）`}
+      lead={`${item.client}｜${item.summary}`}
     >
       <CaseDetail item={item} />
     </SubpageShell>

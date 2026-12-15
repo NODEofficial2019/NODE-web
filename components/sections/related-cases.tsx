@@ -1,10 +1,14 @@
 import Link from 'next/link'
 import { ArrowUpRight, ChevronRight } from 'lucide-react'
-import { cases } from '@/lib/content'
+import { cases, type ThemeId } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
-export function casesHref(tag?: string) {
-  return tag ? `/lab/cases?tag=${encodeURIComponent(tag)}` : '/lab/cases'
+export function casesHref(filter: { theme?: ThemeId; domain?: number } = {}) {
+  const params = new URLSearchParams()
+  if (filter.theme) params.set('theme', filter.theme)
+  if (filter.domain) params.set('domain', String(filter.domain))
+  const query = params.toString()
+  return query ? `/lab/cases?${query}` : '/lab/cases'
 }
 
 function findCases(ids: string[]) {
@@ -32,13 +36,21 @@ export function CaseLinks({ ids, className }: { ids: string[]; className?: strin
   )
 }
 
-export function TagCasesLink({ tag, label }: { tag: string; label?: string }) {
+export function FilteredCasesLink({
+  theme,
+  domain,
+  label,
+}: {
+  theme?: ThemeId
+  domain?: number
+  label: string
+}) {
   return (
     <Link
-      href={casesHref(tag)}
+      href={casesHref({ theme, domain })}
       className="inline-flex w-fit items-center gap-1 text-xs font-bold text-primary hover:underline"
     >
-      {label ?? `#${tag} の事例を見る`}
+      {label}
       <ChevronRight className="size-3.5" aria-hidden="true" />
     </Link>
   )

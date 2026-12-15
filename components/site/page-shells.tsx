@@ -66,7 +66,15 @@ export function SectionTabs({ section, currentSlug }: { section: SiteSection; cu
   )
 }
 
-export function SectionIndex({ section, children }: { section: SiteSection; children?: React.ReactNode }) {
+export function SectionIndex({
+  section,
+  hideCards = false,
+  children,
+}: {
+  section: SiteSection
+  hideCards?: boolean
+  children?: React.ReactNode
+}) {
   const groups = Array.from(new Set(section.children.map((c) => c.group).filter(Boolean))) as string[]
 
   return (
@@ -76,7 +84,7 @@ export function SectionIndex({ section, children }: { section: SiteSection; chil
       <Container className="flex flex-col gap-16 py-14">
         <PageTitle title={section.title} lead={section.lead} />
         {children}
-        {groups.length > 0 ? (
+        {hideCards ? null : groups.length > 0 ? (
           groups.map((g) => (
             <section key={g} className="flex flex-col gap-8">
               <SectionHeading title={g} />
