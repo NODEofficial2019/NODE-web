@@ -29,7 +29,7 @@ export const pathSteps = [
 // Set `image` to a file under /public (e.g. '/images/sanpo-yoshi.png') to replace the drawn diagram with a custom illustration.
 export const sanpoYoshiVisual = {
   image: '',
-  alt: '三方よしの循環図。自社・社会が顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が自社と社会に新しい価値をもたらす。三者が価値を循環させながら共に成長する様子。',
+  alt: '共感価値経営の循環図。自社・社会が顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が自社と社会に新しい価値をもたらす。三者が価値を循環させながら共に成長する様子。',
 }
 
 export const sanpoYoshiFlows = [

@@ -97,11 +97,11 @@ function SanpoYoshiSvg({ active, onSelect }: { active: number; onSelect: (i: num
         )
       })}
 
-      <text x={C.x} y={C.y - 26} textAnchor="middle" className="fill-muted-foreground text-[12px] tracking-[0.2em]">
-        共感価値経営
+      <text x={C.x} y={C.y - 24} textAnchor="middle" className="fill-muted-foreground text-[11px] tracking-[0.2em]">
+        EMPATHY VALUE
       </text>
-      <text x={C.x} y={C.y + 10} textAnchor="middle" className="fill-primary text-[32px] font-bold">
-        三方よし
+      <text x={C.x} y={C.y + 9} textAnchor="middle" className="fill-primary text-[25px] font-bold">
+        共感価値経営
       </text>
       <text x={C.x} y={C.y + 36} textAnchor="middle" className="fill-foreground text-[12px]">
         ともに成長する循環
@@ -189,7 +189,7 @@ export function CycleDiagram() {
         </ol>
         <p className="text-sm leading-relaxed">
           誰か一者だけが得をするのではなく、価値が巡るほど三者すべてが成長していく。社会価値と経済価値を対立させず、
-          <strong className="text-primary">循環として両立させる</strong>のが、NODEの考える共感価値経営 ― 現代の「三方よし」です。
+          <strong className="text-primary">循環として両立させる</strong>のが、NODEの考える共感価値経営です。
         </p>
       </div>
     </div>
