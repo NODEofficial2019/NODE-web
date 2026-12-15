@@ -6,7 +6,6 @@ export const mainNav = [
 ]
 
 export const subNav = [
-  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ]
 

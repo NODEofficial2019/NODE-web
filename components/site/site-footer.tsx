@@ -76,11 +76,6 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-primary">
-                  About
-                </Link>
-              </li>
-              <li>
                 <Link href="/contact" className="hover:text-primary">
                   Contact
                 </Link>
