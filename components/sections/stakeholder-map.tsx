@@ -1,13 +1,6 @@
 import Link from 'next/link'
 import { ArrowDown, ArrowRight, ChevronRight } from 'lucide-react'
-import { cases, domains, kpiValues, stakeholderIssues, type KpiValueId } from '@/lib/content'
-import { cn } from '@/lib/utils'
-
-const kpiTone: Record<KpiValueId, string> = {
-  economic: 'bg-foreground text-background',
-  customer: 'bg-primary text-primary-foreground',
-  employee: 'bg-accent text-accent-foreground',
-}
+import { cases, domains, stakeholderIssues } from '@/lib/content'
 
 function Connector() {
   return (
@@ -23,12 +16,10 @@ export function StakeholderMap({ limit }: { limit?: number }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="hidden grid-cols-[1fr_2rem_1fr_2rem_1fr] px-5 text-xs font-bold text-muted-foreground md:grid" aria-hidden="true">
+      <div className="hidden grid-cols-[1fr_2rem_1fr] px-5 text-xs font-bold text-muted-foreground md:grid" aria-hidden="true">
         <span>よくある悩み</span>
         <span />
         <span>効く支援領域</span>
-        <span />
-        <span>設計するKPI（3つの価値）</span>
       </div>
 
       <ul className="flex flex-col gap-4" aria-live="polite">
@@ -36,7 +27,7 @@ export function StakeholderMap({ limit }: { limit?: number }) {
           const relatedCase = cases.find((c) => c.id === item.caseId)
           return (
             <li key={item.issue} className="flex flex-col gap-5 border bg-background p-5">
-              <div className="grid gap-3 md:grid-cols-[1fr_2rem_1fr_2rem_1fr] md:items-center">
+              <div className="grid gap-3 md:grid-cols-[1fr_2rem_1fr] md:items-center">
                 <p className="bg-muted p-4 text-sm leading-relaxed font-bold">{`「${item.issue}」`}</p>
                 <Connector />
                 <ul className="flex flex-col gap-2" aria-label="効く支援領域">
@@ -46,18 +37,6 @@ export function StakeholderMap({ limit }: { limit?: number }) {
                       <li key={id} className="flex items-baseline gap-2 border border-primary px-3 py-2 text-sm">
                         <span className="text-xs font-bold text-primary">{`領域${id}`}</span>
                         <span className="font-bold">{d.title}</span>
-                      </li>
-                    )
-                  })}
-                </ul>
-                <Connector />
-                <ul className="flex flex-col gap-2" aria-label="設計するKPI">
-                  {item.kpis.map((k) => {
-                    const v = kpiValues.find((x) => x.id === k.value)!
-                    return (
-                      <li key={k.value + k.metric} className={cn('flex items-baseline gap-2 px-3 py-2 text-sm', kpiTone[k.value])}>
-                        <span className="text-xs font-bold opacity-80">{v.title}</span>
-                        <span className="font-bold">{k.metric}</span>
                       </li>
                     )
                   })}
@@ -83,14 +62,6 @@ export function StakeholderMap({ limit }: { limit?: number }) {
         })}
       </ul>
 
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted-foreground" aria-label="KPIの凡例">
-        {kpiValues.map((v) => (
-          <li key={v.id} className="flex items-center gap-2">
-            <span className={cn('size-3', kpiTone[v.id as KpiValueId])} aria-hidden="true" />
-            {`${v.title}：${v.metrics.join('・')}`}
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

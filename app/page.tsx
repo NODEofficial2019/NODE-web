@@ -74,7 +74,7 @@ export default function Home() {
 
         <section aria-labelledby="lab" className="flex flex-col gap-8">
           <SectionHeading id="lab" title={lab.label} sub={lab.ja} lead={lab.lead} />
-          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Cases ― 成果で証明する</h3>
+          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Cases ― 支援事例</h3>
           <CasesExplorer limit={3} showFilter={false} />
           <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Insights ― 共感価値研究</h3>
           <InsightsList />

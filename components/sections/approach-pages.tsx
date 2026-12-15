@@ -1,5 +1,4 @@
 import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
-import { KpiView } from '@/components/sections/kpi-view'
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceMatrix } from '@/components/sections/service-matrix'
@@ -60,22 +59,12 @@ export function ServicesPage() {
 
       <section aria-labelledby="stakeholder" className="flex flex-col gap-6">
         <div id="stakeholder">
-          <SubHeading>よくある悩みと、効く支援領域・KPI</SubHeading>
+          <SubHeading>よくある悩みと、効く支援領域</SubHeading>
         </div>
         <p className="leading-relaxed">
-          共感価値経営に取り組む企業から、よく寄せられる悩みです。それぞれの悩みに、どの支援領域が効き、どんなKPIで価値の循環を確かめるのかを整理しました。
+          共感価値経営に取り組む企業から、よく寄せられる悩みです。それぞれの悩みに、どの支援領域が効き、どう価値の循環を生み出すのかを整理しました。
         </p>
         <StakeholderMap />
-      </section>
-
-      <section aria-labelledby="kpi" className="flex scroll-mt-24 flex-col gap-6">
-        <div id="kpi">
-          <SubHeading>成果を測る、3つの価値</SubHeading>
-        </div>
-        <p className="leading-relaxed">
-          売上・利益（経済価値）に、顧客価値と従業員価値を加えた3つのものさしで、共感への投資が将来の収益につながっているかを測ります。
-        </p>
-        <KpiView />
       </section>
 
       <section aria-labelledby="themes" className="flex flex-col gap-6">

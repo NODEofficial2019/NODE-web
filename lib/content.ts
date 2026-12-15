@@ -147,7 +147,7 @@ export const stakeholderIssues: {
   caseId?: string
 }[] = [
   {
-    issue: '共感や満足度といった感覚的な指標が、どう収益や客観的なKPIに結びつくのかわからない',
+    issue: '共感や満足度といった感覚的な指標が、どう事業の成果に結びつくのかわからない',
     domains: [3, 1],
     kpis: [
       { value: 'customer', metric: 'NPS（推奨度）' },
@@ -297,9 +297,9 @@ export const processPhases: {
   },
   {
     stage: 'vision',
-    title: '変革構想・KPI設計',
-    node: 'パーパスから収益までの道筋と、3つの価値で何を測るかを描く',
-    client: '目指す姿と成果の測り方に、経営と現場が合意している',
+    title: '変革構想',
+    node: 'パーパスから、新しい事業・サービスと収益までの道筋を描く',
+    client: '目指す姿と進む道筋に、経営と現場が合意している',
     lead: 70,
   },
   {
@@ -328,7 +328,7 @@ export const processPhases: {
     stage: 'implement',
     title: '自走化・継続改善',
     node: '改善サイクルの業務設計と、実践を通じた人材育成（PBL・OJT）で、自分たちで回せる状態をつくる',
-    client: '3つの価値を見ながら、自分たちで改善を回し続けている',
+    client: '生まれた価値を確かめながら、自分たちで改善を回し続けている',
     lead: 15,
     trial: '4週間クイックPBL（課題解決型の研修）',
   },

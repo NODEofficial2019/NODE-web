@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { ContentBlock, MoreButton, SubHeading } from '@/components/site/ui-parts'
+import { ContentBlock, SubHeading } from '@/components/site/ui-parts'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
 
 const backgrounds = [
@@ -210,12 +210,6 @@ export function EmpathyEconomyContent() {
         </dl>
       </div>
 
-      <ContentBlock className="items-center text-center">
-        <p className="leading-relaxed font-bold text-pretty">
-          共感への投資が成果につながっているかは、経済価値・顧客価値・従業員価値の3つのものさしで測ります。
-        </p>
-        <MoreButton href="/approach/services#kpi">成果を測る、3つの価値</MoreButton>
-      </ContentBlock>
     </>
   )
 }
