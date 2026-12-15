@@ -12,7 +12,7 @@ function CtaBand() {
         <p className="leading-relaxed font-bold text-pretty md:text-lg">
           わが未知をゆく人と、ともにゆく。
           <br />
-          お気軽にお問い合わせください。
+          経営・事業の変革について、まずは壁打ちからご相談ください。
         </p>
         <Link
           href="/contact"

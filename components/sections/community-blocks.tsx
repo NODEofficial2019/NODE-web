@@ -22,7 +22,7 @@ export function WellLivingContent() {
     <ContentBlock>
       <h3 className="text-xl font-bold">Well-living LAB</h3>
       <p className="leading-relaxed">
-        “すべての人が活きる社会へ”。社会価値寄りの取り組みとして、社会起業家とのネットワークを育てています。
+        “すべての人が活きる社会へ”。社会課題に向き合う起業家とつながり、学び合う場として、NODEの事業とは切り分けて社会起業家のネットワークを育てています。企業の変革と社会の変革、その両方に関わり続けることが、私たちのビジョン「人と人との意思をつなぎ、社会を変える」の実践です。
       </p>
       <a
         href="https://well-living-lab.life/"

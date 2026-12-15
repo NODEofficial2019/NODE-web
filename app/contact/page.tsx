@@ -12,7 +12,10 @@ export default function ContactPage() {
     <>
       <PageBanner en="Contact" sub="お問い合わせ" image="/images/banner-community.jpeg" />
       <Container className="flex max-w-3xl flex-col gap-12 py-14">
-        <PageTitle title="お問い合わせ" lead="NODEへのお問い合わせは、以下のフォームよりお送りください。" />
+        <PageTitle
+          title="お問い合わせ"
+          lead="経営・事業変革のご相談、講演・経営層向け勉強会のご依頼、共創パートナーとしての協業のご相談など、お気軽にお送りください。発注を前提としない壁打ちからでも承ります。"
+        />
         <ContactForm />
       </Container>
     </>

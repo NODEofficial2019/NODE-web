@@ -95,7 +95,7 @@ export function CycleDiagram() {
           ))}
         </ol>
         <p className="text-sm leading-relaxed">
-          再投資された人の熱量が、また次の「理念・思い」を強くする。社会価値と経済価値を対立させず、
+          成果を人に再投資することで、社員の熱量とお客さまの共感はさらに強くなる。社会価値と経済価値を対立させず、
           <strong className="text-primary">循環として両立させる</strong>のが共感価値経済圏の考え方です。
         </p>
       </div>

@@ -12,9 +12,9 @@ const notoSansJp = Noto_Sans_JP({
 })
 
 export const metadata: Metadata = {
-  title: '共感と成果をCXで繋ぐ ― 共感価値経営のファーム | 株式会社NODE',
+  title: 'パーパスを事業成果へ ― 共感価値経営の実現パートナー | 株式会社NODE',
   description:
-    '株式会社NODEは、共感と成果をCXで繋ぎ、事業を前進させ、共感価値経済圏を拡大していくオープンコミュニティ型ファームです。',
+    '株式会社NODEは、人の思いと共感を経営の中心に据え、社会価値と経済価値を両立させる経営・事業変革を、構想から実証、自走まで伴走する共感価値経営の実現パートナーです。',
   generator: 'v0.app',
   icons: {
     icon: [

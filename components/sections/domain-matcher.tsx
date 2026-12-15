@@ -11,7 +11,7 @@ export function DomainMatcher() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <p className="text-sm font-bold">いまの詰まりを選ぶと、効く領域がわかります</p>
+        <p className="text-sm font-bold">いま抱えている経営・事業の悩みを選ぶと、効く支援領域がわかります</p>
         <ul className="flex flex-wrap gap-2">
           {blockages.map((b, i) => (
             <li key={b.text}>

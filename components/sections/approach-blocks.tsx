@@ -1,10 +1,26 @@
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, MoreButton, SubHeading } from '@/components/site/ui-parts'
+import { CycleDiagram } from '@/components/sections/cycle-diagram'
 
 const backgrounds = [
-  { title: '合理性のコモディティ化', body: 'AIの進化により、効率や最適化は誰もが手に入れられるものになった。' },
-  { title: '国内市場の成熟', body: '機能や価格だけでは選ばれにくくなり、次の成長の柱が見えにくい。' },
-  { title: '社会価値と収益の両立', body: 'パーパス・CSV・サステナビリティを掲げても、経済成果との道筋が描けない。' },
+  {
+    title: '合理性のコモディティ化',
+    body: 'AIの進化で、効率化や最適化は誰もが手に入れられるものになりました。「合理的に正しい経営」だけでは、もう差がつきません。',
+  },
+  {
+    title: '働く意味・生きる意味の問い直し',
+    body: '生産性が上がり、人が働く時間が減っていく。社員もお客さまも「何のために働き、何にお金と時間を使うのか」を問い直し始めています。',
+  },
+  {
+    title: '社会価値と経済価値の両立',
+    body: 'パーパスやサステナビリティを掲げても、事業成果への道筋が描けない。両立させる経営の形が、いま求められています。',
+  },
+]
+
+const eras = [
+  { era: 'これまで', focus: '資本・規模の経営', assets: '資本・工場・流通' },
+  { era: 'いま', focus: '情報・合理の経営', assets: 'IT・データ・プラットフォーム' },
+  { era: 'これから', focus: '共感・情熱の経営', assets: 'パーパス・人的資本・コミュニティ' },
 ]
 
 export function PurposeContent() {
@@ -12,46 +28,25 @@ export function PurposeContent() {
     <>
       <ContentBlock className="items-center text-center">
         <p className="text-2xl font-bold text-primary md:text-3xl">わが未知をゆく人と、ともにゆく</p>
-        <p className="max-w-2xl text-sm leading-relaxed">
-          ともにゆく先は、共感価値経済圏。自ら未知の道を切り拓こうとする人の隣で、ともに考え、ともに汗をかく。
+        <p className="max-w-2xl text-sm leading-relaxed text-pretty">
+          前例のない変革に挑む経営者や事業責任者の隣で、ともに考え、ともに汗をかき、成果が出るまで歩みを止めない。ともにゆく先は、共感価値経済圏です。
         </p>
       </ContentBlock>
-      <div className="flex flex-col gap-8">
-        <SubHeading>答えを渡すのではなく、一緒につくる</SubHeading>
-        <p className="leading-loose">
-          売上や利益は、数字というひとつのものさしで測れます。
-          <br />
-          でも「社会にとって何がよいか」には、決まった答えがありません。
+
+      <div className="flex flex-col gap-6">
+        <SubHeading>私たちが向き合う、根源的な問い</SubHeading>
+        <p className="text-lg leading-relaxed font-bold text-balance md:text-xl">
+          企業は、経済的な合理性だけを追い求める組織ではない。
+          <br className="hidden md:block" />
+          人々の幸せを広く生み出すための組織である。
         </p>
-        <div className="grid gap-4 md:grid-cols-2">
-          <div className="flex flex-col gap-2 border p-6">
-            <span className="text-xs font-bold text-muted-foreground">よくある進め方</span>
-            <p className="font-bold leading-relaxed">
-              専門家が答えを用意して、
-              <br />
-              お客様に渡す
-            </p>
-          </div>
-          <div className="flex flex-col gap-2 bg-primary p-6 text-primary-foreground">
-            <span className="text-xs font-bold">NODEの進め方</span>
-            <p className="font-bold leading-relaxed">
-              お客様が自分たちの力で進める状態を、
-              <br />
-              一緒につくる
-            </p>
-          </div>
-        </div>
-        <p className="leading-loose">
-          先の読めない時代だからこそ、完璧な準備よりも、
-          <br />
-          起きた変化に一緒に向き合うことを大切にしています。
+        <p className="leading-relaxed">
+          では、AIが当たり前になり、物価も働き方も大きく変わるこの時代に、人々の幸せをつくる経営とはどのような経営なのか。NODEは、2019年の創業以来この問いに向き合い、その答えのひとつが「共感価値経営」だと考えています。
         </p>
       </div>
+
       <div className="flex flex-col gap-6">
-        <SubHeading>なぜ今、共感なのか</SubHeading>
-        <p className="leading-relaxed">
-          合理性で差がつかなくなったいま、人の心を動かせるかどうかが、企業の存在意義と成長を左右します。
-        </p>
+        <SubHeading>なぜ今、共感が経営の要になるのか</SubHeading>
         <ol className="grid gap-4 md:grid-cols-3">
           {backgrounds.map((b, i) => (
             <li key={b.title} className="flex flex-col gap-2 bg-muted p-6">
@@ -61,51 +56,156 @@ export function PurposeContent() {
             </li>
           ))}
         </ol>
+        <div className="flex flex-col gap-3">
+          <p className="text-sm font-bold">経営の焦点は、こう移り変わっています</p>
+          <ol className="grid gap-px bg-border md:grid-cols-3">
+            {eras.map((e, i) => (
+              <li
+                key={e.era}
+                className={
+                  i === eras.length - 1
+                    ? 'flex flex-col gap-1 bg-primary p-5 text-primary-foreground'
+                    : 'flex flex-col gap-1 bg-background p-5'
+                }
+              >
+                <span className="text-xs font-bold opacity-80">{e.era}</span>
+                <span className="text-lg font-bold">{e.focus}</span>
+                <span className="text-sm leading-relaxed opacity-80">{`競争力の源泉：${e.assets}`}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
         <p className="text-center text-lg leading-relaxed font-bold text-balance">
-          だからこそ、人間の感情・情熱・共感が、これからの経営の要になる。
+          お客さまにも社員にも、共感でつながるコミュニティをどれだけ育てられるか。それが、これからの成長戦略の中核になります。
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-8">
+        <SubHeading>答えを渡すのではなく、成果まで一緒につくる</SubHeading>
+        <p className="leading-loose">
+          売上や利益は、数字というひとつのものさしで測れます。
+          <br />
+          けれど「社会や人にとって何がよいか」には、決まった答えがありません。
+        </p>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div className="flex flex-col gap-2 border p-6">
+            <span className="text-xs font-bold text-muted-foreground">よくある進め方</span>
+            <p className="font-bold leading-relaxed">
+              専門家が答えを用意して、
+              <br />
+              報告書として納品する
+            </p>
+          </div>
+          <div className="flex flex-col gap-2 bg-primary p-6 text-primary-foreground">
+            <span className="text-xs font-bold">NODEの進め方</span>
+            <p className="font-bold leading-relaxed">
+              経営と現場が自らの力で変革を進め、
+              <br />
+              成果を出し続けられる状態を一緒につくる
+            </p>
+          </div>
+        </div>
+        <p className="leading-loose">
+          新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代へ。
+          <br className="hidden md:block" />
+          NODEは小さな、しかし粘り強い一歩を、クライアントとともに踏み出し続けます。
         </p>
       </div>
     </>
   )
 }
 
+const ripples = [
+  { who: '社員', role: '共感の熱源', body: 'パーパスやリーダーシップに火をつけられた社員が、誇りを持って働く。' },
+  { who: '家族・友人', role: '感謝と共感', body: '社員の情熱が、身近な人への推奨やコミュニティを通じて広がる。' },
+  { who: '取引先', role: '理解と共感', body: '思いを理解した取引先が、商品とともに情熱を届ける担い手になる。' },
+  { who: '社会全体', role: '共感価値経済圏', body: '思いでつながる人の輪が広がり、事業の成長と社会の豊かさが重なっていく。' },
+]
+
+export function EmpathyEconomyContent() {
+  return (
+    <>
+      <div className="flex flex-col gap-6">
+        <SubHeading>社会価値と経済価値を、対立ではなく循環で両立させる</SubHeading>
+        <p className="leading-relaxed">
+          共感価値経済圏とは、企業の思いに共感した人の輪が、事業の成長そのものを支えていく経済のあり方です。社会によいことをするほど、事業の成果も高まっていく。その循環を、意図して設計し、経営としてマネジメントしていきます。
+        </p>
+      </div>
+      <CycleDiagram />
+      <div className="flex flex-col gap-6">
+        <SubHeading>社員を中心に、共感は外へ広がっていく</SubHeading>
+        <p className="leading-relaxed">
+          商品やサービスが届くだけでなく、そこに込めた思いまで伝わる「共感の経路」をデザインする。その起点にいるのは、いつも社員です。
+        </p>
+        <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
+          {ripples.map((r) => (
+            <li key={r.who} className="flex flex-col gap-2 bg-background p-5">
+              <span className="text-xs font-bold text-primary">{r.role}</span>
+              <span className="text-lg font-bold">{r.who}</span>
+              <span className="text-sm leading-relaxed">{r.body}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </>
+  )
+}
+
+const openCommunityPoints = [
+  {
+    title: '必要な知恵を、必要な分だけ',
+    body: '固定チームではなく、経営テーマごとに最適な専門家が組織を超えて集まります。大手ファームの体制をそのまま抱えるより、合理的に変革を進められます。',
+  },
+  {
+    title: 'クライアントも、共創メンバーの一員',
+    body: 'ノウハウを自社に抱え込まず、協働を通じて共有します。プロジェクトが終わったあとも、社内に人と知恵が残ります。',
+  },
+  {
+    title: '終わりではなく、自走が始まり',
+    body: '私たちのゴールは、納品ではなくクライアントが自ら変革を回し続けられること。成果にコミットしながら伴走します。',
+  },
+]
+
 export function OpenCommunityContent() {
   return (
-    <ContentBlock>
-      <p className="leading-relaxed">
-        お客様の事業テーマに合わせて、最適なプロフェッショナルが組織を超えて集まるコミュニティを編成。NODEが全体PMとコミュニティのオーケストレーションを担い、構想から自走までを一貫して伴走します。
-      </p>
-      <img
-        src="/images/336_image_pc.png"
-        alt="ビジョン・価値観への共感（一般的なコミュニティ）＋協働を通じた感動の共有（協働を通じた強固なコミュニティ）"
-        className="mx-auto w-full max-w-md"
-      />
-      <ul className="grid gap-3 sm:grid-cols-3">
-        {['固定チームではなく、テーマごとに編成', 'お客様も共創メンバーの一員', '終わりではなく、自走が始まり'].map((t) => (
-          <li key={t} className="bg-background p-4 text-sm leading-relaxed font-bold">
-            {t}
+    <>
+      <ContentBlock>
+        <p className="leading-relaxed">
+          NODEは創業時から「利他」「オープン」「創造と成長」を掲げ、未来をつくる志を持った仲間が組織も年代も超えて集い、知恵・情熱・苦労を分かち合う「結節点（ノード）」であることを目指してきました。経営テーマに合わせて最適なプロフェッショナルが集まるコミュニティを編成し、NODEが全体の推進とつなぎ役を担いながら、構想から自走までを一貫して伴走します。
+        </p>
+        <img
+          src="/images/336_image_pc.png"
+          alt="ビジョン・価値観への共感（一般的なコミュニティ）＋協働を通じた感動の共有（協働を通じた強固なコミュニティ）"
+          className="mx-auto w-full max-w-md"
+        />
+      </ContentBlock>
+      <ul className="grid gap-4 md:grid-cols-3">
+        {openCommunityPoints.map((p) => (
+          <li key={p.title} className="flex flex-col gap-2 border p-6">
+            <h3 className="font-bold text-primary">{p.title}</h3>
+            <p className="text-sm leading-relaxed">{p.body}</p>
           </li>
         ))}
       </ul>
-    </ContentBlock>
+    </>
   )
 }
 
 const cxConnections = [
   {
-    left: '会社の成果',
+    left: '事業の成果',
     right: '人の共感',
-    body: ['社員やお客様の「いいね」が、', '売上や利益につながるようにします。'],
+    body: '社員やお客さまの「この会社が好きだ」という気持ちが、継続利用や推奨、売上・利益として返ってくる形をつくります。',
   },
   {
     left: '本業',
-    right: '社会のための活動',
-    body: ['社会貢献を本業と切り離さず、', '事業の中で続けられる形にします。'],
+    right: '社会への価値',
+    body: '社会貢献を本業と切り離さず、事業そのものの中で、利益を生みながら続けられる形にします。',
   },
   {
-    left: '会社',
-    right: '会社',
-    body: ['想いの近い会社どうしが手を組み、', '1社ではできない体験を生み出します。'],
+    left: '自社',
+    right: '共創先',
+    body: '思いの近い企業どうしが手を組み、1社では届けられない価値と、新しい成長の機会を生み出します。',
   },
 ]
 
@@ -113,16 +213,16 @@ export function CxConnectContent() {
   return (
     <>
       <div className="flex flex-col gap-6">
-        <SubHeading>「社会によいこと」と「会社の成果」を、体験でつなぐ</SubHeading>
+        <SubHeading>「社会によいこと」と「会社の成果」を、人の体験でつなぐ</SubHeading>
         <p className="leading-loose">
-          社会のためになることをしたい。でも、会社として成果も出したい。
-          <br />
-          この2つを両立させるのは、簡単ではありません。
+          社会のためになることをしたい。けれど、会社として成果も出さなければならない。
+          <br className="hidden md:block" />
+          多くの経営者・事業責任者が、この2つの間で悩んでいます。
         </p>
         <p className="leading-loose">
-          NODEは、その間を<span className="font-bold text-primary">CX（お客様が体験すること）</span>でつなぎます。
-          <br />
-          お客様が「いいな」と感じる体験こそが、社会への価値と会社の成果を結びつけるからです。
+          NODEは、その間を
+          <span className="font-bold text-primary">お客さまと社員が体験する価値</span>
+          でつなぎます。商品やサービスが届くだけでなく、そこに込めた思いまで伝わったとき、人は心を動かされ、その共感が事業の成果として返ってくるからです。
         </p>
       </div>
       <ul className="grid gap-4 md:grid-cols-3">
@@ -130,14 +230,10 @@ export function CxConnectContent() {
           <li key={c.left + c.right} className="flex flex-col gap-5 bg-muted p-6">
             <div className="flex flex-col items-center gap-1 border-b border-border pb-5 text-center">
               <span className="text-lg font-bold">{c.left}</span>
-              <span className="text-xs font-bold text-primary">{'× CX ×'}</span>
+              <span className="text-xs font-bold text-primary">{'× 体験 ×'}</span>
               <span className="text-lg font-bold">{c.right}</span>
             </div>
-            <p className="text-sm leading-relaxed">
-              {c.body[0]}
-              <br />
-              {c.body[1]}
-            </p>
+            <p className="text-sm leading-relaxed">{c.body}</p>
           </li>
         ))}
       </ul>
@@ -147,24 +243,24 @@ export function CxConnectContent() {
 
 const strengths = [
   {
-    title: 'ウェルビーイングの分野に詳しい',
-    body: '健康や心の豊かさに関わる市場について、使う人のこと、事業の仕組み、体験づくりの事例まで深く知っています。',
+    title: '経営の言葉と、現場の実感の両方で語れる',
+    body: '大手コンサルティングファームや事業会社の経営を経験したメンバー・顧問陣が、取締役会で通じる論理と、現場の社員が腹落ちする言葉の両方で変革を進めます。',
   },
   {
-    title: '新しい習慣を根づかせる体験をつくれる',
-    body: '「やってみよう」と思ってもらい、無理なく続けてもらうための体験を設計します。',
+    title: '言葉にならない「心の動き」まで捉える',
+    body: 'アンケートやデータ分析だけでは見えない、お客さまや社員自身も言葉にできない本音まで掘り下げます。独自のウェルビーイング調査や感性の分析も活用し、経営判断の確かな起点をつくります。',
   },
   {
-    title: 'AIを使って、すばやく形にできる',
-    body: '考えるだけで終わらせず、AIを使って短い時間で試作し、反応を見ながら磨いていきます。',
+    title: '構想で終わらせず、事業の場で成果を証明する',
+    body: '机上の提案ではなく、AIも使ってすばやく試作し、実際の商用環境で実証実験を行います。本格投資の判断を、成果の裏づけをもって行えるようにします。',
   },
   {
-    title: '人とチームも育てる',
-    body: '施策をつくって終わりではなく、それを動かす人とチームが育つところまで支えます。',
+    title: '人と組織が自走するところまで支える',
+    body: '施策をつくって終わりではなく、それを動かす社員とチームが実践の中で育ち、自分たちで改善を回し続けられるところまで伴走します。',
   },
   {
-    title: '会社どうしをつなげられる',
-    body: '想いの近い会社どうしを引き合わせ、一緒に取り組めるよう橋渡しをします。',
+    title: '志を同じくする企業と人をつなぐ',
+    body: '思いの近い企業や専門家を引き合わせ、1社では生み出せない価値を共創できるよう橋渡しをします。',
   },
 ]
 
@@ -173,7 +269,7 @@ export function StrengthsContent() {
     <ul className="flex flex-col border-t">
       {strengths.map((s) => (
         <li key={s.title} className="flex flex-col gap-2 border-b py-6 md:flex-row md:gap-10">
-          <h3 className="shrink-0 text-lg font-bold text-primary md:w-80">{s.title}</h3>
+          <h3 className="shrink-0 text-lg leading-snug font-bold text-primary md:w-80">{s.title}</h3>
           <p className="leading-relaxed">{s.body}</p>
         </li>
       ))}
@@ -182,20 +278,25 @@ export function StrengthsContent() {
 }
 
 export function DiscussionContent() {
-  const topics = ['自社にとっての共感価値とは何か', 'どの事業テーマから着手すべきか', '何を、どう測るべきか', '誰を巻き込むべきか']
+  const topics = [
+    '自社にとっての「共感価値」とは何か',
+    'どの事業から変革に着手すべきか',
+    '社会価値への投資を、どう成果として測り説明するか',
+    '社内の誰を、どう巻き込むべきか',
+  ]
   return (
     <>
       <div className="flex flex-col gap-6">
-        <SubHeading>RFPの前に、まず壁打ちから</SubHeading>
+        <SubHeading>RFPの前に、まず経営課題の壁打ちから</SubHeading>
         <p className="leading-relaxed">
-          発注を前提にせず、経営・事業の悩みをそのまま持ち込んでいただく場です。NODEのメンバーが問いを立て、課題を整理しながら、議論すべき論点を一緒に洗い出します。
+          発注を前提にせず、経営・事業の悩みをそのまま持ち込んでいただく場です。まだ言葉になっていない問題意識でも構いません。NODEのメンバーが問いを立て、課題を整理しながら、経営として議論すべき論点を一緒に洗い出します。
         </p>
       </div>
       <div className="flex flex-col gap-4">
         <p className="text-sm font-bold">たとえば、こんな論点から</p>
         <ul className="grid gap-3 sm:grid-cols-2">
           {topics.map((t) => (
-            <li key={t} className="border-l-4 border-primary bg-muted px-5 py-4 text-sm font-bold">
+            <li key={t} className="bg-muted px-5 py-4 text-sm leading-relaxed font-bold">
               {`「${t}」`}
             </li>
           ))}
@@ -206,70 +307,135 @@ export function DiscussionContent() {
   )
 }
 
+const supports = [
+  {
+    label: 'CX',
+    title: '顧客・価値づくり',
+    desc: 'お客さまの心の奥にあるニーズを捉え、商品・サービス・接客を通じて、思いまで伝わる体験をつくります。',
+  },
+  {
+    label: 'EX',
+    title: '社員・人づくり',
+    desc: 'パーパスを社員一人ひとりの「仕事の意味」に変え、やりがいと誇りを持って働ける組織をつくります。',
+  },
+  {
+    label: 'Co-Creation',
+    title: '共創・仲間づくり',
+    desc: '取引先やパートナー企業と思いを共有し、企業の枠を超えて共感と事業機会を広げます。',
+  },
+]
+
 export function CxExContent() {
   const flow = [
-    { label: 'EX', title: '社員のやりがい', desc: '仕事の意味を実感し、誇りを持てる' },
-    { label: 'CX', title: '顧客の共感・感謝', desc: '体験を通じて、思いが顧客に届く' },
-    { label: 'Echo', title: '感謝が社員に返る', desc: '顧客の声が、次のやりがいになる' },
+    { label: 'EX', title: '社員のやりがい', desc: '仕事の意味を実感し、誇りを持って働く' },
+    { label: 'CX', title: 'お客さまの共感・感謝', desc: '体験を通じて、商品とともに思いが届く' },
+    { label: 'Echo', title: '感謝が社員に返る', desc: 'お客さまの喜びが、次のやりがいになる' },
   ]
   return (
     <>
       <div className="flex flex-col gap-6">
-        <SubHeading>CXとEXが響き合う仕組みをつくる</SubHeading>
+        <SubHeading>3つの支援を連動させ、共感の循環をつくる</SubHeading>
         <p className="leading-relaxed">
-          CXだけ、EXだけを改善しても長続きしません。現場の目線から、社員のやりがいと顧客の共感がつながる接点と仕組みを共創します。
+          お客さま向けの施策だけ、社員向けの施策だけを改善しても、長くは続きません。NODEは、価値づくり・人づくり・仲間づくりを一体で設計し、共感が会社の内と外を行き来しながら大きくなっていく仕組みをつくります。
         </p>
       </div>
-      <ol className="grid gap-4 md:grid-cols-3">
-        {flow.map((f, i) => (
-          <li key={f.label} className="relative flex flex-col gap-2 border p-6">
-            <span className="text-xs font-bold text-primary">{f.label}</span>
-            <h4 className="text-lg font-bold">{f.title}</h4>
-            <p className="text-sm leading-relaxed">{f.desc}</p>
-            {i < flow.length - 1 && (
-              <ArrowRight
-                className="absolute top-1/2 -right-4 z-10 hidden size-6 -translate-y-1/2 bg-background text-primary md:block"
-                aria-hidden="true"
-              />
-            )}
+      <ul className="grid gap-4 md:grid-cols-3">
+        {supports.map((s) => (
+          <li key={s.title} className="flex flex-col gap-2 bg-muted p-6">
+            <span className="text-xs font-bold text-primary">{s.label}</span>
+            <h4 className="text-lg font-bold">{s.title}</h4>
+            <p className="text-sm leading-relaxed">{s.desc}</p>
           </li>
         ))}
-      </ol>
+      </ul>
+      <div className="flex flex-col gap-4">
+        <p className="text-sm font-bold">お客さまの喜びを、社員の喜びへ</p>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {flow.map((f, i) => (
+            <li key={f.label} className="relative flex flex-col gap-2 border p-6">
+              <span className="text-xs font-bold text-primary">{f.label}</span>
+              <h4 className="text-lg font-bold">{f.title}</h4>
+              <p className="text-sm leading-relaxed">{f.desc}</p>
+              {i < flow.length - 1 && (
+                <ArrowRight
+                  className="absolute top-1/2 -right-4 z-10 hidden size-6 -translate-y-1/2 bg-background text-primary md:block"
+                  aria-hidden="true"
+                />
+              )}
+            </li>
+          ))}
+        </ol>
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          エンゲージメントの高い企業ほど業績も好調であること、そして世代を問わず「お客さまからの感謝」が働きがいの源泉であることは、各種の調査でも示されています。
+        </p>
+      </div>
     </>
   )
 }
 
 const serviceLineup = [
-  { title: '共感価値経営の変革支援', note: '何から始めるか、方針づくりから一緒に考えます。' },
-  { title: 'CX（お客様の体験）の向上支援', note: 'お客様が「いいな」と感じる体験をつくります。' },
-  { title: 'EX（社員の体験）の活性化支援', note: '社員のやりがいや熱意を高めます。' },
-  { title: '会社どうしの共創支援', note: '想いの近い会社と組み、新しい価値を生み出します。' },
+  { title: '共感価値経営への変革支援', note: '目指す姿と成果の測り方を定め、何から始めるかを経営とともに決めます。' },
+  { title: '顧客・価値づくり（CX）', note: 'お客さまに選ばれ続け、推奨される体験と事業をつくります。' },
+  { title: '社員・人づくり（EX）', note: '社員のやりがいと熱量を高め、変革を担う人と組織を育てます。' },
+  { title: '共創・仲間づくり', note: '思いの近い企業と組み、1社では生み出せない成長機会をつくります。' },
 ]
 
 const trialPacks = [
-  { for: 'まずは気軽に相談したい', name: '課題・仮説ディスカッション' },
-  { for: 'お客様のことをもっと知りたい', name: '2週間クイックユーザ調査' },
-  { for: '新しいサービスが受け入れられるか確かめたい', name: '3週間クイックプロトタイプ開発＆検証' },
-  { for: '実践を通して人や組織を育てたい', name: '4週間クイックPBL（課題解決型の研修）' },
-  { for: '経営層の理解を深めたい', name: '経営層向け勉強会' },
+  { for: 'まずは経営課題を整理したい', name: '経営課題・仮説ディスカッション' },
+  { for: 'お客さまの本音を、意思決定の材料にしたい', name: '2週間クイック顧客理解調査' },
+  { for: '新しい事業・サービスの勝ち筋を早く確かめたい', name: '3週間クイックプロトタイプ開発＆検証' },
+  { for: '変革を担う人材を、実践の中で育てたい', name: '4週間クイックPBL（課題解決型の研修）' },
+  { for: '経営陣で、これからの経営の考え方をそろえたい', name: '経営層向け勉強会（共感価値経営）' },
 ]
 
 const themePackages = [
-  { title: '事業方針づくり', desc: '何をめざし、何で成果を測るかを決めます。', depts: '事業企画部・経営企画部' },
-  { title: '商品体験づくり／リブランディング', desc: '商品やブランドの体験を見直します。', depts: '商品部・ブランド部' },
-  { title: 'アプリ・サービス開発', desc: 'お客様に使い続けてもらえるサービスをつくります。', depts: 'CX企画部・デジタルサービス部・情報システム企画部' },
-  { title: 'メンバーシップマーケティング', desc: '会員の方との長いおつきあいを育てます。', depts: 'マーケティング部・CRM推進部' },
-  { title: 'CX変革・組織づくり', desc: 'お客様の体験をよくし続けるチームをつくります。', depts: 'CX企画部・事業企画部・顧客価値創造部' },
-  { title: 'インナーブランディング', desc: '会社の想いを、社員一人ひとりが自分ごとにできるようにします。', depts: 'ブランドコミュニケーション部・営業統括部・企業内大学・人事部門' },
-  { title: '人材育成（PBL）', desc: '実際の課題に取り組みながら、人を育てます。', depts: '新規事業開発部・企業内大学・人事部門' },
-  { title: '共創・コマーケティング', desc: 'ほかの会社と組んで、新しい打ち手をつくります。', depts: 'メーカー営業企画部・マーケティング部・CRM推進部' },
+  {
+    title: '事業方針・経営指標づくり',
+    desc: '目指す姿と、経済価値・顧客価値・従業員価値で何を測るかを決めます。',
+    depts: '経営企画部・事業企画部',
+  },
+  {
+    title: '商品体験づくり／リブランディング',
+    desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
+    depts: '商品部・ブランド部',
+  },
+  {
+    title: '新規事業・サービス開発',
+    desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
+    depts: '新規事業開発部・CX企画部・デジタルサービス部',
+  },
+  {
+    title: '会員・ファンとの長期関係づくり',
+    desc: '一度きりの取引ではなく、長く応援してくれるお客さまとの関係を育て、LTVを高めます。',
+    depts: '事業部・マーケティング部・CRM推進部',
+  },
+  {
+    title: 'CX変革・組織づくり',
+    desc: 'お客さまへの価値を高め続けられる組織とチームをつくります。',
+    depts: 'CX企画部・事業企画部・顧客価値創造部',
+  },
+  {
+    title: 'パーパス浸透（インナーブランディング）',
+    desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
+    depts: '経営企画部・人事部門・ブランドコミュニケーション部・企業内大学',
+  },
+  {
+    title: '変革人材の育成（PBL）',
+    desc: '実際の経営課題に取り組みながら、次の変革を担う人材を育てます。',
+    depts: '人事部門・企業内大学・新規事業開発部',
+  },
+  {
+    title: '企業間の共創による成長',
+    desc: '取引先やパートナー企業と思いを共有し、共同で新しい価値と事業機会を生み出します。',
+    depts: '事業部・営業企画部・アライアンス推進部',
+  },
 ]
 
 export function PackageContent() {
   const steps = [
-    { title: '構想する', desc: '経営・社員の思いを聞き、共感価値の言葉を定める' },
-    { title: '実践する', desc: '現場の体験・業務に落とし込み、小さく試す' },
-    { title: '浸透させる', desc: '成果と物語を社内に共有し、文化として根づかせる' },
+    { title: '構想する', desc: '経営と社員の思いを聞き、自社にとっての共感価値を言葉にする' },
+    { title: '実践する', desc: '現場の業務や体験に落とし込み、小さく試して手ごたえを確かめる' },
+    { title: '浸透させる', desc: '成果と物語を社内で共有し、日々の行動と文化として根づかせる' },
   ]
   return (
     <>
@@ -288,9 +454,9 @@ export function PackageContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>まずは、小さく試すことから</SubHeading>
         <p className="leading-loose">
-          いきなり大きなプロジェクトにしなくても大丈夫です。
+          最初から大きな投資を決める必要はありません。
           <br />
-          短い期間で試して、手ごたえを確かめてから進められます。
+          短い期間で試し、経営として手ごたえを確かめてから次の判断ができます。
         </p>
         <ul className="flex flex-col border-t">
           {trialPacks.map((t) => (
@@ -304,10 +470,8 @@ export function PackageContent() {
       </div>
 
       <div className="flex flex-col gap-6">
-        <SubHeading>テーマに合わせた進め方</SubHeading>
-        <p className="leading-loose">
-          取り組みたいテーマに合わせて、進め方の型をご用意しています。
-        </p>
+        <SubHeading>経営テーマに合わせた進め方</SubHeading>
+        <p className="leading-loose">取り組みたい経営テーマに合わせて、進め方の型をご用意しています。</p>
         <ul className="grid gap-4 md:grid-cols-2">
           {themePackages.map((p) => (
             <li key={p.title} className="flex flex-col gap-3 border p-6">
@@ -323,7 +487,7 @@ export function PackageContent() {
 
       <div className="flex flex-col gap-6 border p-6 md:p-10">
         <span className="text-xs font-bold text-primary">Package 例</span>
-        <SubHeading>共感価値経営のためのインナーブランディング支援</SubHeading>
+        <SubHeading>共感価値経営のためのパーパス浸透支援</SubHeading>
         <ol className="grid gap-4 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="flex flex-col gap-2 bg-muted p-5">
@@ -335,7 +499,7 @@ export function PackageContent() {
         </ol>
         <dl className="flex flex-col gap-1 border-t pt-6 text-sm">
           <dt className="font-bold">こんな方に</dt>
-          <dd className="text-muted-foreground">パーパスを策定したが、社内に浸透していない</dd>
+          <dd className="text-muted-foreground">パーパスを策定したが、社員の行動や事業の成果につながっていない</dd>
         </dl>
       </div>
     </>
