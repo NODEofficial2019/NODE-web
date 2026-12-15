@@ -67,7 +67,7 @@ export default function Home() {
 
         <section aria-labelledby="approach" className="flex flex-col gap-8">
           <SectionHeading id="approach" title={approach.label} sub={approach.ja} lead={approach.lead} />
-          <StakeholderMap />
+          <StakeholderMap limit={3} />
           <ChildCards section={approach} />
           <MoreButton href={approach.href}>{`${approach.label} - ${approach.ja}`}</MoreButton>
         </section>
