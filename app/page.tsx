@@ -21,7 +21,7 @@ export default function Home() {
     <>
       <HeroSlider />
 
-      <Container className="flex flex-col gap-20 py-12">
+      <Container className="flex flex-col gap-24 py-16 md:gap-32 md:py-24">
         <section aria-labelledby="intro-title" className="flex flex-col items-center gap-8">
           <p className="text-sm font-medium text-primary">共感価値経営を支援する、オープンコミュニティ型ファーム</p>
           <h1 id="intro-title" className="text-center text-2xl leading-snug font-bold md:text-4xl md:leading-snug">
@@ -32,7 +32,7 @@ export default function Home() {
             <span className="inline-block">「人の心」に</span>
             <span className="inline-block">戻ってくる。</span>
           </h1>
-          <p className="max-w-3xl leading-relaxed text-pretty">
+          <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]">
             AIの進化で、効率や合理性は誰もが手に入れられるものになりました。国内市場が成熟し、パーパスやサステナビリティと収益の両立に悩む企業が増えるいま、差を生むのは人の感情・情熱・共感です。NODEは、その共感を、売上・利益、お客さまの推奨、社員のやりがいという目に見える成果へとつなげます。
           </p>
           <ContentBlock className="w-full max-w-3xl items-center text-center">
@@ -58,30 +58,30 @@ export default function Home() {
           </nav>
         </section>
 
-        <section aria-labelledby="purpose" className="flex flex-col gap-8">
+        <section aria-labelledby="purpose" className="flex flex-col gap-10 md:gap-12">
           <SectionHeading id="purpose" title={purpose.label} sub={purpose.ja} lead={purpose.lead} />
           <CycleDiagram />
           <ChildCards section={purpose} />
           <MoreButton href={purpose.href}>{`${purpose.label} - ${purpose.ja}`}</MoreButton>
         </section>
 
-        <section aria-labelledby="approach" className="flex flex-col gap-8">
+        <section aria-labelledby="approach" className="flex flex-col gap-10 md:gap-12">
           <SectionHeading id="approach" title={approach.label} sub={approach.ja} lead={approach.lead} />
           <StakeholderMap limit={3} />
           <ChildCards section={approach} />
           <MoreButton href={approach.href}>{`${approach.label} - ${approach.ja}`}</MoreButton>
         </section>
 
-        <section aria-labelledby="lab" className="flex flex-col gap-8">
+        <section aria-labelledby="lab" className="flex flex-col gap-10 md:gap-12">
           <SectionHeading id="lab" title={lab.label} sub={lab.ja} lead={lab.lead} />
-          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Cases ― 支援事例</h3>
+          <h3 className="border-b border-primary pb-3 text-xl leading-snug font-bold md:text-2xl">Cases ― 支援事例</h3>
           <CasesExplorer limit={3} showFilter={false} />
-          <h3 className="border-b-2 border-primary pb-2 text-xl font-bold">Insights ― 共感価値研究</h3>
+          <h3 className="border-b border-primary pb-3 text-xl leading-snug font-bold md:text-2xl">Insights ― 共感価値研究</h3>
           <InsightsList />
           <MoreButton href={lab.href}>{`${lab.label} - ${lab.ja}`}</MoreButton>
         </section>
 
-        <section aria-labelledby="community" className="flex flex-col gap-8">
+        <section aria-labelledby="community" className="flex flex-col gap-10 md:gap-12">
           <SectionHeading id="community" title={community.label} sub={community.ja} lead={community.lead} />
           <NodeDiagram />
           <MoreButton href={community.href}>{`${community.label} - ${community.ja}`}</MoreButton>

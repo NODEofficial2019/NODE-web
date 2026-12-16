@@ -22,7 +22,7 @@ export function CaseDetail({ item }: { item: CaseItem }) {
             生まれた共感・共創
           </h2>
           <PartyChain parties={item.empathy.parties} />
-          <p className="leading-relaxed">{item.empathy.body}</p>
+          <p className="prose-width leading-8">{item.empathy.body}</p>
         </section>
         <section aria-labelledby="case-created" className="flex flex-col gap-3 border-2 border-primary p-6">
           <h2 id="case-created" className="text-sm font-bold text-primary">
@@ -36,7 +36,7 @@ export function CaseDetail({ item }: { item: CaseItem }) {
         {steps.map((s, i) => (
           <li key={s.label} className="flex flex-col gap-4">
             <SubHeading>{`${i + 1}. ${s.label}`}</SubHeading>
-            <p className="leading-relaxed">{s.body}</p>
+            <p className="prose-width leading-8">{s.body}</p>
           </li>
         ))}
       </ol>

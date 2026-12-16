@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
+import { ChevronRight } from 'lucide-react'
 import { cases, domains, focusThemes, type CaseItem, type ThemeId } from '@/lib/content'
 import { cn } from '@/lib/utils'
 
@@ -60,7 +61,7 @@ export function PartyChain({ parties, className }: { parties: string[]; classNam
 
 export function CaseCard({ item }: { item: CaseItem }) {
   return (
-    <Link href={`/lab/cases/${item.id}`} className="group flex h-full flex-col gap-4 border bg-background transition-colors hover:border-primary">
+    <Link href={`/lab/cases/${item.id}`} className="group card-interactive flex h-full flex-col gap-5 border bg-background">
       <div className="aspect-[3/2] overflow-hidden bg-muted">
         <img
           src={item.image || '/placeholder.svg'}
@@ -68,40 +69,53 @@ export function CaseCard({ item }: { item: CaseItem }) {
           className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
       </div>
-      <div className="flex flex-1 flex-col gap-4 px-5 pb-5">
-        <div className="flex flex-col gap-1.5">
-          <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-            {item.themes.map((t) => (
-              <span key={t} className="font-bold text-primary">
-                {focusThemes.find((f) => f.id === t)?.label}
-              </span>
-            ))}
-            <span>{item.client}</span>
-          </p>
-          <h3 className="leading-snug font-bold text-pretty group-hover:text-primary">{item.title}</h3>
+      <div className="flex flex-1 flex-col gap-5 px-5 pb-6 md:px-6">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
+            <p className="flex flex-wrap gap-2 text-xs">
+              {item.themes.map((t) => (
+                <span key={t} className="bg-primary px-2 py-0.5 font-bold text-primary-foreground">
+                  {focusThemes.find((f) => f.id === t)?.label}
+                </span>
+              ))}
+            </p>
+            <p className="truncate text-xs text-muted-foreground">{item.client}</p>
+          </div>
+          <h3 className="line-clamp-3 min-h-[4.125em] text-lg leading-snug font-bold text-pretty group-hover:text-primary">
+            {item.title}
+          </h3>
         </div>
 
         <dl className="flex flex-col gap-4 text-sm">
-          <div className="flex flex-col gap-2 bg-muted p-3">
+          <div className="flex flex-col gap-2.5 bg-muted p-4">
             <dt className="text-xs font-bold">生まれた共感・共創</dt>
-            <dd className="flex flex-col gap-2">
+            <dd className="flex flex-col gap-2.5">
               <PartyChain parties={item.empathy.parties} />
-              <span className="leading-relaxed">{item.empathy.body}</span>
+              <span className="line-clamp-4 leading-7 text-foreground/85">{item.empathy.body}</span>
             </dd>
           </div>
-          <div className="flex flex-col gap-1 border-l-2 border-primary pl-3">
+          <div className="flex flex-col gap-1.5 border-l-2 border-primary pl-4">
             <dt className="text-xs font-bold text-primary">創出した事業・サービス</dt>
-            <dd className="leading-relaxed font-bold">{item.created}</dd>
+            <dd className="line-clamp-3 leading-7 font-bold">{item.created}</dd>
           </div>
         </dl>
 
-        <div className="mt-auto flex flex-col gap-1.5 border-t pt-3">
-          <p className="text-xs text-muted-foreground">支えたアプローチ</p>
-          <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
-            {item.supports.map((s) => (
-              <li key={s}>{`#${s}`}</li>
-            ))}
-          </ul>
+        <div className="mt-auto flex flex-col gap-4 border-t pt-4">
+          <div className="flex flex-col gap-1.5">
+            <p className="text-xs font-bold text-muted-foreground">支えたアプローチ</p>
+            <ul className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              {item.supports.map((s) => (
+                <li key={s}>{`#${s}`}</li>
+              ))}
+            </ul>
+          </div>
+          <span className="flex items-center gap-1 text-sm font-bold text-primary">
+            事例を読む
+            <ChevronRight
+              className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+              aria-hidden="true"
+            />
+          </span>
         </div>
       </div>
     </Link>
@@ -146,7 +160,7 @@ export function CasesExplorer({
         </div>
       )}
 
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-6 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((c) => (
           <li key={c.id}>
             <CaseCard item={c} />

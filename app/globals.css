@@ -92,5 +92,34 @@
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
+    line-break: strict;
+    overflow-wrap: anywhere;
   }
+}
+
+@utility card-interactive {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 14px 28px -18px color-mix(in oklab, var(--foreground) 45%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+@utility prose-width {
+  max-width: 44rem;
 }

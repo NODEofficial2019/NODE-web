@@ -54,11 +54,11 @@ export function ProcessStepper() {
       <div className="grid gap-6 rounded-sm border bg-background p-6 md:grid-cols-2 md:p-8" aria-live="polite">
         <div className="flex flex-col gap-2">
           <p className="text-xs font-bold tracking-widest text-primary uppercase">NODEがすること</p>
-          <p className="leading-relaxed">{phase.node}</p>
+          <p className="prose-width leading-8">{phase.node}</p>
         </div>
         <div className="flex flex-col gap-2">
           <p className="text-xs font-bold tracking-widest text-accent uppercase">クライアントの状態</p>
-          <p className="leading-relaxed">{phase.client}</p>
+          <p className="prose-width leading-8">{phase.client}</p>
         </div>
         {phase.topics && (
           <div className="flex flex-col gap-2 md:col-span-2">

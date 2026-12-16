@@ -21,7 +21,10 @@ export function InsightsList({ limit, featured = false }: { limit?: number; feat
               href={item.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={cn('group flex flex-col gap-3', isFeatured && 'gap-6 border-b pb-10 md:flex-row')}
+              className={cn(
+                'group flex h-full flex-col gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary',
+                isFeatured && 'gap-6 border-b pb-10 md:flex-row',
+              )}
             >
               <div className={cn('aspect-[4/3] overflow-hidden bg-muted', isFeatured && 'md:w-1/2 md:shrink-0')}>
                 <img
@@ -30,25 +33,25 @@ export function InsightsList({ limit, featured = false }: { limit?: number; feat
                   className="size-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-1 flex-col gap-2.5">
                 <p className="flex flex-wrap items-center gap-2 text-xs">
                   <span className="bg-primary px-2 py-0.5 font-bold text-primary-foreground">{item.kind}</span>
                   <span className="font-bold text-primary">{item.theme}</span>
                 </p>
                 <h3
                   className={cn(
-                    'leading-relaxed font-bold text-pretty group-hover:text-primary group-hover:underline',
-                    isFeatured ? 'text-xl md:text-2xl' : 'text-sm',
+                    'leading-snug font-bold text-pretty underline-offset-4 group-hover:text-primary group-hover:underline',
+                    isFeatured ? 'text-xl md:text-2xl' : 'line-clamp-3 text-base',
                   )}
                 >
                   {item.title}
                   <ArrowUpRight className="ml-0.5 inline size-3.5 align-baseline" aria-hidden="true" />
                   <span className="sr-only">（NODE公式サイトの記事を新しいタブで開く）</span>
                 </h3>
-                <p className={cn('leading-relaxed text-muted-foreground', isFeatured ? 'text-sm' : 'line-clamp-3 text-xs')}>
+                <p className={cn('text-sm leading-6 text-muted-foreground', !isFeatured && 'line-clamp-3')}>
                   {item.summary}
                 </p>
-                {item.date && <time className="text-xs text-muted-foreground">{item.date}</time>}
+                {item.date && <time className="mt-auto pt-1 text-xs text-muted-foreground">{item.date}</time>}
               </div>
             </a>
           </li>

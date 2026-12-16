@@ -40,14 +40,14 @@ export function PurposeContent() {
           <br className="hidden md:block" />
           人々の幸せを広く生み出すための組織である。
         </p>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           では、AIが当たり前になり、物価も働き方も大きく変わるこの時代に、人々の幸せをつくる経営とはどのような経営なのか。NODEは、2019年の創業以来この問いに向き合い、その答えのひとつが「共感価値経営」だと考えています。
         </p>
       </div>
 
       <div className="flex flex-col gap-6">
         <SubHeading>NODEが信じる、価値が循環する経営のかたち</SubHeading>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。
         </p>
         <CycleDiagram />
@@ -144,7 +144,7 @@ export function EmpathyEconomyContent() {
     <>
       <div className="flex flex-col gap-6">
         <SubHeading>共感が、事業の成果に変わる経済圏</SubHeading>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           共感価値経済圏とは、商品やサービスが「売れる」だけでなく、企業の思いに共感した人が買い続け、周囲に勧め、ともに価値を広げてくれる状態のことです。機能や価格では差がつきにくい時代に、共感でつながる人の輪そのものが、競合に真似されにくい成長の基盤になります。
         </p>
       </div>
@@ -184,7 +184,7 @@ export function EmpathyEconomyContent() {
 
       <div className="flex flex-col gap-6">
         <SubHeading>共感が広がる仕組み ― 社員を起点にした2つの経路</SubHeading>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。
         </p>
         <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -233,7 +233,7 @@ export function OpenCommunityContent() {
   return (
     <>
       <ContentBlock>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           NODEは創業時から「利他」「オープン」「創造と成長」を掲げ、未来をつくる志を持った仲間が組織も年代も超えて集い、知恵・情熱・苦労を分かち合う「結節点（ノード）」であることを目指してきました。経営テーマに合わせて最適なプロフェッショナルが集まるコミュニティを編成し、NODEが全体の推進とつなぎ役を担いながら、構想から自走までを一貫して伴走します。
         </p>
         <img
@@ -333,7 +333,7 @@ export function StrengthsContent() {
       {strengths.map((s) => (
         <li key={s.title} className="flex flex-col gap-2 border-b py-6 md:flex-row md:gap-10">
           <h3 className="shrink-0 text-lg leading-snug font-bold text-primary md:w-80">{s.title}</h3>
-          <p className="leading-relaxed">{s.body}</p>
+          <p className="prose-width leading-8">{s.body}</p>
         </li>
       ))}
     </ul>
@@ -368,7 +368,7 @@ export function CxExContent() {
     <>
       <div className="flex flex-col gap-6">
         <SubHeading>3つの支援を連動させ、共感の循環をつくる</SubHeading>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           お客さま向けの施策だけ、社員向けの施策だけを改善しても、長くは続きません。NODEは、価値づくり・人づくり・仲間づくりを一体で設計し、共感が会社の内と外を行き来しながら大きくなっていく仕組みをつくります。
         </p>
       </div>

@@ -156,7 +156,7 @@ function SideSection({ side, children }: { side: NodeSide; children: React.React
         <div id={`side-${side}`}>
           <SubHeading>{meta.label}</SubHeading>
         </div>
-        <p className="leading-relaxed">{meta.desc}</p>
+        <p className="prose-width leading-8">{meta.desc}</p>
       </div>
       {children}
     </section>
@@ -184,7 +184,7 @@ export function CommunityContent() {
         <div id="structure">
           <SubHeading>全体像 ― 共感価値経済圏をつくるための組織体制</SubHeading>
         </div>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。
         </p>
         <NodeDiagram />

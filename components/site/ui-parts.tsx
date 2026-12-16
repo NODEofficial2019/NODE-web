@@ -4,11 +4,11 @@ import { cn } from '@/lib/utils'
 import type { BannerVisual } from '@/lib/sitemap'
 
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn('mx-auto w-full max-w-5xl px-5', className)}>{children}</div>
+  return <div className={cn('mx-auto w-full max-w-5xl px-5 md:px-8', className)}>{children}</div>
 }
 
 export function ContentBlock({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn('flex flex-col gap-4 bg-muted p-6 md:p-8', className)}>{children}</div>
+  return <div className={cn('flex flex-col gap-5 bg-muted p-6 md:p-10', className)}>{children}</div>
 }
 
 export function SectionHeading({
@@ -23,32 +23,37 @@ export function SectionHeading({
   lead?: React.ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5">
       <h2
         id={id}
-        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-8 border-primary pl-3 text-2xl leading-tight font-medium text-primary lg:text-3xl"
+        className="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-l-[6px] border-primary pl-4 text-3xl leading-tight font-medium text-primary lg:text-4xl"
       >
         {title}
-        {sub && <span className="text-sm font-normal text-foreground">{sub}</span>}
+        {sub && <span className="text-sm font-bold tracking-wide text-foreground">{sub}</span>}
       </h2>
-      {lead && <p className="leading-relaxed text-pretty">{lead}</p>}
+      {lead && <p className="prose-width leading-8 text-pretty text-foreground/85">{lead}</p>}
     </div>
   )
 }
 
 export function SubHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="border-b-2 border-primary pb-2 text-xl font-bold md:text-2xl">{children}</h3>
+  return (
+    <h3 className="border-b border-primary pb-3 text-xl leading-snug font-bold text-balance md:text-2xl">{children}</h3>
+  )
 }
 
 export function MoreButton({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <div className="flex justify-center">
+    <div className="flex justify-center pt-2">
       <Link
         href={href}
-        className="relative flex h-10 w-full max-w-80 items-center justify-center bg-secondary px-10 text-sm text-secondary-foreground transition-opacity hover:opacity-80"
+        className="group relative flex min-h-12 w-full max-w-80 items-center justify-center bg-secondary px-12 py-3 text-center text-sm font-bold text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
         {children}
-        <ChevronRight className="absolute right-3 size-4" aria-hidden="true" />
+        <ChevronRight
+          className="absolute right-4 size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+          aria-hidden="true"
+        />
       </Link>
     </div>
   )
@@ -56,9 +61,15 @@ export function MoreButton({ href, children }: { href: string; children: React.R
 
 export function TextLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
-    <Link href={href} className="inline-flex w-fit items-center gap-1 text-sm text-primary hover:underline">
+    <Link
+      href={href}
+      className="group inline-flex w-fit items-center gap-1 text-sm font-bold text-primary underline-offset-4 hover:underline"
+    >
       {children}
-      <ChevronRight className="size-4" aria-hidden="true" />
+      <ChevronRight
+        className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none"
+        aria-hidden="true"
+      />
     </Link>
   )
 }
@@ -128,10 +139,14 @@ export function PageTitle({
   hideLead?: boolean
 }) {
   return (
-    <header className="flex flex-col items-center gap-6">
-      {eyebrow && <p className="text-sm font-medium text-primary">{eyebrow}</p>}
-      {!hideTitle && <h1 className="text-center text-2xl leading-snug font-bold text-balance md:text-4xl">{title}</h1>}
-      {!hideLead && lead && <p className="max-w-3xl leading-relaxed text-pretty">{lead}</p>}
+    <header className="flex flex-col items-center gap-5 md:gap-6">
+      {eyebrow && <p className="text-sm font-bold tracking-wide text-primary">{eyebrow}</p>}
+      {!hideTitle && (
+        <h1 className="max-w-4xl text-center text-[1.625rem] leading-snug font-bold text-balance md:text-4xl md:leading-snug lg:text-[2.75rem]">
+          {title}
+        </h1>
+      )}
+      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]">{lead}</p>}
       {foundation && foundation.length > 0 && (
         <div className="flex max-w-3xl flex-col items-center gap-2 border-t pt-5 text-center md:flex-row md:gap-4">
           <p className="shrink-0 text-xs font-bold text-muted-foreground">共創を支える専門性</p>

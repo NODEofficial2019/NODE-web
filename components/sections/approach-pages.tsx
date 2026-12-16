@@ -44,7 +44,7 @@ export function ServicesPage() {
         <div id="matrix">
           <SubHeading>注力テーマ × 支援領域</SubHeading>
         </div>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。
         </p>
         <ServiceMatrix />
@@ -55,12 +55,12 @@ export function ServicesPage() {
         <div id="themes">
           <SubHeading>経営テーマ別のサービス</SubHeading>
         </div>
-        <ul className="grid gap-4 md:grid-cols-2">
+        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
           {themePackages.map((p) => (
-            <li key={p.title} className="flex flex-col gap-3 border p-6">
-              <span className="text-lg font-bold">{p.title}</span>
-              <span className="leading-relaxed">{p.desc}</span>
-              <div className="mt-auto flex flex-col gap-2 border-t pt-3">
+            <li key={p.title} className="flex flex-col gap-4 border bg-background p-6 md:p-8">
+              <span className="text-lg leading-snug font-bold text-balance md:text-xl">{p.title}</span>
+              <span className="leading-7 text-foreground/85">{p.desc}</span>
+              <div className="mt-auto flex flex-col gap-3 border-t pt-4">
                 <span className="text-xs font-bold">関連事例</span>
                 <CaseLinks ids={p.caseIds} />
               </div>
@@ -80,7 +80,7 @@ export function ProcessPage() {
     <>
       <div className="flex flex-col gap-6">
         <SubHeading>構想 → 実証 → 実装・自走</SubHeading>
-        <p className="leading-relaxed">
+        <p className="prose-width leading-8">
           変革は、RFPの前の「壁打ち」から始まります。方針立案のディスカッションで論点をそろえ、顧客と社員の理解をもとに構想を描き、小さく試して事業の場で成果を証明し、最後は社内で回せる状態まで。各フェーズで、NODEがすることとクライアントの状態、そして小さく始めるためのメニューをご覧いただけます。
         </p>
       </div>

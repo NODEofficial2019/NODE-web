@@ -12,20 +12,23 @@ import {
 
 export function ChildCards({ section, items }: { section: SiteSection; items?: SubPage[] }) {
   return (
-    <ul className="grid gap-6 md:grid-cols-2">
+    <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
       {(items ?? section.children).map((c) => (
-        <li key={c.slug}>
+        <li key={c.slug} className="flex">
           <Link
             href={childHref(section, c)}
-            className="group flex h-full flex-col gap-4 border p-6 transition-colors hover:border-primary"
+            className="group card-interactive flex w-full flex-col gap-4 border bg-background p-6 md:p-8"
           >
-            <h3 className="border-b-2 border-primary pb-2 text-lg font-bold group-hover:text-primary">
+            <h3 className="border-b border-primary pb-3 text-lg leading-snug font-bold text-balance group-hover:text-primary md:text-xl">
               {c.label}
             </h3>
-            <p className="text-sm leading-relaxed">{c.summary}</p>
-            <span className="mt-auto flex items-center gap-1 text-sm text-primary">
+            <p className="line-clamp-4 text-sm leading-7 text-foreground/85">{c.summary}</p>
+            <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-bold text-primary">
               詳しく見る
-              <ChevronRight className="size-4" aria-hidden="true" />
+              <ChevronRight
+                className="size-4 transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+                aria-hidden="true"
+              />
             </span>
           </Link>
         </li>
@@ -82,7 +85,7 @@ export function SectionIndex({
     <>
       <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
-      <Container className="flex flex-col gap-16 py-14">
+      <Container className="flex flex-col gap-20 py-16 md:gap-28 md:py-24">
         <PageTitle eyebrow={section.eyebrow} title={section.title} lead={section.lead} foundation={section.foundation} />
         {children}
         {hideCards ? null : groups.length > 0 ? (
@@ -128,7 +131,7 @@ export function SubpageShell({
         visual={current.visual ?? section.visual}
       />
       <SectionTabs section={section} currentSlug={current.slug} />
-      <Container className="flex flex-col gap-14 py-14">
+      <Container className="flex flex-col gap-16 py-16 md:gap-24 md:py-24">
         <PageTitle
           eyebrow={title || current.catch ? current.label : (current.group ?? section.ja)}
           title={title ?? current.catch ?? current.label}
@@ -137,7 +140,7 @@ export function SubpageShell({
           hideTitle={hideTitle}
           hideLead={hideLead}
         />
-        <div className="flex flex-col gap-10">{children}</div>
+        <div className="flex flex-col gap-16 md:gap-20">{children}</div>
 
         <nav aria-labelledby="sibling-nav" className="flex flex-col gap-6 border-t pt-12">
           <SectionHeading id="sibling-nav" title={section.label} sub={section.ja} />
