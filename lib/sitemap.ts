@@ -35,7 +35,7 @@ export const sections: SiteSection[] = [
   {
     key: 'purpose',
     label: 'Purpose',
-    ja: '共感価値経営について',
+    ja: 'わたしたちが目指すもの',
     href: '/purpose',
     visual: {
       concept: '共感価値経済圏 ― ひとりの思いが、人を介して社会へ循環していく',
