@@ -23,6 +23,7 @@ export type SiteSection = {
   ja: string
   href: string
   banner?: string
+  topBanner?: string
   visual?: BannerVisual
   eyebrow?: string
   title: string
@@ -37,6 +38,7 @@ export const sections: SiteSection[] = [
     label: 'Purpose',
     ja: 'わたしたちが目指すもの',
     href: '/purpose',
+    topBanner: '/images/banner-purpose-top.jpg',
     visual: {
       concept: '共感価値経済圏 ― ひとりの思いが、人を介して社会へ循環していく',
       alt: 'ひとりの思いから生まれた小さな光が、人と人をつなぐ細い線を伝って波紋のように広がり、やがて社会全体を包む大きな循環になっていく様子を表した抽象的なビジュアル',
@@ -73,6 +75,7 @@ export const sections: SiteSection[] = [
     ja: '共感から、事業とサービスを創る',
     href: '/approach',
     banner: '/images/banner-approach.jpeg',
+    topBanner: '/images/banner-approach-top.jpg',
     eyebrow: '共感価値経営にもとづく、事業・サービス創造支援',
     title: '共感を起点に、新しい事業とサービスをともに創る。',
     lead: '企業の思いに共感する顧客・パートナー・社会とともに、新しい事業とサービスを構想し、現場で確かめ、自分たちで育て続けられる状態まで伴走します。リサーチやデータ・AIは、その共創を確かなものにするための土台です。',
@@ -106,6 +109,7 @@ export const sections: SiteSection[] = [
     ja: 'Insights / Cases',
     href: '/lab',
     banner: '/images/banner-cases.jpeg',
+    topBanner: '/images/banner-lab-top.jpg',
     eyebrow: '共感価値経営の、実践と研究',
     title: '共感を起点に、事業とサービスの可能性をひらく。',
     lead: '顧客・パートナー・社会のあいだにどんな共感が生まれ、どんな新しい事業・サービスが創られたのか。クライアントとの共創の実例（Cases）と、それを裏づける人と市場の研究（Insights）をお届けします。',
