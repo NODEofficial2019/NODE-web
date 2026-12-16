@@ -109,6 +109,7 @@ export function SubpageShell({
   title,
   lead,
   banner,
+  hideEyebrow = false,
   hideTitle = false,
   hideLead = false,
   children,
@@ -118,6 +119,7 @@ export function SubpageShell({
   title?: string
   lead?: string
   banner?: string
+  hideEyebrow?: boolean
   hideTitle?: boolean
   hideLead?: boolean
   children: React.ReactNode
@@ -137,6 +139,7 @@ export function SubpageShell({
           title={title ?? current.catch ?? current.label}
           lead={lead ?? current.summary}
           foundation={title ? undefined : current.foundation}
+          hideEyebrow={hideEyebrow}
           hideTitle={hideTitle}
           hideLead={hideLead}
         />

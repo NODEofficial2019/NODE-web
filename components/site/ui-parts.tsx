@@ -128,6 +128,7 @@ export function PageTitle({
   title,
   lead,
   foundation,
+  hideEyebrow = false,
   hideTitle = false,
   hideLead = false,
 }: {
@@ -135,12 +136,13 @@ export function PageTitle({
   title: React.ReactNode
   lead?: React.ReactNode
   foundation?: string[]
+  hideEyebrow?: boolean
   hideTitle?: boolean
   hideLead?: boolean
 }) {
   return (
     <header className="flex flex-col items-center gap-5 md:gap-6">
-      {eyebrow && <p className="text-sm font-bold tracking-wide text-primary">{eyebrow}</p>}
+      {!hideEyebrow && eyebrow && <p className="text-sm font-bold tracking-wide text-primary">{eyebrow}</p>}
       {!hideTitle && (
         <h1 className="max-w-4xl text-center text-[1.625rem] leading-snug font-bold text-balance md:text-4xl md:leading-snug lg:text-[2.75rem]">
           {title}

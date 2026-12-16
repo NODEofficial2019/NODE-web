@@ -28,7 +28,13 @@ export default async function PurposeSubpage({ params }: { params: Promise<{ slu
   if (!child || !Content) notFound()
 
   return (
-    <SubpageShell section={section} current={child} hideTitle={slug === 'purpose'} hideLead={slug === 'purpose'}>
+    <SubpageShell
+      section={section}
+      current={child}
+      hideEyebrow={slug === 'purpose'}
+      hideTitle={slug === 'purpose'}
+      hideLead={slug === 'purpose'}
+    >
       <Content />
     </SubpageShell>
   )
