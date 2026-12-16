@@ -89,37 +89,6 @@ export function NodeDiagram() {
   )
 }
 
-function MemberCard({ member }: { member: NodeMember }) {
-  return (
-    <li className="flex flex-col gap-3">
-      <div className="aspect-[4/5] overflow-hidden bg-muted">
-        {member.photo ? (
-          <img src={member.photo || '/placeholder.svg'} alt={`${member.name}の写真`} className="size-full object-cover" />
-        ) : (
-          <div className="flex size-full items-center justify-center text-3xl font-bold text-muted-foreground" aria-hidden="true">
-            {member.name.charAt(0)}
-          </div>
-        )}
-      </div>
-      <div className="flex flex-col gap-1">
-        <p className="font-bold">{member.name}</p>
-        <p className="text-xs leading-relaxed text-primary">{member.role}</p>
-        {member.quote && <p className="text-xs leading-relaxed text-muted-foreground">{`「${member.quote}」`}</p>}
-      </div>
-    </li>
-  )
-}
-
-function MemberGrid({ members, dense = false }: { members: NodeMember[]; dense?: boolean }) {
-  return (
-    <ul className={cn('grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3', dense ? 'lg:grid-cols-5' : 'lg:grid-cols-4')}>
-      {members.map((m) => (
-        <MemberCard key={m.name} member={m} />
-      ))}
-    </ul>
-  )
-}
-
 function CoreMemberGrid({ members }: { members: NodeMember[] }) {
   const ordered = [...members.filter((m) => m.photo), ...members.filter((m) => !m.photo)]
   return (
@@ -157,7 +126,7 @@ function MemberList({ members }: { members: NodeMember[] }) {
   )
 }
 
-function GroupBlock({ id, dense }: { id: string; dense?: boolean }) {
+function GroupBlock({ id }: { id: string }) {
   const g = nodeGroups.find((x) => x.id === id)!
   const hasPhotos = g.members.some((m) => m.photo)
   return (
@@ -168,7 +137,7 @@ function GroupBlock({ id, dense }: { id: string; dense?: boolean }) {
         (g.side === 'core' ? (
           <CoreMemberGrid members={g.members} />
         ) : hasPhotos ? (
-          <MemberGrid members={g.members} dense={dense} />
+          <CoreMemberGrid members={g.members} />
         ) : (
           <MemberList members={g.members} />
         ))}
@@ -266,7 +235,7 @@ export function CommunityContent() {
           </div>
           <p className="text-sm leading-relaxed">{lab.desc}</p>
           <WellbeingLabSection />
-          <MemberGrid members={lab.members} />
+          {lab.members.length > 0 && <CoreMemberGrid members={lab.members} />}
         </div>
         <div className="flex flex-col gap-5">
           <GroupBlock id="talents" />
