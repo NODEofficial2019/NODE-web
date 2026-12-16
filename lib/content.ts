@@ -1,5 +1,5 @@
 export const mainNav = [
-  { label: 'Purpose', sub: '共感価値経済圏について', href: '/purpose' },
+  { label: 'Purpose', sub: '共感価値経営について', href: '/purpose' },
   { label: 'Approach', sub: 'パーパスを事業成果へ', href: '/approach' },
   { label: 'Lab', sub: 'Insights / Cases', href: '/lab' },
   { label: 'Community', sub: 'ともにゆく仲間', href: '/community' },
@@ -440,7 +440,7 @@ export const cases: CaseItem[] = [
     sourceUrl: 'https://node-labo.com/works/08/',
     client: 'アイスタイル×NODE',
     title: '生活者とブランドが共感でつながる、共創マーケティングの新会社を立ち上げる',
-    image: '/images/2515_image.jpeg',
+    image: '/images/6779_image.jpeg',
     themes: ['cocreation'],
     domains: [1, 2, 4],
     summary:
