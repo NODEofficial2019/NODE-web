@@ -83,7 +83,7 @@ export function HeroSlider() {
           <ChevronRight className="size-5" aria-hidden="true" />
         </button>
       </div>
-      <div className="mx-auto flex w-full max-w-5xl gap-2 px-5 pt-4 md:gap-4 md:px-8">
+      <div className="flex justify-center gap-1 py-2">
         {slides.map((c, i) => (
           <button
             key={c.id}
@@ -91,13 +91,15 @@ export function HeroSlider() {
             onClick={() => go(i)}
             aria-label={`スライド ${i + 1}：${c.client}`}
             aria-current={i === index}
-            className={cn(
-              'flex min-h-11 flex-1 flex-col items-start gap-2 text-left text-xs transition-colors',
-              i === index ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground',
-            )}
+            className="group flex size-8 items-center justify-center"
           >
-            <span className={cn('h-1 w-full transition-colors', i === index ? 'bg-primary' : 'bg-border')} aria-hidden="true" />
-            <span className="hidden truncate sm:block sm:w-full">{c.client}</span>
+            <span
+              aria-hidden="true"
+              className={cn(
+                'size-2 rounded-full transition-colors',
+                i === index ? 'bg-foreground' : 'bg-border group-hover:bg-muted-foreground',
+              )}
+            />
           </button>
         ))}
       </div>
