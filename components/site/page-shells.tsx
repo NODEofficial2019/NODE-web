@@ -106,6 +106,8 @@ export function SubpageShell({
   title,
   lead,
   banner,
+  hideTitle = false,
+  hideLead = false,
   children,
 }: {
   section: SiteSection
@@ -113,6 +115,8 @@ export function SubpageShell({
   title?: string
   lead?: string
   banner?: string
+  hideTitle?: boolean
+  hideLead?: boolean
   children: React.ReactNode
 }) {
   return (
@@ -130,6 +134,8 @@ export function SubpageShell({
           title={title ?? current.catch ?? current.label}
           lead={lead ?? current.summary}
           foundation={title ? undefined : current.foundation}
+          hideTitle={hideTitle}
+          hideLead={hideLead}
         />
         <div className="flex flex-col gap-10">{children}</div>
 
