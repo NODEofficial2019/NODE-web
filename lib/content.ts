@@ -567,11 +567,55 @@ const m = (name: string, role: string, photo?: string, quote?: string): NodeMemb
 
 export const membersSourceUrl = 'https://node-labo.com/members'
 
-export const internCohorts = [
-  { year: '2023', names: ['堀江 乃々夏', '鷲尾 早翔', '岩田 翔真', '上杉 凪沙', '藤井 佑樹'] },
-  { year: '2022', names: ['一戸 玲華', '金 浚晤', '前田 佳瑚', '阿部 春葵', '木村 颯志', '苣野 響子'] },
-  { year: '2021', names: ['石澤 雄大', '立山 采澄', '大江 有紀', '中嶋 勇人', '米川 諒'] },
-  { year: '2020', names: ['川久保 朔太朗', '林 美雨', '相澤 孝彦', '河崎 眞理子', '佐野 花'] },
+export const internStories = [
+  {
+    image: '/images/interns/4930_image.jpeg',
+    title: '「人を幸せにする力」を身に付けるため、手を抜かず今を全力で',
+    year: '2023',
+    names: ['堀江 乃々夏', '鷲尾 早翔'],
+  },
+  {
+    image: '/images/interns/4376_image.jpeg',
+    title: '裁量が大きな環境の中で、任せられた仕事に全力でチャレンジ',
+    year: '2023',
+    names: ['岩田 翔真', '上杉 凪沙', '藤井 佑樹'],
+  },
+  {
+    image: '/images/interns/3767_image.png',
+    title: '正解がない問題に全力で挑んでいく。インターン生の変化',
+    year: '2022',
+    names: ['一戸 玲華', '金 浚晤', '前田 佳瑚'],
+  },
+  {
+    image: '/images/interns/3723_image.png',
+    title: '未来に向けてスキルを磨いていく。インターン生の奮闘',
+    year: '2022',
+    names: ['阿部 春葵', '木村 颯志', '苣野 響子'],
+  },
+  {
+    image: '/images/interns/3550_image.jpeg',
+    title: '進みたい道が見えてきた。インターン生の気付き',
+    year: '2021',
+    names: ['石澤 雄大', '立山 采澄'],
+  },
+  {
+    image: '/images/interns/3460_image.jpeg',
+    title: '顧客の声から仮説を立てる。インターン生の挑戦',
+    year: '2021',
+    names: ['大江 有紀', '中嶋 勇人', '米川 諒'],
+  },
+  {
+    image: '/images/interns/2293_image.jpeg',
+    title: '努力の先にある喜びを。インターンの学びと成長',
+    year: '2020',
+    names: ['川久保 朔太朗', '林 美雨'],
+  },
+  {
+    image: '/images/interns/2292_image.jpeg',
+    title: '必要とされる人になる。インターン生の夢と力',
+    year: '2020',
+    names: ['相澤 孝彦', '河崎 眞理子', '佐野 花'],
+  },
 ]
 
 export const nodeGroups: {

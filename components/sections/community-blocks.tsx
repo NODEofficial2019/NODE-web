@@ -1,6 +1,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
-  internCohorts,
+  internStories,
   membersSourceUrl,
   nodeGroups,
   nodeSides,
@@ -121,40 +121,26 @@ function MemberGrid({ members, dense = false }: { members: NodeMember[]; dense?:
 }
 
 function CoreMemberGrid({ members }: { members: NodeMember[] }) {
-  const withPhoto = members.filter((m) => m.photo)
-  const withoutPhoto = members.filter((m) => !m.photo)
+  const ordered = [...members.filter((m) => m.photo), ...members.filter((m) => !m.photo)]
   return (
-    <div className="flex max-w-[696px] flex-col gap-14">
-      {withPhoto.length > 0 && (
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
-          {withPhoto.map((m) => (
-            <li key={m.name} className="flex flex-col gap-4">
-              <img src={m.photo || '/placeholder.svg'} alt={`${m.name}の写真`} className="aspect-[4/3] w-full object-cover" />
-              <div className="flex flex-col gap-1">
-                {m.quote && <p className="phrase-break text-sm leading-7 font-bold text-primary">{m.quote}</p>}
-                <p className="text-sm font-bold">{m.name}</p>
-                <p className="text-sm leading-7">{m.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-      {withoutPhoto.length > 0 && (
-        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-          {withoutPhoto.map((m) => (
-            <li key={m.name} className="flex flex-col gap-4">
-              <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted" aria-hidden="true">
-                <img src="/images/logo.svg" alt="" className="h-4 w-auto opacity-80" />
-              </div>
-              <div className="flex flex-col gap-1">
-                <p className="text-sm font-bold">{m.name}</p>
-                <p className="text-sm leading-7">{m.role}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+    <ul className="grid max-w-[696px] grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
+      {ordered.map((m) => (
+        <li key={m.name} className="flex flex-col gap-4">
+          {m.photo ? (
+            <img src={m.photo || '/placeholder.svg'} alt={`${m.name}の写真`} className="aspect-[4/3] w-full object-cover" />
+          ) : (
+            <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted" aria-hidden="true">
+              <img src="/images/logo.svg" alt="" className="h-4 w-auto opacity-80" />
+            </div>
+          )}
+          <div className="flex flex-col gap-1">
+            {m.quote && <p className="phrase-break text-sm leading-7 font-bold text-primary">{m.quote}</p>}
+            <p className="text-sm font-bold">{m.name}</p>
+            <p className="text-sm leading-7">{m.role}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -209,11 +195,25 @@ function SideSection({ side, children }: { side: NodeSide; children: React.React
 
 function InternCohorts() {
   return (
-    <ul className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-      {internCohorts.map((c) => (
-        <li key={c.year} className="flex flex-col gap-2 bg-background p-5">
-          <span className="text-xs font-bold text-accent">{`${c.year}年 インターン`}</span>
-          <p className="text-sm leading-loose">{c.names.join('／')}</p>
+    <ul className="grid max-w-[696px] grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
+      {internStories.map((s) => (
+        <li key={s.image} className="flex flex-col gap-4">
+          <img
+            src={s.image || '/placeholder.svg'}
+            alt={`${s.year}年インターン生（${s.names.join('・')}）`}
+            className="aspect-[3/2] w-full object-cover"
+          />
+          <div className="flex flex-col gap-1">
+            <p className="phrase-break text-sm leading-7 font-bold text-primary">{`${s.title}-${s.year}`}</p>
+            <ul className="flex flex-col">
+              {s.names.map((n) => (
+                <li key={n} className="text-sm leading-7 font-bold">
+                  {n}
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm leading-7">NODE アソシエイト</p>
+          </div>
         </li>
       ))}
     </ul>
