@@ -38,7 +38,7 @@ export const sections: SiteSection[] = [
     label: 'Purpose',
     ja: 'わたしたちが目指すもの',
     href: '/purpose',
-    topBanner: '/images/banner-purpose-top-warm.jpg',
+    banner: '/images/banner-purpose-top-warm.jpg',
     visual: {
       concept: '共感価値経済圏 ― ひとりの思いが、人を介して社会へ循環していく',
       alt: 'ひとりの思いから生まれた小さな光が、人と人をつなぐ細い線を伝って波紋のように広がり、やがて社会全体を包む大きな循環になっていく様子を表した抽象的なビジュアル',
