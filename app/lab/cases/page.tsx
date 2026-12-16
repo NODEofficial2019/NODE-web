@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { getChild, getSection } from '@/lib/sitemap'
 import { SubpageShell } from '@/components/site/page-shells'
 import { CasesExplorer } from '@/components/sections/cases-explorer'
-import { TextLink } from '@/components/site/ui-parts'
 import { domains, focusThemes, type ThemeId } from '@/lib/content'
 
 const section = getSection('lab')
@@ -27,7 +26,6 @@ export default async function CasesPage({ searchParams }: { searchParams: Promis
         initialTheme={initialTheme as ThemeId | null}
         initialDomain={initialDomain}
       />
-      <TextLink href="/approach/services">支援領域と注力テーマの掛け合わせを見る（Approach）</TextLink>
     </SubpageShell>
   )
 }
