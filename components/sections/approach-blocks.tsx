@@ -27,7 +27,10 @@ export function PurposeContent() {
   return (
     <>
       <ContentBlock className="items-center text-center">
-        <p className="text-2xl font-bold text-primary md:text-3xl">わが未知をゆく人と、ともにゆく</p>
+        <p className="text-2xl leading-snug font-bold text-primary md:text-3xl">
+          <span className="inline-block">わが未知をゆく人と、</span>
+          <span className="inline-block">ともにゆく</span>
+        </p>
         <p className="max-w-2xl text-sm leading-relaxed text-pretty">
           前例のない変革に挑む経営者や事業責任者の隣で、ともに考え、ともに汗をかき、成果が出るまで歩みを止めない。ともにゆく先は、共感価値経済圏です。
         </p>

@@ -124,6 +124,9 @@ export function SubpageShell({
   hideLead?: boolean
   children: React.ReactNode
 }) {
+  const foundation = title ? undefined : current.foundation
+  const showHeader = !(hideEyebrow && hideTitle && hideLead && !foundation?.length)
+
   return (
     <>
       <PageBanner
@@ -133,16 +136,20 @@ export function SubpageShell({
         visual={current.visual ?? section.visual}
       />
       <SectionTabs section={section} currentSlug={current.slug} />
-      <Container className="flex flex-col gap-16 py-16 md:gap-24 md:py-24">
-        <PageTitle
-          eyebrow={title || current.catch ? current.label : (current.group ?? section.ja)}
-          title={title ?? current.catch ?? current.label}
-          lead={lead ?? current.summary}
-          foundation={title ? undefined : current.foundation}
-          hideEyebrow={hideEyebrow}
-          hideTitle={hideTitle}
-          hideLead={hideLead}
-        />
+      <Container
+        className={cn('flex flex-col gap-16 pb-16 md:gap-24 md:pb-24', showHeader ? 'pt-16 md:pt-24' : 'pt-12 md:pt-16')}
+      >
+        {showHeader && (
+          <PageTitle
+            eyebrow={title || current.catch ? current.label : (current.group ?? section.ja)}
+            title={title ?? current.catch ?? current.label}
+            lead={lead ?? current.summary}
+            foundation={foundation}
+            hideEyebrow={hideEyebrow}
+            hideTitle={hideTitle}
+            hideLead={hideLead}
+          />
+        )}
         <div className="flex flex-col gap-16 md:gap-20">{children}</div>
 
         <nav aria-labelledby="sibling-nav" className="flex flex-col gap-6 border-t pt-12">
