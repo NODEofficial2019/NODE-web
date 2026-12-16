@@ -239,8 +239,9 @@ export function CommunityContent() {
       </section>
 
       <SideSection side="core">
-        <GroupBlock id="management" />
-        <GroupBlock id="consultants" />
+        <div id="management" className="scroll-mt-24">
+          <CoreMemberGrid members={nodeGroups.filter((g) => g.side === 'core').flatMap((g) => g.members)} />
+        </div>
         <a
           href={membersSourceUrl}
           target="_blank"
