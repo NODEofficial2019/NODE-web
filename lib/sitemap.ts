@@ -107,7 +107,7 @@ export const sections: SiteSection[] = [
     href: '/lab',
     banner: '/images/banner-cases.jpeg',
     eyebrow: '共感価値経営の、実践と研究',
-    title: '共感が、どんな事業とサービスを生んだのか。',
+    title: '共感を起点に、事業とサービスの可能性をひらく。',
     lead: '顧客・パートナー・社会のあいだにどんな共感が生まれ、どんな新しい事業・サービスが創られたのか。クライアントとの共創の実例（Cases）と、それを裏づける人と市場の研究（Insights）をお届けします。',
     children: [
       {
