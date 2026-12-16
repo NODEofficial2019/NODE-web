@@ -70,20 +70,20 @@ export function HeroSlider() {
           type="button"
           onClick={() => go(index - 1)}
           aria-label="前のスライド"
-          className="absolute top-1/2 left-3 z-10 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/60 text-background"
+          className="absolute top-1/2 left-4 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-md transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
         >
-          <ChevronLeft className="size-4" />
+          <ChevronLeft className="size-5" aria-hidden="true" />
         </button>
         <button
           type="button"
           onClick={() => go(index + 1)}
           aria-label="次のスライド"
-          className="absolute top-1/2 right-3 z-10 flex size-5 -translate-y-1/2 items-center justify-center rounded-full bg-foreground/60 text-background"
+          className="absolute top-1/2 right-4 z-10 hidden size-11 -translate-y-1/2 items-center justify-center rounded-full bg-background/90 text-foreground shadow-md transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex"
         >
-          <ChevronRight className="size-4" />
+          <ChevronRight className="size-5" aria-hidden="true" />
         </button>
       </div>
-      <div className="flex justify-center gap-5 py-3">
+      <div className="mx-auto flex w-full max-w-5xl gap-2 px-5 pt-4 md:gap-4 md:px-8">
         {slides.map((c, i) => (
           <button
             key={c.id}
@@ -91,8 +91,14 @@ export function HeroSlider() {
             onClick={() => go(i)}
             aria-label={`スライド ${i + 1}：${c.client}`}
             aria-current={i === index}
-            className={cn('size-1.5 rounded-full', i === index ? 'bg-foreground' : 'bg-border')}
-          />
+            className={cn(
+              'flex min-h-11 flex-1 flex-col items-start gap-2 text-left text-xs transition-colors',
+              i === index ? 'font-bold text-foreground' : 'text-muted-foreground hover:text-foreground',
+            )}
+          >
+            <span className={cn('h-1 w-full transition-colors', i === index ? 'bg-primary' : 'bg-border')} aria-hidden="true" />
+            <span className="hidden truncate sm:block sm:w-full">{c.client}</span>
+          </button>
         ))}
       </div>
     </section>

@@ -96,6 +96,12 @@
     line-break: strict;
     overflow-wrap: anywhere;
   }
+  h1,
+  h2,
+  h3,
+  .phrase-break {
+    word-break: auto-phrase;
+  }
 }
 
 @utility card-interactive {

@@ -23,7 +23,7 @@ export function NewsTopics() {
               href={n.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex flex-col gap-2 px-1 py-5 transition-colors hover:bg-muted md:flex-row md:items-center md:gap-6 md:px-4"
+              className="group relative flex flex-col gap-3 px-1 py-5 transition-colors before:absolute before:inset-y-0 before:left-0 before:w-0.5 before:bg-primary before:opacity-0 before:transition-opacity hover:bg-muted hover:before:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:flex-row md:items-center md:gap-8 md:px-5 md:py-6"
             >
               <span className="flex shrink-0 items-center gap-4">
                 <time dateTime={n.date} className="w-24 text-sm text-muted-foreground tabular-nums">
@@ -34,7 +34,7 @@ export function NewsTopics() {
                 </span>
               </span>
               <span className="flex flex-1 items-start justify-between gap-4">
-                <span className="leading-7 text-pretty underline-offset-4 group-hover:text-primary group-hover:underline">
+                <span className="line-clamp-3 leading-7 font-medium text-pretty underline-offset-4 group-hover:text-primary group-hover:underline md:line-clamp-2">
                   {n.title}
                 </span>
                 <ArrowUpRight

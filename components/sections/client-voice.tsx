@@ -1,29 +1,31 @@
 import { clientVoices } from '@/lib/home-content'
+import { cn } from '@/lib/utils'
 
 export function ClientVoice() {
   return (
-    <ul className="grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
-      {clientVoices.map((v) => (
-        <li key={v.name} className="flex">
-          <figure className="flex w-full flex-col gap-5 border bg-background p-6 md:p-7">
-            <blockquote className="flex-1 text-sm leading-7 text-foreground/85">
-              <span className="mb-1 block text-4xl leading-none font-bold text-primary" aria-hidden="true">
-                {'“'}
-              </span>
-              {v.quote}
-            </blockquote>
-            <figcaption className="flex items-center gap-4 border-t pt-5">
+    <ul className="grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-6">
+      {clientVoices.map((v, i) => (
+        <li
+          key={v.name}
+          className={cn('flex', i < 3 ? 'lg:col-span-2' : 'lg:col-span-3', i === 4 && 'md:col-span-2 lg:col-span-3')}
+        >
+          <figure className="flex w-full flex-col gap-5 border bg-background p-6 md:p-8">
+            <figcaption className="flex items-center gap-4">
               <img
                 src={v.image || '/placeholder.svg'}
                 alt={`${v.company} ${v.name}`}
-                className="size-16 shrink-0 rounded-full bg-muted object-cover"
+                className="size-14 shrink-0 rounded-full bg-muted object-cover md:size-16"
               />
               <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="text-sm font-bold">{v.company}</span>
+                <span className="text-sm leading-snug font-bold">{v.company}</span>
                 <span className="text-xs leading-5 text-muted-foreground">{v.role}</span>
                 <span className="text-sm font-bold">{v.name}</span>
               </span>
             </figcaption>
+            <p className="phrase-break border-l-2 border-primary pl-4 text-base leading-snug font-bold text-primary md:text-lg">
+              {v.highlight}
+            </p>
+            <blockquote className="text-sm leading-7 text-foreground/85">{v.quote}</blockquote>
           </figure>
         </li>
       ))}
