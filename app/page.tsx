@@ -44,7 +44,11 @@ export default function Home() {
                   <span className="inline-block">わが未知をゆく人と、</span>
                   <span className="inline-block">ともにゆく</span>
                 </p>
-                <p className="text-sm leading-7 md:text-base">わたしたちが目指すもの、</p>
+                <p className="text-sm leading-7 md:text-base">
+                  {'ともにゆく先は、'}
+                  <span className="font-bold">共感価値経済圏</span>
+                  {'。'}
+                </p>
               </div>
             </div>
 
