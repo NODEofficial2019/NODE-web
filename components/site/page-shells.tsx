@@ -86,7 +86,7 @@ export function SectionIndex({
 
   return (
     <>
-      <PageBanner en={section.label} sub={section.ja} image={section.topBanner ?? section.banner} visual={section.visual} />
+      <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
       <Container className="flex flex-col gap-20 py-16 md:gap-28 md:py-24">
         <PageTitle
