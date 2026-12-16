@@ -15,6 +15,7 @@ const navItemClass = cn(
 )
 
 const utilityLinks = [
+  { label: 'About', ja: 'NODEについて', href: '/about' },
   { label: 'Contact', ja: 'お問い合わせ', href: '/contact' },
 ]
 
@@ -119,7 +120,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <ul className="hidden items-center gap-4 border-l pl-4 text-xs lg:pl-6 text-muted-foreground md:flex">
+        <ul className="hidden flex-col items-start gap-1.5 border-l pl-4 text-xs text-muted-foreground md:flex lg:pl-6">
           {utilityLinks.map((l) => (
             <li key={l.href}>
               <Link href={l.href} className={cn('hover:text-primary', pathname === l.href && 'text-primary')}>
