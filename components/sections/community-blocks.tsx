@@ -120,6 +120,44 @@ function MemberGrid({ members, dense = false }: { members: NodeMember[]; dense?:
   )
 }
 
+function CoreMemberGrid({ members }: { members: NodeMember[] }) {
+  const withPhoto = members.filter((m) => m.photo)
+  const withoutPhoto = members.filter((m) => !m.photo)
+  return (
+    <div className="flex max-w-[696px] flex-col gap-14">
+      {withPhoto.length > 0 && (
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
+          {withPhoto.map((m) => (
+            <li key={m.name} className="flex flex-col gap-4">
+              <img src={m.photo || '/placeholder.svg'} alt={`${m.name}の写真`} className="aspect-[4/3] w-full object-cover" />
+              <div className="flex flex-col gap-1">
+                {m.quote && <p className="phrase-break text-sm leading-7 font-bold text-primary">{m.quote}</p>}
+                <p className="text-sm font-bold">{m.name}</p>
+                <p className="text-sm leading-7">{m.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {withoutPhoto.length > 0 && (
+        <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
+          {withoutPhoto.map((m) => (
+            <li key={m.name} className="flex flex-col gap-4">
+              <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted" aria-hidden="true">
+                <img src="/images/logo.svg" alt="" className="h-4 w-auto opacity-80" />
+              </div>
+              <div className="flex flex-col gap-1">
+                <p className="text-sm font-bold">{m.name}</p>
+                <p className="text-sm leading-7">{m.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
 function MemberList({ members }: { members: NodeMember[] }) {
   return (
     <ul className="flex flex-col border-t">
@@ -141,7 +179,13 @@ function GroupBlock({ id, dense }: { id: string; dense?: boolean }) {
       <h4 className="text-lg font-bold">{g.title}</h4>
       <p className="text-sm leading-relaxed">{g.desc}</p>
       {g.members.length > 0 &&
-        (hasPhotos ? <MemberGrid members={g.members} dense={dense} /> : <MemberList members={g.members} />)}
+        (g.side === 'core' ? (
+          <CoreMemberGrid members={g.members} />
+        ) : hasPhotos ? (
+          <MemberGrid members={g.members} dense={dense} />
+        ) : (
+          <MemberList members={g.members} />
+        ))}
     </div>
   )
 }
@@ -196,7 +240,7 @@ export function CommunityContent() {
 
       <SideSection side="core">
         <GroupBlock id="management" />
-        <GroupBlock id="consultants" dense />
+        <GroupBlock id="consultants" />
         <a
           href={membersSourceUrl}
           target="_blank"
