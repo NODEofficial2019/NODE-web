@@ -109,7 +109,6 @@ export const sections: SiteSection[] = [
     eyebrow: '共感価値経営の、実践と研究',
     title: '共感が、どんな事業とサービスを生んだのか。',
     lead: '顧客・パートナー・社会のあいだにどんな共感が生まれ、どんな新しい事業・サービスが創られたのか。クライアントとの共創の実例（Cases）と、それを裏づける人と市場の研究（Insights）をお届けします。',
-    foundation: ['心の動きの研究', 'ウェルビーイング調査', 'データ分析'],
     children: [
       {
         slug: 'cases',
