@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function ApproachIndex() {
   return (
-    <SectionIndex section={section}>
+    <SectionIndex section={section} foundationLast>
       <div className="flex flex-col gap-10">
         <CxConnectContent />
       </div>

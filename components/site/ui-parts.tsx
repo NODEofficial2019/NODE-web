@@ -149,16 +149,20 @@ export function PageTitle({
         </h1>
       )}
       {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]">{lead}</p>}
-      {foundation && foundation.length > 0 && (
-        <div className="flex max-w-3xl flex-col items-center gap-2 border-t pt-5 text-center md:flex-row md:gap-4">
-          <p className="shrink-0 text-xs font-bold text-muted-foreground">共創を支える専門性</p>
-          <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-            {foundation.map((f) => (
-              <li key={f}>{f}</li>
-            ))}
-          </ul>
-        </div>
-      )}
+      {foundation && foundation.length > 0 && <FoundationStrip items={foundation} />}
     </header>
+  )
+}
+
+export function FoundationStrip({ items, className }: { items: string[]; className?: string }) {
+  return (
+    <div className={cn('flex max-w-3xl flex-col items-center gap-2 border-t pt-5 text-center md:flex-row md:gap-4', className)}>
+      <p className="shrink-0 text-xs font-bold text-muted-foreground">共創を支える専門性</p>
+      <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+        {items.map((f) => (
+          <li key={f}>{f}</li>
+        ))}
+      </ul>
+    </div>
   )
 }

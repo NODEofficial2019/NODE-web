@@ -4,6 +4,7 @@ import { childHref, type SiteSection, type SubPage } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 import {
   Container,
+  FoundationStrip,
   MoreButton,
   PageBanner,
   PageTitle,
@@ -73,10 +74,12 @@ export function SectionTabs({ section, currentSlug }: { section: SiteSection; cu
 export function SectionIndex({
   section,
   hideCards = false,
+  foundationLast = false,
   children,
 }: {
   section: SiteSection
   hideCards?: boolean
+  foundationLast?: boolean
   children?: React.ReactNode
 }) {
   const groups = Array.from(new Set(section.children.map((c) => c.group).filter(Boolean))) as string[]
@@ -86,7 +89,12 @@ export function SectionIndex({
       <PageBanner en={section.label} sub={section.ja} image={section.banner} visual={section.visual} />
       <SectionTabs section={section} />
       <Container className="flex flex-col gap-20 py-16 md:gap-28 md:py-24">
-        <PageTitle eyebrow={section.eyebrow} title={section.title} lead={section.lead} foundation={section.foundation} />
+        <PageTitle
+          eyebrow={section.eyebrow}
+          title={section.title}
+          lead={section.lead}
+          foundation={foundationLast ? undefined : section.foundation}
+        />
         {children}
         {hideCards ? null : groups.length > 0 ? (
           groups.map((g) => (
@@ -97,6 +105,9 @@ export function SectionIndex({
           ))
         ) : (
           <ChildCards section={section} />
+        )}
+        {foundationLast && section.foundation && section.foundation.length > 0 && (
+          <FoundationStrip items={section.foundation} className="self-center" />
         )}
       </Container>
     </>
