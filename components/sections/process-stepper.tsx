@@ -79,15 +79,7 @@ export function ProcessStepper() {
             {phase.trial}
           </p>
         )}
-        <div className="flex flex-col gap-2 md:col-span-2">
-          <div className="flex justify-between text-xs font-bold">
-            <span className="text-primary">{`NODEの主導 ${phase.lead}%`}</span>
-            <span className="text-accent">{`クライアントの自走 ${100 - phase.lead}%`}</span>
-          </div>
-          <div className="flex h-3 overflow-hidden rounded-sm bg-accent">
-            <div className="h-full bg-primary transition-all duration-500" style={{ width: `${phase.lead}%` }} />
-          </div>
-        </div>
+
       </div>
 
       <div className="flex items-center justify-between">

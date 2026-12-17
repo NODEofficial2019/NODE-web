@@ -270,7 +270,6 @@ export const processPhases: {
   title: string
   node: string
   client: string
-  lead: number
   topics?: string[]
   trial?: string
 }[] = [
@@ -279,7 +278,6 @@ export const processPhases: {
     title: '方針立案ディスカッション',
     node: '発注やRFPを前提にせず、経営・事業の悩みをそのまま伺い、問いを立てながら議論すべき論点を整理',
     client: '何から変革に着手すべきか、経営としての論点がそろっている',
-    lead: 90,
     topics: [
       '自社にとっての「共感価値」とは何か',
       'どの事業から変革に着手すべきか',
@@ -293,7 +291,6 @@ export const processPhases: {
     title: '現状把握・ユーザーリサーチ',
     node: '経営層・社員・お客さまの声を聞き、共感が生まれている所と止まっている所を可視化',
     client: '経営と現場が、同じ事実をもとに課題を語れている',
-    lead: 80,
     trial: '2週間クイック顧客理解調査',
   },
   {
@@ -301,14 +298,12 @@ export const processPhases: {
     title: '変革構想',
     node: 'パーパスから、新しい事業・サービスと収益までの道筋を描く',
     client: '目指す姿と進む道筋に、経営と現場が合意している',
-    lead: 70,
   },
   {
     stage: 'proof',
     title: 'プロトタイピング',
     node: '新しい体験や業務を、AIも使ってすばやく試作し、お客さまと社員の反応で磨き込む',
     client: '仮説を自分たちで立て、反応から学ぶ進め方を体感している',
-    lead: 55,
     trial: '3週間クイックプロトタイプ開発＆検証',
   },
   {
@@ -316,21 +311,18 @@ export const processPhases: {
     title: '実証実験',
     node: '実際の商用環境で施策を動かし、事業成果として効果を証明',
     client: '本格投資の判断を、成果の裏づけをもって行えている',
-    lead: 40,
   },
   {
     stage: 'implement',
     title: '本格展開・実装',
     node: '成果の出た施策を事業と組織に実装し、パーパス浸透（インナーブランディング）とあわせて現場に根づかせる',
     client: '現場が「自分ごと」として施策を運用し始めている',
-    lead: 30,
   },
   {
     stage: 'implement',
     title: '自走化・継続改善',
     node: '改善サイクルの業務設計と、実践を通じた人材育成（PBL・OJT）で、自分たちで回せる状態をつくる',
     client: '生まれた価値を確かめながら、自分たちで改善を回し続けている',
-    lead: 15,
     trial: '4週間クイックPBL（課題解決型の研修）',
   },
 ]
