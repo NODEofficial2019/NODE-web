@@ -20,7 +20,7 @@ export default function Home() {
       <div className="border-t">
         <Container className="py-20 md:py-28">
           <section aria-labelledby="about" className="flex flex-col gap-14 md:gap-20">
-            <SectionHeading id="about" title="About" sub="NODEについて" />
+            <SectionHeading id="about" title="Purpose" sub="NODEについて" />
 
             <div className="flex flex-col items-center gap-6 text-center md:gap-8">
               <p className="bg-primary px-3 py-1 text-xs leading-6 font-bold tracking-wide text-primary-foreground md:text-sm">
@@ -40,7 +40,7 @@ export default function Home() {
                 <span className="inline-block">戻ってくる。</span>
               </p>
               <div className="flex w-full max-w-3xl flex-col items-center gap-3 border-y py-8 md:py-10">
-                <p className="text-xl leading-snug font-bold text-primary md:text-2xl">
+                <p className="text-2xl leading-snug font-bold text-primary md:text-3xl">
                   <span className="inline-block">わが未知をゆく人と、</span>
                   <span className="inline-block">ともにゆく</span>
                 </p>
