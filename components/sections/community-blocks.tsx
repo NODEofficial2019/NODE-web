@@ -89,24 +89,66 @@ export function NodeDiagram() {
   )
 }
 
+function InterviewCard({ href, children }: { href?: string; children: React.ReactNode }) {
+  if (!href) return <div className="flex w-full flex-col gap-4">{children}</div>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group flex w-full flex-col gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+    >
+      {children}
+      <span className="sr-only">（インタビュー記事を新しいタブで開きます）</span>
+    </a>
+  )
+}
+
+function InterviewImage({ src, alt, ratio }: { src: string; alt: string; ratio: string }) {
+  return (
+    <div className={cn('w-full overflow-hidden bg-muted', ratio)}>
+      <img
+        src={src || '/placeholder.svg'}
+        alt={alt}
+        className="size-full object-cover transition-[transform,opacity] duration-300 group-hover:scale-105 group-hover:opacity-90 motion-reduce:transition-none"
+      />
+    </div>
+  )
+}
+
+function InterviewQuote({ linked, children }: { linked: boolean; children: string }) {
+  return (
+    <p
+      className={cn(
+        'phrase-break text-sm leading-7 font-bold text-primary',
+        linked && 'underline-offset-4 group-hover:underline',
+      )}
+    >
+      {children}
+    </p>
+  )
+}
+
 function CoreMemberGrid({ members }: { members: NodeMember[] }) {
   const ordered = [...members.filter((m) => m.photo), ...members.filter((m) => !m.photo)]
   return (
     <ul className="grid max-w-[696px] grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
       {ordered.map((m) => (
-        <li key={m.name} className="flex flex-col gap-4">
-          {m.photo ? (
-            <img src={m.photo || '/placeholder.svg'} alt={`${m.name}の写真`} className="aspect-[4/3] w-full object-cover" />
-          ) : (
-            <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted" aria-hidden="true">
-              <img src="/images/logo.svg" alt="" className="h-4 w-auto opacity-80" />
+        <li key={m.name} className="flex">
+          <InterviewCard href={m.interview}>
+            {m.photo ? (
+              <InterviewImage src={m.photo} alt={`${m.name}の写真`} ratio="aspect-[4/3]" />
+            ) : (
+              <div className="flex aspect-[4/3] w-full items-center justify-center bg-muted" aria-hidden="true">
+                <img src="/images/logo.svg" alt="" className="h-4 w-auto opacity-80" />
+              </div>
+            )}
+            <div className="flex flex-col gap-1">
+              {m.quote && <InterviewQuote linked={!!m.interview}>{m.quote}</InterviewQuote>}
+              <p className="text-sm font-bold">{m.name}</p>
+              <p className="text-sm leading-7"><NoOrphan>{m.role}</NoOrphan></p>
             </div>
-          )}
-          <div className="flex flex-col gap-1">
-            {m.quote && <p className="phrase-break text-sm leading-7 font-bold text-primary">{m.quote}</p>}
-            <p className="text-sm font-bold">{m.name}</p>
-            <p className="text-sm leading-7"><NoOrphan>{m.role}</NoOrphan></p>
-          </div>
+          </InterviewCard>
         </li>
       ))}
     </ul>
@@ -166,23 +208,25 @@ function InternCohorts() {
   return (
     <ul className="grid max-w-[696px] grid-cols-2 gap-x-6 gap-y-12 sm:grid-cols-3 md:gap-y-14">
       {internStories.map((s) => (
-        <li key={s.image} className="flex flex-col gap-4">
-          <img
-            src={s.image || '/placeholder.svg'}
-            alt={`${s.year}年インターン生（${s.names.join('・')}）`}
-            className="aspect-[3/2] w-full object-cover"
-          />
-          <div className="flex flex-col gap-1">
-            <p className="phrase-break text-sm leading-7 font-bold text-primary">{`${s.title}-${s.year}`}</p>
-            <ul className="flex flex-col">
-              {s.names.map((n) => (
-                <li key={n} className="text-sm leading-7 font-bold">
-                  {n}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm leading-7">NODE アソシエイト</p>
-          </div>
+        <li key={s.image} className="flex">
+          <InterviewCard href={s.href}>
+            <InterviewImage
+              src={s.image}
+              alt={`${s.year}年インターン生（${s.names.join('・')}）`}
+              ratio="aspect-[3/2]"
+            />
+            <div className="flex flex-col gap-1">
+              <InterviewQuote linked={!!s.href}>{`${s.title}-${s.year}`}</InterviewQuote>
+              <ul className="flex flex-col">
+                {s.names.map((n) => (
+                  <li key={n} className="text-sm leading-7 font-bold">
+                    {n}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-sm leading-7">NODE アソシエイト</p>
+            </div>
+          </InterviewCard>
         </li>
       ))}
     </ul>

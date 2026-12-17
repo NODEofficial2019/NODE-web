@@ -556,62 +556,92 @@ export const nodeSides: Record<NodeSide, { en: string; label: string; role: stri
   },
 }
 
-export type NodeMember = { name: string; role: string; photo?: string; quote?: string }
+export type NodeMember = { name: string; role: string; photo?: string; quote?: string; interview?: string }
+
+export const membersSourceUrl = 'https://node-labo.com/members'
+
+const interviewSlugs: Record<string, string> = {
+  '金 均': 'kon_hitoshi.html',
+  '合田 未怜': 'goda_mirei.html',
+  '豊永 泰士': 'toyonaga_taishi.html',
+  '山内 健太郎': 'Kentaro_Yamauchi.html',
+  '伊藤 英里': 'ito_eri.html',
+  '細井 睦弘': 'mutsuhiro_hosoi.html',
+  '井上 晃徳': 'akinori_inoue.html',
+  '米川 諒': 'ryo_yonekawa.html',
+  '足利 洋城': 'hiroki_ashikaga.html',
+  '水戸部 雅史': 'masashi_mitobe.html',
+  '鈴木 ゆき': 'yuki_suzuki.html',
+  '市川 由佳': 'yuka_ichikawa.html',
+  '林 美雨': 'miu_hayashi.html',
+  '木﨑 知佑': 'tomosuke_kizaki.html',
+  '嶋村 知美': 'tomomi_shimamura.html',
+  '竹澤 幸': 'miyuki_takezawa.html',
+  '相澤 利彦': 'aizawa_toshihiko.html',
+  '竹内 崇也': 'takeuchi_takaya.html'
+}
 
 const m = (name: string, role: string, photo?: string, quote?: string): NodeMember => ({
   name,
   role,
   photo: photo ? `/images/members/${photo}` : undefined,
   quote,
+  interview: interviewSlugs[name] ? `${membersSourceUrl}/${interviewSlugs[name]}` : undefined,
 })
-
-export const membersSourceUrl = 'https://node-labo.com/members'
 
 export const internStories = [
   {
     image: '/images/interns/4930_image.jpeg',
+    href: `${membersSourceUrl}/internship2023_10`,
     title: '「人を幸せにする力」を身に付けるため、手を抜かず今を全力で',
     year: '2023',
     names: ['堀江 乃々夏', '鷲尾 早翔'],
   },
   {
     image: '/images/interns/4376_image.jpeg',
+    href: `${membersSourceUrl}/internship2023_03`,
     title: '裁量が大きな環境の中で、任せられた仕事に全力でチャレンジ',
     year: '2023',
     names: ['岩田 翔真', '上杉 凪沙', '藤井 佑樹'],
   },
   {
     image: '/images/interns/3767_image.png',
+    href: `${membersSourceUrl}/internship2022_02`,
     title: '正解がない問題に全力で挑んでいく。インターン生の変化',
     year: '2022',
     names: ['一戸 玲華', '金 浚晤', '前田 佳瑚'],
   },
   {
     image: '/images/interns/3723_image.png',
+    href: `${membersSourceUrl}/internship2022_01`,
     title: '未来に向けてスキルを磨いていく。インターン生の奮闘',
     year: '2022',
     names: ['阿部 春葵', '木村 颯志', '苣野 響子'],
   },
   {
     image: '/images/interns/3550_image.jpeg',
+    href: `${membersSourceUrl}/internship2021_2`,
     title: '進みたい道が見えてきた。インターン生の気付き',
     year: '2021',
     names: ['石澤 雄大', '立山 采澄'],
   },
   {
     image: '/images/interns/3460_image.jpeg',
+    href: `${membersSourceUrl}/internship2021`,
     title: '顧客の声から仮説を立てる。インターン生の挑戦',
     year: '2021',
     names: ['大江 有紀', '中嶋 勇人', '米川 諒'],
   },
   {
     image: '/images/interns/2293_image.jpeg',
+    href: `${membersSourceUrl}/hayashi_miu_kawakubo_sakutarou.html`,
     title: '努力の先にある喜びを。インターンの学びと成長',
     year: '2020',
     names: ['川久保 朔太朗', '林 美雨'],
   },
   {
     image: '/images/interns/2292_image.jpeg',
+    href: `${membersSourceUrl}/aizawa_takahiko_kawasaki_mariko_sano_hana.html`,
     title: '必要とされる人になる。インターン生の夢と力',
     year: '2020',
     names: ['相澤 孝彦', '河崎 眞理子', '佐野 花'],
