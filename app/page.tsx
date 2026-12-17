@@ -70,7 +70,7 @@ export default function Home() {
                 </p>
               </div>
               <CycleDiagram />
-              <MoreButton href="/purpose">共感価値経営について詳しく</MoreButton>
+              <MoreButton href="/purpose/purpose">共感価値経営について詳しく</MoreButton>
             </div>
           </section>
         </Container>

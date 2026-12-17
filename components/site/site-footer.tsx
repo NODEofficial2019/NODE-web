@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronRight } from 'lucide-react'
-import { childHref, getTrail, sections } from '@/lib/sitemap'
+import { childHref, getTrail, sectionLanding, sections } from '@/lib/sitemap'
 
 function CtaBand() {
   return (
@@ -55,7 +55,7 @@ export function SiteFooter() {
           <nav aria-label="サイトマップ" className="grid w-full grid-cols-2 gap-8 md:grid-cols-5">
             {sections.map((s) => (
               <div key={s.href} className="flex flex-col gap-3">
-                <Link href={s.href} className="text-xs font-bold hover:text-primary">
+                <Link href={sectionLanding(s)} className="text-xs font-bold hover:text-primary">
                   {s.label}
                 </Link>
                 <ul className="flex flex-col gap-2">

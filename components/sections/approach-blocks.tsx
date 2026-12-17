@@ -36,6 +36,16 @@ export function PurposeContent() {
         </p>
       </ContentBlock>
 
+      <div className="flex flex-col items-center gap-5 text-center">
+        <h1 className="text-2xl leading-snug font-bold text-balance md:text-3xl">
+          <span className="inline-block">共感でつながり、価値が巡るほど、</span>
+          <span className="inline-block">新しい事業が生まれる。</span>
+        </h1>
+        <p className="prose-width leading-8 text-pretty">
+          顧客・パートナー・社会が共感でつながり、価値を循環させながら、ともに新しい事業とサービスを創造していく。NODEは、この「共感価値経営」を企業とともに実現するために存在しています。
+        </p>
+      </div>
+
       <div className="flex flex-col gap-6">
         <SubHeading>私たちが向き合う、根源的な問い</SubHeading>
         <p className="text-lg leading-relaxed font-bold text-balance md:text-xl">

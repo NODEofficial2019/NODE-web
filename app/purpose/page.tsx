@@ -1,14 +1,6 @@
-import type { Metadata } from 'next'
-import { getSection } from '@/lib/sitemap'
-import { SectionIndex } from '@/components/site/page-shells'
-
-const section = getSection('purpose')
-
-export const metadata: Metadata = {
-  title: `${section.label} ― ${section.ja} | 株式会社NODE`,
-  description: section.lead,
-}
+import { permanentRedirect } from 'next/navigation'
+import { getSection, sectionLanding } from '@/lib/sitemap'
 
 export default function PurposeIndex() {
-  return <SectionIndex section={section} />
+  permanentRedirect(sectionLanding(getSection('purpose')))
 }

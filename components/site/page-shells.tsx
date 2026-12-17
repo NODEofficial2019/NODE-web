@@ -41,7 +41,7 @@ export function ChildCards({ section, items }: { section: SiteSection; items?: S
 export function SectionTabs({ section, currentSlug }: { section: SiteSection; currentSlug?: string }) {
   if (section.children.length === 0) return null
   const tabs = [
-    { key: '__index', label: `${section.label} トップ`, href: section.href },
+    ...(section.landing ? [] : [{ key: '__index', label: `${section.label} トップ`, href: section.href }]),
     ...section.children.map((c) => ({ key: c.slug, label: c.label, href: childHref(section, c) })),
   ]
   return (
@@ -185,7 +185,7 @@ export function SubpageShell({
               )
             })}
           </ul>
-          <MoreButton href={section.href}>{`${section.label} - ${section.ja}`}</MoreButton>
+          {!section.landing && <MoreButton href={section.href}>{`${section.label} - ${section.ja}`}</MoreButton>}
         </nav>
       </Container>
     </>

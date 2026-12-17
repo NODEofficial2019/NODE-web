@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { ChevronRight, Menu, X } from 'lucide-react'
-import { childHref, sections } from '@/lib/sitemap'
+import { childHref, sectionLanding, sections } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 
 const navItemClass = cn(
@@ -53,7 +53,7 @@ export function SiteHeader() {
                   onKeyDown={(e) => e.key === 'Escape' && setOpenMenu(null)}
                 >
                   <Link
-                    href={s.href}
+                    href={sectionLanding(s)}
                     aria-current={active ? 'page' : undefined}
                     className={cn(navItemClass, active && 'after:opacity-100')}
                   >
@@ -67,16 +67,18 @@ export function SiteHeader() {
                       expanded ? 'block' : 'hidden',
                     )}
                   >
-                    <Link
-                      href={s.href}
-                      className="flex items-center justify-between gap-3 bg-muted px-5 py-3 text-sm font-bold hover:text-primary"
-                    >
-                      <span className="flex flex-col">
-                        {`${s.label} トップ`}
-                        <span className="text-xs font-normal text-muted-foreground">{s.ja}</span>
-                      </span>
-                      <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
-                    </Link>
+                    {!s.landing && (
+                      <Link
+                        href={s.href}
+                        className="flex items-center justify-between gap-3 bg-muted px-5 py-3 text-sm font-bold hover:text-primary"
+                      >
+                        <span className="flex flex-col">
+                          {`${s.label} トップ`}
+                          <span className="text-xs font-normal text-muted-foreground">{s.ja}</span>
+                        </span>
+                        <ChevronRight className="size-4 shrink-0" aria-hidden="true" />
+                      </Link>
+                    )}
                     {groups.map((g) => (
                       <div key={g || 'default'}>
                         {g && <p className="px-5 pt-3 text-xs font-bold text-primary">{g}</p>}
@@ -157,7 +159,7 @@ export function SiteHeader() {
             </li>
             {sections.map((s) => (
               <li key={s.href} className="flex flex-col border-b py-2">
-                <Link href={s.href} className="flex items-baseline gap-3 px-5 py-2">
+                <Link href={sectionLanding(s)} className="flex items-baseline gap-3 px-5 py-2">
                   <span className="text-sm font-bold">{s.label}</span>
                   <span className="text-xs text-muted-foreground">{s.ja}</span>
                 </Link>

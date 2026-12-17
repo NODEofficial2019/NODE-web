@@ -1,5 +1,5 @@
 export const mainNav = [
-  { label: 'Purpose', sub: '共感価値経営について', href: '/purpose' },
+  { label: 'Purpose', sub: '共感価値経営について', href: '/purpose/purpose' },
   { label: 'Approach', sub: 'パーパスを事業成果へ', href: '/approach' },
   { label: 'Lab', sub: 'Insights / Cases', href: '/lab' },
   { label: 'Community', sub: 'ともにゆく仲間', href: '/community' },
@@ -12,7 +12,7 @@ export const subNav = [
 export const heroCaseIds = ['sumitomo', 'tokyu', 'istyle']
 
 export const pathSteps = [
-  { step: 'STEP 1', verb: '共感する', desc: 'NODEが信じる、これからの経営のあり方', href: '/purpose', label: 'Purpose' },
+  { step: 'STEP 1', verb: '共感する', desc: 'NODEが信じる、これからの経営のあり方', href: '/purpose/purpose', label: 'Purpose' },
   { step: 'STEP 2', verb: '理解する', desc: 'パーパスを事業成果に変える進め方', href: '/approach', label: 'Approach' },
   { step: 'STEP 3', verb: '確信する', desc: '経営の現場で成果を出した変革の実例', href: '/lab', label: 'Lab' },
   { step: 'STEP 4', verb: '関わる', desc: '組織を超えて、ともに挑む仲間たち', href: '/community', label: 'Community' },

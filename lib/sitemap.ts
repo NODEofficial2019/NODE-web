@@ -22,6 +22,7 @@ export type SiteSection = {
   label: string
   ja: string
   href: string
+  landing?: string
   banner?: string
   visual?: BannerVisual
   eyebrow?: string
@@ -37,6 +38,7 @@ export const sections: SiteSection[] = [
     label: 'Purpose',
     ja: 'わたしたちが目指すもの',
     href: '/purpose',
+    landing: '/purpose/purpose',
     banner: '/images/banner-purpose-top-warm.jpg',
     visual: {
       concept: '共感価値経済圏 ― ひとりの思いが、人を介して社会へ循環していく',
@@ -152,6 +154,10 @@ export function childHref(section: SiteSection, child: SubPage) {
   return `${section.href}/${child.slug}`
 }
 
+export function sectionLanding(section: SiteSection) {
+  return section.landing ?? section.href
+}
+
 const standalone: Record<string, string> = { contact: 'Contact', recruit: '採用情報' }
 
 export function getTrail(pathname: string) {
@@ -162,7 +168,7 @@ export function getTrail(pathname: string) {
 
   const section = sections.find((s) => s.href === `/${parts[0]}`)
   if (!section) return trail
-  trail.push({ label: section.label, href: section.href })
+  trail.push({ label: section.label, href: sectionLanding(section) })
 
   const rest = parts.slice(1)
   if (rest.length === 0) return trail
