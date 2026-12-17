@@ -108,6 +108,7 @@
   figcaption,
   blockquote {
     text-wrap: pretty;
+    word-break: auto-phrase;
   }
 }
 
@@ -133,7 +134,7 @@
   }
 }
 
-/* Keeps long-form copy at a consistent measure across font sizes and pages. */
+/* Body copy spans the same content column as headings and dividers on every page. */
 @utility prose-width {
-  max-width: 40rem;
+  max-width: 100%;
 }
