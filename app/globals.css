@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-noto-sans-jp), 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --color-link: var(--link);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --font-condensed: var(--font-barlow-condensed), var(--font-noto-sans-jp), sans-serif;
+  --color-wll-ground: var(--wll-ground);
+  --color-wll-ink: var(--wll-ink);
+  --color-wll-sub: var(--wll-sub);
+  --color-wll-accent: var(--wll-accent);
+  --color-wll-mark-from: var(--wll-mark-from);
+  --color-wll-mark-to: var(--wll-mark-to);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Colors sampled from the current node-labo.com */
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #333333;
+  --card: #ffffff;
+  --card-foreground: #333333;
+  --popover: #ffffff;
+  --popover-foreground: #333333;
+  --primary: #16839a;
+  --primary-foreground: #ffffff;
+  --secondary: #333333;
+  --secondary-foreground: #ffffff;
+  --muted: #f5f5f5;
+  --muted-foreground: #6b6b6b;
+  --accent: #8e251f;
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --hero: #124a66;
+  --hero-foreground: #ffffff;
+  --cta: #8e251f;
+  --cta-foreground: #ffffff;
+  --link: #1a5fb4;
+  --border: #e3e3e3;
+  --input: #e3e3e3;
+  --ring: #16839a;
+  --radius: 0.125rem;
+
+  /* Scoped to the Well-living Lab section, sampled from well-living-lab.life */
+  --wll-ground: #f0f0f0;
+  --wll-ink: #000000;
+  --wll-sub: #777777;
+  --wll-accent: #ef8a4c;
+  --wll-mark-from: #a9bde4;
+  --wll-mark-to: #f6c9a6;
+}
+
+.banner-overlay {
+  background: linear-gradient(rgba(72, 93, 108, 0.6) 0%, rgba(34, 71, 99, 0) 100%);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+    overflow-x: clip;
+    line-break: strict;
+    overflow-wrap: anywhere;
+  }
+  h1,
+  h2,
+  h3,
+  .phrase-break {
+    word-break: auto-phrase;
+  }
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+    word-break: auto-phrase;
+  }
+}
+
+@utility card-interactive {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary);
+    box-shadow: 0 14px 28px -18px color-mix(in oklab, var(--foreground) 45%, transparent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+/* Body copy spans the same content column as headings and dividers on every page. */
+@utility prose-width {
+  max-width: 100%;
+}

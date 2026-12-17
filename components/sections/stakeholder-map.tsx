@@ -1,0 +1,67 @@
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, ChevronRight } from 'lucide-react'
+import { cases, domains, stakeholderIssues } from '@/lib/content'
+
+function Connector() {
+  return (
+    <div className="flex items-center justify-center text-primary" aria-hidden="true">
+      <ArrowDown className="size-5 md:hidden" />
+      <ArrowRight className="hidden size-5 md:block" />
+    </div>
+  )
+}
+
+export function StakeholderMap({ limit }: { limit?: number }) {
+  const issues = limit ? stakeholderIssues.slice(0, limit) : stakeholderIssues
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="hidden grid-cols-[1fr_2rem_1fr] px-5 text-xs font-bold text-muted-foreground md:grid" aria-hidden="true">
+        <span>よくある悩み</span>
+        <span />
+        <span>効く支援領域</span>
+      </div>
+
+      <ul className="flex flex-col gap-4" aria-live="polite">
+        {issues.map((item) => {
+          const relatedCase = cases.find((c) => c.id === item.caseId)
+          return (
+            <li key={item.issue} className="flex flex-col gap-5 border bg-background p-5">
+              <div className="grid gap-3 md:grid-cols-[1fr_2rem_1fr] md:items-center">
+                <p className="bg-muted p-4 text-sm leading-relaxed font-bold">{`「${item.issue}」`}</p>
+                <Connector />
+                <ul className="flex flex-col gap-2" aria-label="効く支援領域">
+                  {item.domains.map((id) => {
+                    const d = domains.find((x) => x.id === id)!
+                    return (
+                      <li key={id} className="flex items-baseline gap-2 border border-primary px-3 py-2 text-sm">
+                        <span className="text-xs font-bold text-primary">{`領域${id}`}</span>
+                        <span className="font-bold">{d.title}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </div>
+              <div className="flex flex-col gap-3 border-t pt-4 md:flex-row md:items-start md:justify-between md:gap-8">
+                <p className="text-sm leading-relaxed">
+                  <span className="mr-2 font-bold text-primary">どう効くか</span>
+                  {item.effect}
+                </p>
+                {relatedCase && (
+                  <Link
+                    href={`/lab/cases/${relatedCase.id}`}
+                    className="flex shrink-0 items-center gap-1 text-sm font-bold text-primary hover:underline"
+                  >
+                    {`関連事例：${relatedCase.client}`}
+                    <ChevronRight className="size-4" aria-hidden="true" />
+                  </Link>
+                )}
+              </div>
+            </li>
+          )
+        })}
+      </ul>
+
+    </div>
+  )
+}
