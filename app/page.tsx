@@ -23,7 +23,7 @@ export default function Home() {
             <SectionHeading id="about" title="Purpose" sub="NODEについて" />
 
             <div className="flex flex-col items-center gap-6 text-center md:gap-8">
-              <p className="bg-primary px-3 py-1 text-xs leading-6 font-bold tracking-wide text-primary-foreground md:text-sm">
+              <p className="bg-primary px-4 py-2 text-sm leading-7 font-bold tracking-wide text-primary-foreground md:text-base">
                 <span className="inline-block">共感価値経営を支援する、</span>
                 <span className="inline-block">オープンコミュニティ型ファーム</span>
               </p>
