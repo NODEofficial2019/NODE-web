@@ -2,7 +2,7 @@ import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/component
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceMatrix } from '@/components/sections/service-matrix'
-import { MoreButton, SubHeading, TextLink } from '@/components/site/ui-parts'
+import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 
 const themePackages = [
   {
@@ -45,7 +45,7 @@ export function ServicesPage() {
           <SubHeading>注力テーマ × 支援領域</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。
+          <NoOrphan>{'NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。'}</NoOrphan>
         </p>
         <ServiceMatrix />
         <TextLink href="/lab/cases">事例を見る</TextLink>
@@ -59,7 +59,7 @@ export function ServicesPage() {
           {themePackages.map((p) => (
             <li key={p.title} className="flex flex-col gap-4 border bg-background p-6 md:p-8">
               <span className="text-lg leading-snug font-bold text-balance md:text-xl">{p.title}</span>
-              <span className="leading-7 text-foreground/85">{p.desc}</span>
+              <span className="leading-7 text-foreground/85"><NoOrphan>{p.desc}</NoOrphan></span>
               <div className="mt-auto flex flex-col gap-3 border-t pt-4">
                 <span className="text-xs font-bold">関連事例</span>
                 <CaseLinks ids={p.caseIds} />
@@ -81,15 +81,15 @@ export function ProcessPage() {
       <div className="flex flex-col gap-6">
         <SubHeading>構想 → 実証 → 実装・自走</SubHeading>
         <p className="prose-width leading-8">
-          変革は、RFPの前の「壁打ち」から始まります。方針立案のディスカッションで論点をそろえ、顧客と社員の理解をもとに構想を描き、小さく試して事業の場で成果を証明し、最後は社内で回せる状態まで。各フェーズで、NODEがすることとクライアントの状態、そして小さく始めるためのメニューをご覧いただけます。
+          <NoOrphan>{'変革は、RFPの前の「壁打ち」から始まります。方針立案のディスカッションで論点をそろえ、顧客と社員の理解をもとに構想を描き、小さく試して事業の場で成果を証明し、最後は社内で回せる状態まで。各フェーズで、NODEがすることとクライアントの状態、そして小さく始めるためのメニューをご覧いただけます。'}</NoOrphan>
         </p>
       </div>
       <ProcessStepper />
       <RelatedCaseCards ids={['sumitomo', 'jt', 'tokyu']} title="構想から自走までを伴走した事例" />
       <div className="flex flex-col gap-4 bg-muted p-6 md:p-8">
         <p className="font-bold">最初から大きな投資を決める必要はありません。</p>
-        <p className="text-sm leading-relaxed">
-          まずは発注を前提としない方針立案のディスカッションから。まだ言葉になっていない問題意識でも構いません。
+        <p className="prose-width text-sm leading-relaxed">
+          <NoOrphan>{'まずは発注を前提としない方針立案のディスカッションから。まだ言葉になっていない問題意識でも構いません。'}</NoOrphan>
         </p>
         <MoreButton href="/contact">ディスカッションを申し込む</MoreButton>
       </div>

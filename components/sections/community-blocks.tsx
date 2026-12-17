@@ -8,7 +8,7 @@ import {
   type NodeSide,
 } from '@/lib/content'
 import { WellbeingLabSection } from '@/components/sections/insights-block'
-import { MoreButton, SubHeading, TextLink } from '@/components/site/ui-parts'
+import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
 
 const sideTone: Record<Exclude<NodeSide, 'core'>, { chip: string; text: string }> = {
@@ -40,7 +40,7 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
           </li>
         ))}
       </ul>
-      <p className="text-xs leading-relaxed text-muted-foreground">{meta.desc}</p>
+      <p className="text-xs leading-relaxed text-muted-foreground"><NoOrphan>{meta.desc}</NoOrphan></p>
     </div>
   )
 }
@@ -105,7 +105,7 @@ function CoreMemberGrid({ members }: { members: NodeMember[] }) {
           <div className="flex flex-col gap-1">
             {m.quote && <p className="phrase-break text-sm leading-7 font-bold text-primary">{m.quote}</p>}
             <p className="text-sm font-bold">{m.name}</p>
-            <p className="text-sm leading-7">{m.role}</p>
+            <p className="text-sm leading-7"><NoOrphan>{m.role}</NoOrphan></p>
           </div>
         </li>
       ))}
@@ -119,7 +119,7 @@ function MemberList({ members }: { members: NodeMember[] }) {
       {members.map((m) => (
         <li key={m.name} className="flex flex-col gap-1 border-b py-4 sm:flex-row sm:gap-8">
           <span className="shrink-0 font-bold sm:w-72">{m.name}</span>
-          <span className="text-sm leading-relaxed text-muted-foreground">{m.role}</span>
+          <span className="text-sm leading-relaxed text-muted-foreground"><NoOrphan>{m.role}</NoOrphan></span>
         </li>
       ))}
     </ul>
@@ -132,7 +132,7 @@ function GroupBlock({ id }: { id: string }) {
   return (
     <div id={g.id} className="flex scroll-mt-24 flex-col gap-5">
       <h4 className="text-lg font-bold">{g.title}</h4>
-      <p className="text-sm leading-relaxed">{g.desc}</p>
+      <p className="prose-width text-sm leading-relaxed"><NoOrphan>{g.desc}</NoOrphan></p>
       {g.members.length > 0 &&
         (g.side === 'core' ? (
           <CoreMemberGrid members={g.members} />
@@ -155,7 +155,7 @@ function SideSection({ side, children }: { side: NodeSide; children: React.React
         <div id={`side-${side}`}>
           <SubHeading>{meta.label}</SubHeading>
         </div>
-        <p className="prose-width leading-8">{meta.desc}</p>
+        <p className="prose-width leading-8"><NoOrphan>{meta.desc}</NoOrphan></p>
       </div>
       {children}
     </section>
@@ -198,7 +198,7 @@ export function CommunityContent() {
           <SubHeading>全体像 ― 共感価値経済圏をつくるための組織体制</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。
+          <NoOrphan>{'「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。'}</NoOrphan>
         </p>
         <NodeDiagram />
         <div className="flex flex-wrap gap-x-8 gap-y-2">
@@ -233,7 +233,7 @@ export function CommunityContent() {
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
             <h4 className="text-lg font-bold">{`${lab.title} ― Well-being Lab`}</h4>
           </div>
-          <p className="text-sm leading-relaxed">{lab.desc}</p>
+          <p className="text-sm leading-relaxed"><NoOrphan>{lab.desc}</NoOrphan></p>
           <WellbeingLabSection />
           {lab.members.length > 0 && <CoreMemberGrid members={lab.members} />}
         </div>
@@ -246,7 +246,7 @@ export function CommunityContent() {
       <div className="flex flex-col items-center gap-4 bg-muted p-6 text-center md:p-10">
         <p className="text-lg font-bold text-balance">共感価値経営を、ともに創る仲間を募っています</p>
         <p className="text-sm leading-relaxed text-pretty">
-          社員としての参画、顧問・客員としての参画、共創パートナーとしての協業、社会起業家としての連携など、関わり方はさまざまです。
+          <NoOrphan>{'社員としての参画、顧問・客員としての参画、共創パートナーとしての協業、社会起業家としての連携など、関わり方はさまざまです。'}</NoOrphan>
         </p>
         <MoreButton href="/contact">参画・協業について相談する</MoreButton>
       </div>

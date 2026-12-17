@@ -1,3 +1,4 @@
+import { NoOrphan } from '@/components/site/ui-parts'
 import { ArrowDown, ArrowRight, X } from 'lucide-react'
 import { domains, focusThemes } from '@/lib/content'
 
@@ -15,7 +16,7 @@ export function ServiceMatrix() {
             {focusThemes.map((t) => (
               <li key={t.id} className="flex flex-col gap-2 bg-primary p-5 text-primary-foreground">
                 <span className="text-lg leading-snug font-bold text-balance md:text-xl">{t.service}</span>
-                <span className="text-sm leading-relaxed opacity-90">{t.desc}</span>
+                <span className="text-sm leading-relaxed opacity-90"><NoOrphan>{t.desc}</NoOrphan></span>
               </li>
             ))}
           </ul>

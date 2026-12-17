@@ -3,6 +3,18 @@ import { ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { BannerVisual } from '@/lib/sitemap'
 
+// Keeps the final few characters together so Japanese paragraphs never end on a lone 「す。」-style line.
+export function NoOrphan({ children, tail = 6 }: { children: React.ReactNode; tail?: number }) {
+  if (typeof children !== 'string' || children.length < tail * 3) return <>{children}</>
+  const chars = Array.from(children)
+  return (
+    <>
+      {chars.slice(0, -tail).join('')}
+      <span className="whitespace-nowrap">{chars.slice(-tail).join('')}</span>
+    </>
+  )
+}
+
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-5xl px-5 md:px-8', className)}>{children}</div>
 }
@@ -31,7 +43,7 @@ export function SectionHeading({
         {title}
         {sub && <span className="text-sm font-bold tracking-wide text-foreground">{sub}</span>}
       </h2>
-      {lead && <p className="prose-width leading-8 text-pretty text-foreground/85">{lead}</p>}
+      {lead && <p className="prose-width leading-8 text-pretty text-foreground/85"><NoOrphan>{lead}</NoOrphan></p>}
     </div>
   )
 }
@@ -148,7 +160,7 @@ export function PageTitle({
           {title}
         </h1>
       )}
-      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]">{lead}</p>}
+      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]"><NoOrphan>{lead}</NoOrphan></p>}
       {foundation && foundation.length > 0 && <FoundationStrip items={foundation} />}
     </header>
   )

@@ -1,6 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { aboutProfile, ceoMessage, mvv } from '@/lib/content'
-import { MoreButton, SectionHeading } from '@/components/site/ui-parts'
+import { MoreButton, SectionHeading, NoOrphan } from '@/components/site/ui-parts'
 
 export function AboutValues() {
   return (
@@ -12,7 +12,7 @@ export function AboutValues() {
             <h3 className="shrink-0 text-sm font-bold tracking-widest text-primary md:w-40 md:pt-1">{v.label}</h3>
             <div className="flex flex-col gap-3">
               <p className="text-xl leading-snug font-bold text-balance md:text-2xl">{v.title}</p>
-              <p className="prose-width leading-8 text-pretty">{v.body}</p>
+              <p className="prose-width leading-8 text-pretty"><NoOrphan>{v.body}</NoOrphan></p>
             </div>
           </li>
         ))}
@@ -35,7 +35,7 @@ export function AboutMessage() {
               {c.name}
               <span className="ml-2 text-sm font-normal text-muted-foreground">{`（${c.kana}）`}</span>
             </p>
-            <p className="text-sm leading-7 text-foreground/85">{c.career}</p>
+            <p className="text-sm leading-7 text-foreground/85"><NoOrphan>{c.career}</NoOrphan></p>
           </figcaption>
           <ul className="flex flex-col gap-2 border-t pt-4">
             {c.links.map((l) => (
@@ -60,7 +60,7 @@ export function AboutMessage() {
               <h3 className="border-b border-primary pb-3 text-lg leading-snug font-bold text-balance md:text-xl">{p.heading}</h3>
               {p.body.map((t) => (
                 <p key={t.slice(0, 16)} className="leading-8 text-pretty">
-                  {t}
+                  <NoOrphan>{t}</NoOrphan>
                 </p>
               ))}
             </div>

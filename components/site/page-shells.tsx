@@ -6,15 +6,17 @@ import {
   Container,
   FoundationStrip,
   MoreButton,
+  NoOrphan,
   PageBanner,
   PageTitle,
   SectionHeading,
 } from './ui-parts'
 
 export function ChildCards({ section, items }: { section: SiteSection; items?: SubPage[] }) {
+  const list = items ?? section.children
   return (
-    <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-      {(items ?? section.children).map((c) => (
+    <ul className={cn('grid gap-5 md:grid-cols-2 md:gap-6', list.length % 3 === 0 && 'lg:grid-cols-3')}>
+      {list.map((c) => (
         <li key={c.slug} className="flex">
           <Link
             href={childHref(section, c)}
@@ -23,7 +25,7 @@ export function ChildCards({ section, items }: { section: SiteSection; items?: S
             <h3 className="border-b border-primary pb-3 text-lg leading-snug font-bold text-balance group-hover:text-primary md:text-xl">
               {c.label}
             </h3>
-            <p className="line-clamp-4 text-sm leading-7 text-foreground/85">{c.summary}</p>
+            <p className="line-clamp-4 text-sm leading-7 text-foreground/85"><NoOrphan>{c.summary}</NoOrphan></p>
             <span className="mt-auto flex items-center gap-1 pt-2 text-sm font-bold text-primary">
               詳しく見る
               <ChevronRight

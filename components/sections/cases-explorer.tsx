@@ -1,5 +1,6 @@
 'use client'
 
+import { NoOrphan } from '@/components/site/ui-parts'
 import { useState } from 'react'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
@@ -91,7 +92,7 @@ export function CaseCard({ item }: { item: CaseItem }) {
             <dt className="text-xs font-bold">生まれた共感・共創</dt>
             <dd className="flex flex-col gap-2.5">
               <PartyChain parties={item.empathy.parties} />
-              <span className="line-clamp-4 leading-7 text-foreground/85">{item.empathy.body}</span>
+              <span className="line-clamp-4 leading-7 text-foreground/85"><NoOrphan>{item.empathy.body}</NoOrphan></span>
             </dd>
           </div>
           <div className="flex flex-col gap-1.5 border-l-2 border-primary pl-4">

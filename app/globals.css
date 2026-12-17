@@ -102,6 +102,13 @@
   .phrase-break {
     word-break: auto-phrase;
   }
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
 }
 
 @utility card-interactive {
@@ -126,6 +133,7 @@
   }
 }
 
+/* Caps Japanese body copy at roughly 40 characters per line regardless of font size. */
 @utility prose-width {
-  max-width: 44rem;
+  max-width: min(44rem, 40em);
 }

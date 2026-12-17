@@ -1,3 +1,4 @@
+import { NoOrphan } from '@/components/site/ui-parts'
 import { Barlow_Condensed } from 'next/font/google'
 import { ArrowUpRight } from 'lucide-react'
 import { insights, wellbeingLab } from '@/lib/content'
@@ -49,7 +50,7 @@ export function InsightsList({ limit, featured = false }: { limit?: number; feat
                   <span className="sr-only">（NODE公式サイトの記事を新しいタブで開く）</span>
                 </h3>
                 <p className={cn('text-sm leading-6 text-muted-foreground', !isFeatured && 'line-clamp-3')}>
-                  {item.summary}
+                  <NoOrphan>{item.summary}</NoOrphan>
                 </p>
                 {item.date && <time className="mt-auto pt-1 text-xs text-muted-foreground">{item.date}</time>}
               </div>
@@ -90,7 +91,7 @@ export function WellbeingLabSection() {
       <div className="flex flex-col gap-8 p-8 md:p-10">
         <div className="flex flex-col gap-3">
           <p className="font-condensed text-sm tracking-[0.2em] uppercase">About</p>
-          <p className="text-sm leading-loose tracking-wider">{wellbeingLab.body}</p>
+          <p className="text-sm leading-loose tracking-wider"><NoOrphan>{wellbeingLab.body}</NoOrphan></p>
         </div>
         <ul className="flex flex-col border-b border-wll-ink">
           {wellbeingLab.points.map((p) => (

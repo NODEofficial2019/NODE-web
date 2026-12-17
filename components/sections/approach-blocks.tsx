@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { ContentBlock, SubHeading } from '@/components/site/ui-parts'
+import { ContentBlock, SubHeading, NoOrphan } from '@/components/site/ui-parts'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
 
 const backgrounds = [
@@ -32,7 +32,7 @@ export function PurposeContent() {
           <span className="inline-block">ともにゆく</span>
         </p>
         <p className="max-w-2xl text-sm leading-relaxed text-pretty">
-          前例のない変革に挑む経営者や事業責任者の隣で、ともに考え、ともに汗をかき、成果が出るまで歩みを止めない。ともにゆく先は、共感価値経済圏です。
+          <NoOrphan>{'前例のない変革に挑む経営者や事業責任者の隣で、ともに考え、ともに汗をかき、成果が出るまで歩みを止めない。ともにゆく先は、共感価値経済圏です。'}</NoOrphan>
         </p>
       </ContentBlock>
 
@@ -42,26 +42,26 @@ export function PurposeContent() {
           <span className="inline-block">新しい事業が生まれる。</span>
         </h1>
         <p className="prose-width leading-8 text-pretty">
-          顧客・パートナー・社会が共感でつながり、価値を循環させながら、ともに新しい事業とサービスを創造していく。NODEは、この「共感価値経営」を企業とともに実現するために存在しています。
+          <NoOrphan>{'顧客・パートナー・社会が共感でつながり、価値を循環させながら、ともに新しい事業とサービスを創造していく。NODEは、この「共感価値経営」を企業とともに実現するために存在しています。'}</NoOrphan>
         </p>
       </div>
 
       <div className="flex flex-col gap-6">
         <SubHeading>私たちが向き合う、根源的な問い</SubHeading>
-        <p className="text-lg leading-relaxed font-bold text-balance md:text-xl">
+        <p className="prose-width text-lg leading-relaxed font-bold text-balance md:text-xl">
           企業は、経済的な合理性だけを追い求める組織ではない。
           <br className="hidden md:block" />
           人々の幸せを広く生み出すための組織である。
         </p>
         <p className="prose-width leading-8">
-          では、AIが当たり前になり、物価も働き方も大きく変わるこの時代に、人々の幸せをつくる経営とはどのような経営なのか。NODEは、2019年の創業以来この問いに向き合い、その答えのひとつが「共感価値経営」だと考えています。
+          <NoOrphan>{'では、AIが当たり前になり、物価も働き方も大きく変わるこの時代に、人々の幸せをつくる経営とはどのような経営なのか。NODEは、2019年の創業以来この問いに向き合い、その答えのひとつが「共感価値経営」だと考えています。'}</NoOrphan>
         </p>
       </div>
 
       <div className="flex flex-col gap-6">
         <SubHeading>NODEが信じる、価値が循環する経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。
+          <NoOrphan>{'顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。'}</NoOrphan>
         </p>
         <CycleDiagram />
       </div>
@@ -73,7 +73,7 @@ export function PurposeContent() {
             <li key={b.title} className="flex flex-col gap-2 bg-muted p-6">
               <span className="text-sm font-bold text-primary">{`背景 ${i + 1}`}</span>
               <h4 className="font-bold">{b.title}</h4>
-              <p className="text-sm leading-relaxed">{b.body}</p>
+              <p className="text-sm leading-relaxed"><NoOrphan>{b.body}</NoOrphan></p>
             </li>
           ))}
         </ol>
@@ -96,7 +96,7 @@ export function PurposeContent() {
             ))}
           </ol>
         </div>
-        <p className="text-center text-lg leading-relaxed font-bold text-balance">
+        <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed font-bold text-balance">
           お客さまにも社員にも、共感でつながるコミュニティをどれだけ育てられるか。それが、これからの成長戦略の中核になります。
         </p>
       </div>
@@ -106,11 +106,11 @@ export function PurposeContent() {
         <p className="text-lg leading-relaxed font-bold text-balance text-primary md:text-xl">
           人と人との意思をつなぎ、社会を変える
         </p>
-        <p className="leading-loose">
-          日本企業がパーパス経営の時代の扉を開け、新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代をつくる。それが、NODEが存在する理由です。
+        <p className="prose-width leading-loose">
+          <NoOrphan>{'日本企業がパーパス経営の時代の扉を開け、新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代をつくる。それが、NODEが存在する理由です。'}</NoOrphan>
         </p>
-        <p className="leading-loose">
-          その道のりは決して平坦ではありません。けれど私たちにとってそれは、営利のための事業ではなく、存在意義そのものです。前例のない道に挑む人の隣で、小さな、しかし粘り強い一歩を踏み出し続けます。
+        <p className="prose-width leading-loose">
+          <NoOrphan>{'その道のりは決して平坦ではありません。けれど私たちにとってそれは、営利のための事業ではなく、存在意義そのものです。前例のない道に挑む人の隣で、小さな、しかし粘り強い一歩を踏み出し続けます。'}</NoOrphan>
         </p>
       </div>
     </>
@@ -158,7 +158,7 @@ export function EmpathyEconomyContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>共感が、事業の成果に変わる経済圏</SubHeading>
         <p className="prose-width leading-8">
-          共感価値経済圏とは、商品やサービスが「売れる」だけでなく、企業の思いに共感した人が買い続け、周囲に勧め、ともに価値を広げてくれる状態のことです。機能や価格では差がつきにくい時代に、共感でつながる人の輪そのものが、競合に真似されにくい成長の基盤になります。
+          <NoOrphan>{'共感価値経済圏とは、商品やサービスが「売れる」だけでなく、企業の思いに共感した人が買い続け、周囲に勧め、ともに価値を広げてくれる状態のことです。機能や価格では差がつきにくい時代に、共感でつながる人の輪そのものが、競合に真似されにくい成長の基盤になります。'}</NoOrphan>
         </p>
       </div>
 
@@ -198,14 +198,14 @@ export function EmpathyEconomyContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>共感が広がる仕組み ― 社員を起点にした2つの経路</SubHeading>
         <p className="prose-width leading-8">
-          共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。
+          <NoOrphan>{'共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。'}</NoOrphan>
         </p>
         <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
           {ripples.map((r) => (
             <li key={r.who} className="flex flex-col gap-2 bg-background p-5">
               <span className="text-xs font-bold text-primary">{r.role}</span>
               <span className="text-lg font-bold">{r.who}</span>
-              <span className="text-sm leading-relaxed">{r.body}</span>
+              <span className="text-sm leading-relaxed"><NoOrphan>{r.body}</NoOrphan></span>
             </li>
           ))}
         </ol>
@@ -247,7 +247,7 @@ export function OpenCommunityContent() {
     <>
       <ContentBlock>
         <p className="prose-width leading-8">
-          NODEは創業時から「利他」「オープン」「創造と成長」を掲げ、未来をつくる志を持った仲間が組織も年代も超えて集い、知恵・情熱・苦労を分かち合う「結節点（ノード）」であることを目指してきました。経営テーマに合わせて最適なプロフェッショナルが集まるコミュニティを編成し、NODEが全体の推進とつなぎ役を担いながら、構想から自走までを一貫して伴走します。
+          <NoOrphan>{'NODEは創業時から「利他」「オープン」「創造と成長」を掲げ、未来をつくる志を持った仲間が組織も年代も超えて集い、知恵・情熱・苦労を分かち合う「結節点（ノード）」であることを目指してきました。経営テーマに合わせて最適なプロフェッショナルが集まるコミュニティを編成し、NODEが全体の推進とつなぎ役を担いながら、構想から自走までを一貫して伴走します。'}</NoOrphan>
         </p>
         <img
           src="/images/336_image_pc.png"
@@ -259,7 +259,7 @@ export function OpenCommunityContent() {
         {openCommunityPoints.map((p) => (
           <li key={p.title} className="flex flex-col gap-2 border p-6">
             <h3 className="font-bold text-primary">{p.title}</h3>
-            <p className="text-sm leading-relaxed">{p.body}</p>
+            <p className="text-sm leading-relaxed"><NoOrphan>{p.body}</NoOrphan></p>
           </li>
         ))}
       </ul>
@@ -290,12 +290,12 @@ export function CxConnectContent() {
     <>
       <div className="flex flex-col gap-6">
         <SubHeading>「社会によいこと」と「会社の成果」を、人の体験でつなぐ</SubHeading>
-        <p className="leading-loose">
+        <p className="prose-width leading-loose">
           社会のためになることをしたい。けれど、会社として成果も出さなければならない。
           <br className="hidden md:block" />
-          多くの経営者・事業責任者が、この2つの間で悩んでいます。
+          <NoOrphan>{'多くの経営者・事業責任者が、この2つの間で悩んでいます。'}</NoOrphan>
         </p>
-        <p className="leading-loose">
+        <p className="prose-width leading-loose">
           NODEは、その間を
           <span className="font-bold text-primary">お客さまと社員が体験する価値</span>
           でつなぎます。商品やサービスが届くだけでなく、そこに込めた思いまで伝わったとき、人は心を動かされ、その共感が事業の成果として返ってくるからです。
@@ -309,7 +309,7 @@ export function CxConnectContent() {
               <span className="text-xs font-bold text-primary">{'× 体験 ×'}</span>
               <span className="text-lg font-bold">{c.right}</span>
             </div>
-            <p className="text-sm leading-relaxed">{c.body}</p>
+            <p className="text-sm leading-relaxed"><NoOrphan>{c.body}</NoOrphan></p>
           </li>
         ))}
       </ul>
@@ -346,7 +346,7 @@ export function StrengthsContent() {
       {strengths.map((s) => (
         <li key={s.title} className="flex flex-col gap-2 border-b py-6 md:flex-row md:gap-10">
           <h3 className="shrink-0 text-lg leading-snug font-bold text-primary md:w-80">{s.title}</h3>
-          <p className="prose-width leading-8">{s.body}</p>
+          <p className="prose-width leading-8"><NoOrphan>{s.body}</NoOrphan></p>
         </li>
       ))}
     </ul>
@@ -382,7 +382,7 @@ export function CxExContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>3つの支援を連動させ、共感の循環をつくる</SubHeading>
         <p className="prose-width leading-8">
-          お客さま向けの施策だけ、社員向けの施策だけを改善しても、長くは続きません。NODEは、価値づくり・人づくり・仲間づくりを一体で設計し、共感が会社の内と外を行き来しながら大きくなっていく仕組みをつくります。
+          <NoOrphan>{'お客さま向けの施策だけ、社員向けの施策だけを改善しても、長くは続きません。NODEは、価値づくり・人づくり・仲間づくりを一体で設計し、共感が会社の内と外を行き来しながら大きくなっていく仕組みをつくります。'}</NoOrphan>
         </p>
       </div>
       <ul className="grid gap-4 md:grid-cols-3">
@@ -390,7 +390,7 @@ export function CxExContent() {
           <li key={s.title} className="flex flex-col gap-2 bg-muted p-6">
             <span className="text-xs font-bold text-primary">{s.label}</span>
             <h4 className="text-lg font-bold">{s.title}</h4>
-            <p className="text-sm leading-relaxed">{s.desc}</p>
+            <p className="text-sm leading-relaxed"><NoOrphan>{s.desc}</NoOrphan></p>
           </li>
         ))}
       </ul>
@@ -401,7 +401,7 @@ export function CxExContent() {
             <li key={f.label} className="relative flex flex-col gap-2 border p-6">
               <span className="text-xs font-bold text-primary">{f.label}</span>
               <h4 className="text-lg font-bold">{f.title}</h4>
-              <p className="text-sm leading-relaxed">{f.desc}</p>
+              <p className="text-sm leading-relaxed"><NoOrphan>{f.desc}</NoOrphan></p>
               {i < flow.length - 1 && (
                 <ArrowRight
                   className="absolute top-1/2 -right-4 z-10 hidden size-6 -translate-y-1/2 bg-background text-primary md:block"
@@ -411,8 +411,8 @@ export function CxExContent() {
             </li>
           ))}
         </ol>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          エンゲージメントの高い企業ほど業績も好調であること、そして世代を問わず「お客さまからの感謝」が働きがいの源泉であることは、各種の調査でも示されています。
+        <p className="prose-width text-sm leading-relaxed text-muted-foreground">
+          <NoOrphan>{'エンゲージメントの高い企業ほど業績も好調であること、そして世代を問わず「お客さまからの感謝」が働きがいの源泉であることは、各種の調査でも示されています。'}</NoOrphan>
         </p>
       </div>
     </>

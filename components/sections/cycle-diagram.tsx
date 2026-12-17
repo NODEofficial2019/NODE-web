@@ -1,5 +1,6 @@
 'use client'
 
+import { NoOrphan } from '@/components/site/ui-parts'
 import { useEffect, useState } from 'react'
 import { sanpoYoshiFlows, sanpoYoshiVisual } from '@/lib/content'
 import { cn } from '@/lib/utils'
@@ -182,14 +183,14 @@ export function CycleDiagram() {
               >
                 <span className="text-xs font-bold text-primary">{`${f.from} → ${f.to}`}</span>
                 <span className="font-bold">{f.label}</span>
-                {active === i && <span className="text-sm leading-relaxed text-muted-foreground">{f.desc}</span>}
+                {active === i && <span className="text-sm leading-relaxed text-muted-foreground"><NoOrphan>{f.desc}</NoOrphan></span>}
               </button>
             </li>
           ))}
         </ol>
-        <p className="text-sm leading-relaxed">
+        <p className="prose-width text-sm leading-relaxed">
           誰か一者だけが得をするのではなく、価値が巡るほど三者すべてが成長していく。社会価値と経済価値を対立させず、
-          <strong className="text-primary">循環として両立させる</strong>のが、NODEの考える共感価値経営です。
+          <strong className="text-primary">循環として両立させる</strong>のが、NODEの考える<span className="whitespace-nowrap">共感価値経営です。</span>
         </p>
       </div>
     </div>

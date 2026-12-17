@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { cases, domains, focusThemes, type CaseItem } from '@/lib/content'
 import { casesHref } from '@/components/sections/related-cases'
 import { PartyChain } from '@/components/sections/cases-explorer'
-import { SubHeading } from '@/components/site/ui-parts'
+import { SubHeading, NoOrphan } from '@/components/site/ui-parts'
 
 export function CaseDetail({ item }: { item: CaseItem }) {
   const steps = [
@@ -22,7 +22,7 @@ export function CaseDetail({ item }: { item: CaseItem }) {
             生まれた共感・共創
           </h2>
           <PartyChain parties={item.empathy.parties} />
-          <p className="prose-width leading-8">{item.empathy.body}</p>
+          <p className="prose-width leading-8"><NoOrphan>{item.empathy.body}</NoOrphan></p>
         </section>
         <section aria-labelledby="case-created" className="flex flex-col gap-3 border-2 border-primary p-6">
           <h2 id="case-created" className="text-sm font-bold text-primary">
@@ -36,7 +36,7 @@ export function CaseDetail({ item }: { item: CaseItem }) {
         {steps.map((s, i) => (
           <li key={s.label} className="flex flex-col gap-4">
             <SubHeading>{`${i + 1}. ${s.label}`}</SubHeading>
-            <p className="prose-width leading-8">{s.body}</p>
+            <p className="prose-width leading-8"><NoOrphan>{s.body}</NoOrphan></p>
           </li>
         ))}
       </ol>
@@ -44,7 +44,7 @@ export function CaseDetail({ item }: { item: CaseItem }) {
       {item.learning && (
         <div className="flex flex-col gap-2 border-l-4 border-primary bg-muted p-6">
           <h3 className="font-bold">学び</h3>
-          <p className="text-sm leading-relaxed">{item.learning}</p>
+          <p className="prose-width text-sm leading-relaxed"><NoOrphan>{item.learning}</NoOrphan></p>
         </div>
       )}
 

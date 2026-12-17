@@ -1,5 +1,6 @@
 'use client'
 
+import { NoOrphan } from '@/components/site/ui-parts'
 import { useState } from 'react'
 import { kpiValues } from '@/lib/content'
 import { cn } from '@/lib/utils'
@@ -60,7 +61,7 @@ export function KpiView() {
                     <div className="h-full rounded-sm bg-primary" style={{ width: `${v.sample}%` }} />
                   </div>
                 </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">{v.question}</p>
+                <p className="text-sm leading-relaxed text-muted-foreground"><NoOrphan>{v.question}</NoOrphan></p>
               </div>
               {hidden && (
                 <div className="absolute inset-0 flex items-center justify-center p-6 text-center">

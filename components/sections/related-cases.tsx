@@ -1,3 +1,4 @@
+import { NoOrphan } from '@/components/site/ui-parts'
 import Link from 'next/link'
 import { ArrowUpRight, ChevronRight } from 'lucide-react'
 import { cases, type ThemeId } from '@/lib/content'
@@ -69,7 +70,7 @@ export function RelatedCaseCards({ ids, title = '関連事例' }: { ids: string[
               <img src={c.image || '/placeholder.svg'} alt="" className="aspect-square w-20 shrink-0 object-cover" />
               <div className="flex flex-col gap-1">
                 <span className="text-xs text-muted-foreground">{c.client}</span>
-                <span className="line-clamp-3 text-sm leading-relaxed font-bold group-hover:text-primary">{c.title}</span>
+                <span className="line-clamp-3 text-sm leading-relaxed font-bold group-hover:text-primary"><NoOrphan>{c.title}</NoOrphan></span>
               </div>
             </Link>
           </li>

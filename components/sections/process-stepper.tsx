@@ -1,5 +1,6 @@
 'use client'
 
+import { NoOrphan } from '@/components/site/ui-parts'
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
 import { processPhases, processStages } from '@/lib/content'
@@ -54,11 +55,11 @@ export function ProcessStepper() {
       <div className="grid gap-6 rounded-sm border bg-background p-6 md:grid-cols-2 md:p-8" aria-live="polite">
         <div className="flex flex-col gap-2">
           <p className="text-xs font-bold tracking-widest text-primary uppercase">NODEがすること</p>
-          <p className="prose-width leading-8">{phase.node}</p>
+          <p className="prose-width leading-8"><NoOrphan>{phase.node}</NoOrphan></p>
         </div>
         <div className="flex flex-col gap-2">
           <p className="text-xs font-bold tracking-widest text-accent uppercase">クライアントの状態</p>
-          <p className="prose-width leading-8">{phase.client}</p>
+          <p className="prose-width leading-8"><NoOrphan>{phase.client}</NoOrphan></p>
         </div>
         {phase.topics && (
           <div className="flex flex-col gap-2 md:col-span-2">
@@ -73,7 +74,7 @@ export function ProcessStepper() {
           </div>
         )}
         {phase.trial && (
-          <p className="text-sm leading-relaxed md:col-span-2">
+          <p className="prose-width text-sm leading-relaxed md:col-span-2">
             <span className="mr-2 text-xs font-bold text-primary">小さく始めるなら</span>
             {phase.trial}
           </p>

@@ -60,7 +60,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="prose-width text-xs leading-relaxed text-muted-foreground">
         営業・広告目的のご連絡はご遠慮ください。いただいた情報はプライバシーポリシーに基づき取り扱います。
       </p>
 

@@ -153,32 +153,32 @@ export function SiteHeader() {
         >
           <ul className="flex flex-col">
             <li className="border-b">
-              <Link href="/" className="block px-5 py-4 text-sm font-bold">
+              <Link href="/" className="block px-5 py-4 text-sm font-bold transition-colors hover:bg-muted hover:text-primary">
                 HOME
               </Link>
             </li>
             {sections.map((s) => (
               <li key={s.href} className="flex flex-col border-b py-2">
-                <Link href={sectionLanding(s)} className="flex items-baseline gap-3 px-5 py-2">
+                <Link href={sectionLanding(s)} className="flex items-baseline gap-3 px-5 py-2.5 transition-colors hover:text-primary">
                   <span className="text-sm font-bold">{s.label}</span>
                   <span className="text-xs text-muted-foreground">{s.ja}</span>
                 </Link>
                 {s.children.map((c) => (
-                  <Link key={c.slug} href={childHref(s, c)} className="px-8 py-1.5 text-xs text-muted-foreground">
+                  <Link key={c.slug} href={childHref(s, c)} className="px-8 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-primary">
                     {`― ${c.label}`}
                   </Link>
                 ))}
               </li>
             ))}
             <li className="border-b">
-              <Link href="/recruit" className="flex items-baseline gap-3 px-5 py-4">
+              <Link href="/recruit" className="flex items-baseline gap-3 px-5 py-4 transition-colors hover:bg-muted hover:text-primary">
                 <span className="text-sm font-bold">Recruit</span>
                 <span className="text-xs text-muted-foreground">採用情報</span>
               </Link>
             </li>
             {utilityLinks.map((l) => (
               <li key={l.href} className="border-b">
-                <Link href={l.href} className="flex items-baseline gap-3 px-5 py-4">
+                <Link href={l.href} className="flex items-baseline gap-3 px-5 py-4 transition-colors hover:bg-muted hover:text-primary">
                   <span className="text-sm font-bold">{l.label}</span>
                   <span className="text-xs text-muted-foreground">{l.ja}</span>
                 </Link>
