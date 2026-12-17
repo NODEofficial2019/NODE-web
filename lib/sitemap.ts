@@ -132,7 +132,7 @@ export const sections: SiteSection[] = [
     label: 'Community',
     ja: 'ともにゆく仲間',
     href: '/community',
-    banner: '/images/banner-community-warm.jpg',
+    banner: '/images/banner-community-open.jpg',
     eyebrow: '共感でつながる、オープンコミュニティ',
     title: '共感価値経営を、ともに創るメンバー',
     lead: '人の幸せを事業の目的とし、共感から新しい事業とサービスを生み出す企業を、ともに増やしていく。そのために、NODEの社員を中心に、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生までが組織や年代を越えて集まり、知恵と情熱と苦労を分かち合いながら、変革を成果へと運んでいます。',
