@@ -119,8 +119,11 @@ export function PurposeContent() {
 
 const ripples = [
   { who: '社員', role: '共感の熱源', body: 'パーパスに共感した社員が、自社の商品やサービスを自分の言葉で語る。' },
-  { who: '家族・友人', role: 'BtoCの経路', body: '身近な人への推奨やコミュニティを通じて、商品とともに情熱が伝わる。' },
-  { who: '取引先', role: 'BtoBの経路', body: '思いを理解した取引先が、商品とともに思いを届けるもう一人の担い手になる。' },
+  {
+    who: 'お客様（生活者）',
+    role: '共感を受け取り、広げる',
+    body: 'ブランドの想いを商品や体験から受け取り、選ぶ。共感を身近な人へ伝え、次のつながりを生む。',
+  },
   { who: '社会全体', role: '共感価値経済圏', body: '共感でつながる人の輪が、継続購入・推奨・取引拡大として事業を支える。' },
 ]
 
@@ -222,13 +225,13 @@ export function EmpathyEconomyContent() {
       </div>
 
       <div className="flex flex-col gap-6">
-        <SubHeading>共感が広がる仕組み ― 社員を起点にした2つの経路</SubHeading>
+        <SubHeading>社員を起点に、お客様（生活者）へ広がる共感</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。'}</NoOrphan>
+          <NoOrphan>{'共感の起点は社員です。社員が自社の想いを自分の言葉で伝えることで、お客様（生活者）がその意味を受け取り、商品やサービスを選びます。その共感が周囲へ広がり、社会全体を支える力になります。'}</NoOrphan>
         </p>
         <ol
-          aria-label="社員を起点に、二つの経路を通じて社会全体へ共感が広がる流れ"
-          className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.7fr)_auto_minmax(0,1fr)] md:items-stretch"
+          aria-label="社員からお客様（生活者）を通じて、社会全体へ共感が広がる流れ"
+          className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch"
         >
           <li className="flex">
             <RippleCard item={ripples[0]} kind="source" />
@@ -236,21 +239,14 @@ export function EmpathyEconomyContent() {
           <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
             <ArrowRight className="size-5 rotate-90 md:rotate-0" />
           </li>
-          <li className="flex flex-col justify-center">
-            <p className="mb-2 text-center text-xs font-bold text-primary">二つの経路に分かれて伝わる</p>
-            <ol aria-label="共感が広がる二つの経路" className="grid grid-cols-2 gap-2">
-              {ripples.slice(1, 3).map((item) => (
-                <li key={item.who} className="flex">
-                  <RippleCard item={item} kind="path" />
-                </li>
-              ))}
-            </ol>
+          <li className="flex">
+            <RippleCard item={ripples[1]} kind="path" />
           </li>
           <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
             <ArrowRight className="size-5 rotate-90 md:rotate-0" />
           </li>
           <li className="flex">
-            <RippleCard item={ripples[3]} kind="outcome" />
+            <RippleCard item={ripples[2]} kind="outcome" />
           </li>
         </ol>
       </div>
