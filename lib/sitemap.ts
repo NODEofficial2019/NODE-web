@@ -86,7 +86,6 @@ export const sections: SiteSection[] = [
         label: '支援領域',
         catch: '共感を、事業とサービスのかたちにする',
         summary: '企業が向き合う社会課題としての注力テーマ（ウェルビーイング／共創）と、それを実現する4つの支援領域をまとめました。',
-        foundation: ['ユーザーリサーチ', 'CX・EX設計', '経営指標の設計', 'データ・AI活用'],
       },
       {
         slug: 'process',
