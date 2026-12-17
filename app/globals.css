@@ -133,7 +133,7 @@
   }
 }
 
-/* Caps Japanese body copy at roughly 40 characters per line regardless of font size. */
+/* Keeps long-form copy at a consistent measure across font sizes and pages. */
 @utility prose-width {
-  max-width: min(44rem, 40em);
+  max-width: 40rem;
 }
