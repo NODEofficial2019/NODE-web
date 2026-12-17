@@ -521,8 +521,8 @@ export const insights: {
 ]
 
 export const wellbeingLab = {
-  name: 'Well-being Lab',
-  ja: 'ウェルビーイングラボ',
+  name: 'Well-living Lab',
+  ja: 'ウェルリビングラボ',
   url: 'https://well-living-lab.life/',
   question: 'より良く生きるために、社会価値と経済価値をどう折り合わせるか。',
   body: 'NODEが運営する、ウェルビーイングと共感価値の先行研究のメディア・取り組みです。社会課題に向き合う起業家やビジネスリーダー、研究者が組織や立場を越えて集まり、人の幸せを事業として持続させる方法を、対話と実践を通じて探っています。ここで生まれた問いと知見が、NODEのクライアント支援の土台になっています。',
@@ -736,7 +736,7 @@ export const nodeGroups: {
     id: 'social-entrepreneurs',
     side: 'social',
     title: '社会起業家ネットワーク',
-    short: 'Well-being Lab',
+    short: 'Well-living Lab',
     desc: '社会課題に向き合う起業家・実践者・研究者が集まるコミュニティの場です。ここで生まれる問いと知見が、NODEの支援の源泉になります。',
     members: [],
   },

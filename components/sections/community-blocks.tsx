@@ -275,7 +275,7 @@ export function CommunityContent() {
       <SideSection side="social">
         <div id={lab.id} className="flex scroll-mt-24 flex-col gap-5">
           <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h4 className="text-lg font-bold">{`${lab.title} ― Well-being Lab`}</h4>
+            <h4 className="text-lg font-bold">{`${lab.title} ― Well-living Lab`}</h4>
           </div>
           <p className="text-sm leading-relaxed"><NoOrphan>{lab.desc}</NoOrphan></p>
           <WellbeingLabSection />
