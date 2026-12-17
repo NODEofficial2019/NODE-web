@@ -32,7 +32,7 @@ export function SiteFooter() {
 
   return (
     <>
-      {pathname !== '/contact' && <CtaBand />}
+      {pathname !== '/contact' && pathname !== '/recruit' && <CtaBand />}
       <footer>
         <nav aria-label="パンくずリスト" className="bg-muted">
           <ol className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 py-4 text-xs">
@@ -73,6 +73,11 @@ export function SiteFooter() {
               <li>
                 <Link href="/" className="hover:text-primary">
                   HOME
+                </Link>
+              </li>
+              <li>
+                <Link href="/recruit" className="hover:text-primary">
+                  Recruit
                 </Link>
               </li>
               <li>

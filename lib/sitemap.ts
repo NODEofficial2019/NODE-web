@@ -152,7 +152,7 @@ export function childHref(section: SiteSection, child: SubPage) {
   return `${section.href}/${child.slug}`
 }
 
-const standalone: Record<string, string> = { contact: 'Contact' }
+const standalone: Record<string, string> = { contact: 'Contact', recruit: '採用情報' }
 
 export function getTrail(pathname: string) {
   const trail: { label: string; href: string }[] = [{ label: 'トップ', href: '/' }]

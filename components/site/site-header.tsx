@@ -7,8 +7,6 @@ import { ChevronRight, Menu, X } from 'lucide-react'
 import { childHref, sections } from '@/lib/sitemap'
 import { cn } from '@/lib/utils'
 
-const RECRUIT_URL = 'https://node-labo.com/about/recruit'
-
 const navItemClass = cn(
   'relative py-2 text-sm transition-colors lg:text-base hover:text-primary',
   'after:absolute after:inset-x-0 after:-bottom-0.5 after:h-1 after:bg-muted-foreground/40 after:opacity-0 after:transition-opacity hover:after:opacity-100',
@@ -112,10 +110,13 @@ export function SiteHeader() {
               )
             })}
             <li className="flex h-full items-center">
-              <a href={RECRUIT_URL} target="_blank" rel="noopener noreferrer" className={navItemClass}>
+              <Link
+                href="/recruit"
+                aria-current={pathname === '/recruit' ? 'page' : undefined}
+                className={cn(navItemClass, pathname === '/recruit' && 'after:opacity-100')}
+              >
                 Recruit
-                <span className="sr-only">（新しいタブで開きます）</span>
-              </a>
+              </Link>
             </li>
           </ul>
         </nav>
@@ -168,15 +169,10 @@ export function SiteHeader() {
               </li>
             ))}
             <li className="border-b">
-              <a
-                href={RECRUIT_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-baseline gap-3 px-5 py-4"
-              >
+              <Link href="/recruit" className="flex items-baseline gap-3 px-5 py-4">
                 <span className="text-sm font-bold">Recruit</span>
-                <span className="text-xs text-muted-foreground">採用情報（新しいタブで開きます）</span>
-              </a>
+                <span className="text-xs text-muted-foreground">採用情報</span>
+              </Link>
             </li>
             {utilityLinks.map((l) => (
               <li key={l.href} className="border-b">
