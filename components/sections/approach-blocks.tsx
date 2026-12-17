@@ -124,6 +124,32 @@ const ripples = [
   { who: '社会全体', role: '共感価値経済圏', body: '共感でつながる人の輪が、継続購入・推奨・取引拡大として事業を支える。' },
 ]
 
+function RippleCard({
+  item,
+  kind,
+}: {
+  item: (typeof ripples)[number]
+  kind: 'source' | 'path' | 'outcome'
+}) {
+  const cardStyle =
+    kind === 'source'
+      ? 'border-primary bg-primary text-primary-foreground'
+      : kind === 'outcome'
+        ? 'border-primary/40 bg-muted text-foreground'
+        : 'border-border bg-background text-foreground'
+  const labelStyle = kind === 'source' ? 'text-primary-foreground/80' : 'text-primary'
+
+  return (
+    <div className={`flex w-full flex-col gap-2 border p-4 md:p-5 ${cardStyle}`}>
+      <span className={`text-xs font-bold ${labelStyle}`}>{item.role}</span>
+      <span className="text-base font-bold md:text-lg">{item.who}</span>
+      <span className={`text-sm leading-relaxed ${kind === 'source' ? 'text-primary-foreground/90' : 'text-foreground/85'}`}>
+        <NoOrphan>{item.body}</NoOrphan>
+      </span>
+    </div>
+  )
+}
+
 const comparisons = [
   { axis: '主語', before: '会社（自社商品のシェアを拡大する）', after: 'お客さま・社員（ファンと仲間を増やす）' },
   { axis: '届けるもの', before: '商品・機能・価格の情報', after: '商品とともに、込めた思いと体験' },
@@ -163,17 +189,17 @@ export function EmpathyEconomyContent() {
       </div>
 
       <div className="flex flex-col gap-6">
-        <SubHeading>従来のマーケティングと、何が違うのか</SubHeading>
+        <SubHeading>従来のビジネスと、何が違うのか</SubHeading>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-            <caption className="sr-only">従来のマーケティングと共感価値経済圏の比較</caption>
+            <caption className="sr-only">従来のビジネスと共感価値経済圏の比較</caption>
             <thead>
               <tr className="border-b-2 border-primary">
                 <th scope="col" className="w-32 py-3 pr-4 font-bold">
                   観点
                 </th>
                 <th scope="col" className="py-3 pr-4 font-bold text-muted-foreground">
-                  従来のマーケティング
+                  従来のビジネス
                 </th>
                 <th scope="col" className="py-3 font-bold text-primary">
                   共感価値経済圏
@@ -200,14 +226,32 @@ export function EmpathyEconomyContent() {
         <p className="prose-width leading-8">
           <NoOrphan>{'共感の起点にいるのは、いつも社員です。社員の熱量は、家族・友人やコミュニティを通じた「BtoCの経路」と、取引先を通じた「BtoBの経路」の両方で外へ伝わり、やがて社会全体へと広がっていきます。'}</NoOrphan>
         </p>
-        <ol className="grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-4">
-          {ripples.map((r) => (
-            <li key={r.who} className="flex flex-col gap-2 bg-background p-5">
-              <span className="text-xs font-bold text-primary">{r.role}</span>
-              <span className="text-lg font-bold">{r.who}</span>
-              <span className="text-sm leading-relaxed"><NoOrphan>{r.body}</NoOrphan></span>
-            </li>
-          ))}
+        <ol
+          aria-label="社員を起点に、二つの経路を通じて社会全体へ共感が広がる流れ"
+          className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.7fr)_auto_minmax(0,1fr)] md:items-stretch"
+        >
+          <li className="flex">
+            <RippleCard item={ripples[0]} kind="source" />
+          </li>
+          <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
+            <ArrowRight className="size-5 rotate-90 md:rotate-0" />
+          </li>
+          <li className="flex flex-col justify-center">
+            <p className="mb-2 text-center text-xs font-bold text-primary">二つの経路に分かれて伝わる</p>
+            <ol aria-label="共感が広がる二つの経路" className="grid grid-cols-2 gap-2">
+              {ripples.slice(1, 3).map((item) => (
+                <li key={item.who} className="flex">
+                  <RippleCard item={item} kind="path" />
+                </li>
+              ))}
+            </ol>
+          </li>
+          <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
+            <ArrowRight className="size-5 rotate-90 md:rotate-0" />
+          </li>
+          <li className="flex">
+            <RippleCard item={ripples[3]} kind="outcome" />
+          </li>
         </ol>
       </div>
 
