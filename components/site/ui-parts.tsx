@@ -15,12 +15,34 @@ export function NoOrphan({ children, tail = 6 }: { children: React.ReactNode; ta
   )
 }
 
+// Wraps short labels only at natural phrase boundaries (after spaces, 「、」, 「を」 or 「／」).
+export function Phrases({ text }: { text: string }) {
+  const parts = text.split(/(?<=[ 、を／])/)
+  if (parts.length < 2) return <>{text}</>
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.length > 10 ? (
+          <span key={`${i}-${part}`}>
+            {part.slice(0, -4)}
+            <span className="whitespace-nowrap">{part.slice(-4)}</span>
+          </span>
+        ) : (
+          <span key={`${i}-${part}`} className="inline-block">
+            {part}
+          </span>
+        ),
+      )}
+    </>
+  )
+}
+
 export function Container({ className, children }: { className?: string; children: React.ReactNode }) {
   return <div className={cn('mx-auto w-full max-w-5xl px-5 md:px-8', className)}>{children}</div>
 }
 
 export function ContentBlock({ className, children }: { className?: string; children: React.ReactNode }) {
-  return <div className={cn('flex flex-col gap-5 bg-muted p-6 md:p-10', className)}>{children}</div>
+  return <div className={cn('flex flex-col gap-6 bg-muted p-6 sm:p-8 md:p-12', className)}>{children}</div>
 }
 
 export function SectionHeading({
@@ -50,7 +72,7 @@ export function SectionHeading({
 
 export function SubHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="border-b border-primary pb-3 text-xl leading-snug font-bold text-balance md:text-2xl">{children}</h3>
+    <h3 className="border-b border-primary pb-4 text-xl leading-snug font-bold text-balance md:text-[1.625rem]">{children}</h3>
   )
 }
 
@@ -160,7 +182,7 @@ export function PageTitle({
           {title}
         </h1>
       )}
-      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-[1.0625rem]"><NoOrphan>{lead}</NoOrphan></p>}
+      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-center md:text-[1.0625rem]"><NoOrphan>{lead}</NoOrphan></p>}
       {foundation && foundation.length > 0 && <FoundationStrip items={foundation} />}
     </header>
   )

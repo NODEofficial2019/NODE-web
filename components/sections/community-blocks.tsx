@@ -8,7 +8,7 @@ import {
   type NodeSide,
 } from '@/lib/content'
 import { WellbeingLabSection } from '@/components/sections/insights-block'
-import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
+import { MoreButton, SubHeading, TextLink, NoOrphan, Phrases } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
 
 const sideTone: Record<Exclude<NodeSide, 'core'>, { chip: string; text: string }> = {
@@ -23,7 +23,9 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
   return (
     <div className={cn('flex flex-col gap-3', side === 'economic' ? 'md:items-end md:text-right' : 'md:items-start')}>
       <span className={cn('w-fit px-2 py-0.5 text-xs font-bold', sideTone[side].chip)}>{`${meta.en}｜${meta.role}`}</span>
-      <p className="text-lg font-bold">{meta.label}</p>
+      <p className="text-lg font-bold">
+        <Phrases text={meta.label} />
+      </p>
       <ul className="flex w-full flex-col gap-2">
         {groups.map((g) => (
           <li key={g.id}>
@@ -148,7 +150,9 @@ function CoreMemberGrid({ members }: { members: NodeMember[] }) {
             <div className="flex flex-col gap-1">
               {m.quote && <InterviewQuote linked={!!m.interview}>{m.quote}</InterviewQuote>}
               <p className="text-sm font-bold">{m.name}</p>
-              <p className="text-sm leading-7"><NoOrphan>{m.role}</NoOrphan></p>
+              <p className="text-sm leading-7">
+                <Phrases text={m.role} />
+              </p>
             </div>
           </InterviewCard>
         </li>
@@ -163,7 +167,9 @@ function MemberList({ members }: { members: NodeMember[] }) {
       {members.map((m) => (
         <li key={m.name} className="flex flex-col gap-1 border-b py-4 sm:flex-row sm:gap-8">
           <span className="shrink-0 font-bold sm:w-72">{m.name}</span>
-          <span className="text-sm leading-relaxed text-muted-foreground"><NoOrphan>{m.role}</NoOrphan></span>
+          <span className="text-sm leading-relaxed text-muted-foreground">
+            <Phrases text={m.role} />
+          </span>
         </li>
       ))}
     </ul>

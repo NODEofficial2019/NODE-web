@@ -92,6 +92,7 @@
   }
   body {
     @apply bg-background text-foreground;
+    line-height: 1.8;
     overflow-x: clip;
     line-break: strict;
     overflow-wrap: anywhere;
@@ -134,7 +135,7 @@
   }
 }
 
-/* Body copy spans the same content column as headings and dividers on every page. */
+/* Caps Japanese body copy at roughly 40 full-width characters per line for comfortable reading. */
 @utility prose-width {
-  max-width: 100%;
+  max-width: 42rem;
 }

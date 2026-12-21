@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { ContentBlock, SubHeading, NoOrphan } from '@/components/site/ui-parts'
+import { ContentBlock, SubHeading, NoOrphan, Phrases } from '@/components/site/ui-parts'
 import { ValueNumberDiagram } from '@/components/sections/value-number-diagram'
 
 const backgrounds = [
@@ -357,8 +357,10 @@ export function OpenCommunityContent() {
       </ContentBlock>
       <ul className="grid gap-4 md:grid-cols-3">
         {openCommunityPoints.map((p) => (
-          <li key={p.title} className="flex flex-col gap-2 border p-6">
-            <h3 className="font-bold text-primary">{p.title}</h3>
+          <li key={p.title} className="flex flex-col gap-3 border p-6 md:p-7">
+            <h3 className="leading-snug font-bold text-primary">
+              <Phrases text={p.title} />
+            </h3>
             <p className="text-sm leading-relaxed"><NoOrphan>{p.body}</NoOrphan></p>
           </li>
         ))}

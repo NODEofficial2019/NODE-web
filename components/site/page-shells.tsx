@@ -163,7 +163,7 @@ export function SubpageShell({
             hideLead={hideLead}
           />
         )}
-        <div className="flex flex-col gap-16 md:gap-20">{children}</div>
+        <div className="flex flex-col gap-20 md:gap-28">{children}</div>
 
         <nav aria-labelledby="sibling-nav" className="flex flex-col gap-6 border-t pt-12">
           <SectionHeading id="sibling-nav" title={section.label} sub={section.ja} />

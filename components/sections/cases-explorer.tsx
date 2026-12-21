@@ -99,7 +99,9 @@ export function CaseCard({ item }: { item: CaseItem }) {
           </div>
           <div className="flex flex-col gap-1.5 border-l-2 border-primary pl-4">
             <dt className="text-xs font-bold text-primary">創出した事業・サービス</dt>
-            <dd className="line-clamp-3 leading-7 font-bold">{item.created}</dd>
+            <dd className="line-clamp-3 leading-7 font-bold">
+              <NoOrphan tail={4}>{item.created}</NoOrphan>
+            </dd>
           </div>
         </dl>
 
