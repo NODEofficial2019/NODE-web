@@ -1,7 +1,7 @@
 import { OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { RelatedCaseCards } from '@/components/sections/related-cases'
-import { ServiceSystem, TrialPacks } from '@/components/sections/service-system'
+import { ServiceSystem } from '@/components/sections/service-system'
 import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 
 export function ServicesPage() {
@@ -32,15 +32,6 @@ export function ProcessPage() {
         </p>
       </div>
       <ProcessStepper />
-      <section aria-labelledby="trial" className="flex flex-col gap-6">
-        <div id="trial">
-          <SubHeading>まず試せる、4つの入り口</SubHeading>
-        </div>
-        <p className="prose-width leading-8">
-          <NoOrphan>{'いきなり大きなプロジェクトにする必要はありません。期間と目的を絞ったお試しパックから始められます。'}</NoOrphan>
-        </p>
-        <TrialPacks />
-      </section>
       <RelatedCaseCards ids={['sumitomo', 'jt', 'tokyu']} title="構想から自走までを伴走した事例" />
       <div className="flex flex-col gap-4 bg-muted p-6 md:p-8">
         <p className="font-bold">最初から大きな投資を決める必要はありません。</p>

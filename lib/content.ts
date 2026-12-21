@@ -246,13 +246,6 @@ export const serviceMenus: {
   },
 ]
 
-export const trialPacks = [
-  { period: '2週間', title: 'クイックユーザー調査', body: 'お客さまの本音と、共感が止まっている場所をすばやく見える化します。' },
-  { period: '3週間', title: 'クイックプロトタイプ 開発＆検証', body: 'アイデアをAIも使って形にし、お客さまの反応で確かめます。' },
-  { period: '4週間', title: 'クイックPBL', body: '実際の課題に取り組みながら、自分たちで回せるチームを育てます。' },
-  { period: '単発〜', title: '経営層向け勉強会', body: '共感価値経営の考え方と事例を、経営層で共有する場をつくります。' },
-]
-
 export const processStages = [
   { id: 'vision', label: '構想', en: 'Vision' },
   { id: 'proof', label: '実証', en: 'Proof' },

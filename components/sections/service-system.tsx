@@ -1,21 +1,8 @@
 import { Fragment } from 'react'
 import { ArrowDown, X } from 'lucide-react'
-import { serviceMenus, trialPacks, type ServiceItem } from '@/lib/content'
+import { serviceMenus, type ServiceItem } from '@/lib/content'
 import { NoOrphan } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
-
-function PhraseTitle({ text }: { text: string }) {
-  return (
-    <>
-      {text.split(' ').map((part, i) => (
-        <Fragment key={part}>
-          {i > 0 && ' '}
-          <span className="inline-block">{part}</span>
-        </Fragment>
-      ))}
-    </>
-  )
-}
 
 const focusThemeCards = [
   { title: 'ウェルビーイング', body: '人が心地よく、幸せに生きること。お客さまと社員の幸せを、事業の価値に変えていく。' },
@@ -136,22 +123,5 @@ export function ServiceSystem() {
         ウェルビーイングとサステナビリティを注力テーマに、中心の共感価値経営 方針立案ディスカッション（ユーザーリサーチ、パーパス・ブランドディスカッション、KGI・KPI立案支援）を軸として、顧客・価値づくり支援（CXコンサル）、従業員・組織づくり支援（EXコンサル）、共創・仲間づくり支援（コマーケティング・コンサル）の3つの支援を連動させる構成。
       </figcaption>
     </figure>
-  )
-}
-
-export function TrialPacks() {
-  return (
-    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {trialPacks.map((pack) => (
-        <li key={pack.title} className="flex flex-col gap-3 border bg-background p-5">
-          <span className="w-fit bg-muted px-2 py-0.5 text-xs font-bold text-primary">{pack.period}</span>
-          <h3 className="leading-snug font-bold text-balance"><PhraseTitle text={pack.title} /></h3>
-          <p className="text-sm leading-relaxed text-foreground/85">
-            <NoOrphan>{pack.body}</NoOrphan>
-          </p>
-          <p className="mt-auto border-t pt-3 text-xs text-muted-foreground">費用：ご相談ください</p>
-        </li>
-      ))}
-    </ul>
   )
 }
