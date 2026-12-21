@@ -50,7 +50,7 @@ function ArrowLabel({ children }: { children: string }) {
 export function ValueNumberDiagram() {
   return (
     <figure aria-labelledby="value-number-caption" className="flex flex-col gap-4">
-      <p className="text-center text-lg font-bold md:text-xl">価値と数字を、どう結びつけるのか</p>
+      <p className="text-center text-lg font-bold md:text-xl">数字と価値をどのように結びつけるのか？</p>
 
       <div className="flex flex-col gap-2 md:flex-row md:gap-4">
         <span className="w-fit bg-foreground px-3 py-1 text-xs font-bold tracking-widest text-background md:w-16 md:shrink-0 md:self-stretch md:py-3 md:text-center md:[writing-mode:vertical-rl]">
@@ -74,26 +74,24 @@ export function ValueNumberDiagram() {
         <span className="w-fit bg-primary px-3 py-1 text-xs font-bold tracking-widest text-primary-foreground md:w-16 md:shrink-0 md:self-stretch md:py-3 md:text-center md:[writing-mode:vertical-rl]">
           社会価値
         </span>
-        <div className="grid flex-1 items-center gap-3 rounded-lg bg-primary/10 p-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:p-6">
-          <ValueCard box={customerValue} />
-          <div className="flex justify-center gap-6 py-1 md:flex-col md:gap-5" aria-hidden="true">
-            <div className="flex flex-col items-center gap-1 text-center">
-              <ArrowLabel>感謝と共感が届く</ArrowLabel>
-              <ArrowRight className="size-6 rotate-90 text-primary md:rotate-0" />
+        <div className="flex flex-1 flex-col gap-3 rounded-lg bg-primary/10 p-4 md:p-6">
+          <div className="grid flex-1 items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+            <ValueCard box={customerValue} />
+            <div className="flex justify-center gap-6 py-1 md:flex-col md:gap-5" aria-hidden="true">
+              <div className="flex flex-col items-center gap-1 text-center">
+                <ArrowLabel>感謝と共感が届く</ArrowLabel>
+                <ArrowRight className="size-6 rotate-90 text-primary md:rotate-0" />
+              </div>
+              <div className="flex flex-col items-center gap-1 text-center">
+                <ArrowLeft className="size-6 rotate-90 text-primary md:rotate-0" />
+                <ArrowLabel>思いのこもった体験を届ける</ArrowLabel>
+              </div>
             </div>
-            <div className="flex flex-col items-center gap-1 text-center">
-              <ArrowLeft className="size-6 rotate-90 text-primary md:rotate-0" />
-              <ArrowLabel>思いのこもった体験を届ける</ArrowLabel>
-            </div>
+            <ValueCard box={employeeValue} />
           </div>
-          <ValueCard box={employeeValue} />
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2 md:flex-row md:gap-4">
-        <span aria-hidden="true" className="hidden md:block md:w-16 md:shrink-0" />
-        <div className="flex-1 bg-foreground px-5 py-4 text-center text-background">
-          <span className="text-lg font-bold tracking-widest">理念・思い</span>
+          <div className="bg-foreground px-5 py-4 text-center text-background">
+            <span className="text-lg font-bold tracking-widest">理念・思い</span>
+          </div>
         </div>
       </div>
 
