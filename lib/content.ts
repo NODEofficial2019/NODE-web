@@ -189,8 +189,6 @@ export const kpiValues = [
   },
 ]
 
-export const researchNotes = ['海外視察などによる、世界の先端アプローチの研究', 'AI・データ活用の、絶え間ない研究']
-
 export type ServiceItem = { name: string; detail?: string }
 
 export const serviceMenus: {

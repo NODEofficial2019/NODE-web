@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { ArrowDown, X } from 'lucide-react'
-import { researchNotes, serviceMenus, trialPacks, type ServiceItem } from '@/lib/content'
+import { serviceMenus, trialPacks, type ServiceItem } from '@/lib/content'
 import { NoOrphan } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
 
@@ -54,14 +54,6 @@ function AreaBox({
         ))}
       </ul>
     </div>
-  )
-}
-
-function ResearchNote({ text, className }: { text: string; className?: string }) {
-  return (
-    <p className={cn('relative z-10 text-sm leading-relaxed font-bold text-foreground/80', className)}>
-      <span className="bg-background px-1">{text}</span>
-    </p>
   )
 }
 
@@ -136,14 +128,12 @@ export function ServiceSystem() {
             <AreaBox {...employee} className="lg:col-start-1 lg:row-start-3" />
             <AreaBox {...partner} className="lg:col-start-3 lg:row-start-3" />
 
-            <ResearchNote text={researchNotes[0]} className="text-center lg:col-start-1 lg:row-start-2 lg:text-right" />
-            <ResearchNote text={researchNotes[1]} className="text-center lg:col-start-3 lg:row-start-2 lg:text-left" />
           </div>
         </div>
       </div>
 
       <figcaption id="service-system-caption" className="sr-only">
-        ウェルビーイングとサステナビリティを注力テーマに、中心の共感価値経営 方針立案ディスカッション（ユーザーリサーチ、パーパス・ブランドディスカッション、KGI・KPI立案支援）を軸として、顧客・価値づくり支援（CXコンサル）、従業員・組織づくり支援（EXコンサル）、共創・仲間づくり支援（コマーケティング・コンサル）の3つの支援を連動させる構成。海外視察などによる世界の先端アプローチの研究と、AI・データ活用の研究が、それぞれの支援を支える。
+        ウェルビーイングとサステナビリティを注力テーマに、中心の共感価値経営 方針立案ディスカッション（ユーザーリサーチ、パーパス・ブランドディスカッション、KGI・KPI立案支援）を軸として、顧客・価値づくり支援（CXコンサル）、従業員・組織づくり支援（EXコンサル）、共創・仲間づくり支援（コマーケティング・コンサル）の3つの支援を連動させる構成。
       </figcaption>
     </figure>
   )
