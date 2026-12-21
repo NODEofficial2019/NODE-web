@@ -54,7 +54,7 @@ export function PurposeContent() {
           <span className="inline-block">共にゆく</span>
         </p>
         <p className="max-w-2xl leading-relaxed font-bold text-pretty">
-          <span className="inline-block">「共感価値経営」のCX伴走者 ―</span>{' '}
+          <span className="inline-block">「共感価値経営」の伴走者 ―</span>{' '}
           <span className="inline-block">経済価値と社会価値の両立をデザインし、</span>
           <span className="inline-block">共感価値経済圏を最大化する</span>
         </p>
@@ -111,9 +111,9 @@ export function PurposeContent() {
       </section>
 
       <div className="flex flex-col gap-6">
-        <SubHeading>価値が循環する、共感価値経営のかたち</SubHeading>
+        <SubHeading>価値と数字が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できる。それを、数字で確かめながら進めます。'}</NoOrphan>
+          <NoOrphan>{'顧客・パートナー・自社（社会）の三者のあいだを巡るのは、共感という価値だけではありません。その価値は、購入や推奨、取引の拡大、売上・利益といった数字となって返ってきます。価値と数字がともに巡ることで、社会価値と経済価値は両立します。'}</NoOrphan>
         </p>
         <CycleDiagram />
       </div>

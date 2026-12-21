@@ -53,6 +53,11 @@ export function ServiceSystem() {
         <div className="flex shrink-0 flex-col gap-1 md:w-56">
           <span className="text-xs font-bold opacity-90">{`${axis.no}｜${axis.role}`}</span>
           <h3 className="text-lg leading-snug font-bold text-balance"><PhraseTitle text={axis.title} /></h3>
+          {axis.question && (
+            <p className="mt-2 border-l-2 border-primary-foreground/60 pl-3 text-sm leading-relaxed font-bold">
+              {axis.question}
+            </p>
+          )}
         </div>
         <MenuItems items={axis.items} inverted />
       </div>

@@ -37,7 +37,7 @@ export function SiteFooter() {
         <nav aria-label="パンくずリスト" className="bg-muted">
           <ol className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 py-4 text-xs">
             {trail.map((t, i) => (
-              <li key={`${t.href}-${t.label}`} className="flex items-center gap-2">
+              <li key={`${i}-${t.href}`} className="flex items-center gap-2">
                 {i > 0 && <ChevronRight className="size-3 text-muted-foreground" aria-hidden="true" />}
                 {i === trail.length - 1 ? (
                   <span aria-current="page">{t.label}</span>
