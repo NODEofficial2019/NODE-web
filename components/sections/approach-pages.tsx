@@ -1,41 +1,8 @@
 import { OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
 import { ProcessStepper } from '@/components/sections/process-stepper'
-import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
+import { RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceSystem, TrialPacks } from '@/components/sections/service-system'
 import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
-
-const themePackages = [
-  {
-    title: '事業方針・経営指標づくり',
-    desc: '目指す姿と、経済価値・顧客価値・従業員価値で何を測るかを決めます。',
-    caseIds: ['jt', 'tokyu'],
-  },
-  {
-    title: '商品体験づくり／リブランディング',
-    desc: '商品やブランドに込めた思いが、お客さまにまで伝わる体験に見直します。',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: '新規事業・サービス開発',
-    desc: 'お客さまに使い続けてもらえ、事業として成り立つサービスをつくります。',
-    caseIds: ['sumitomo', 'istyle'],
-  },
-  {
-    title: '会員・ファンとの長期関係づくり',
-    desc: '一度きりの取引ではなく、長く応援してくれるお客さまとの関係を育て、LTVを高めます。',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: 'パーパス浸透（インナーブランディング）',
-    desc: '会社の思いを、社員一人ひとりが自分の仕事の意味として受け取れるようにします。',
-    caseIds: ['tokyu'],
-  },
-  {
-    title: '企業間の共創・データ連携',
-    desc: '取引先やパートナー企業と思いとデータを共有し、共同で新しい価値と事業機会を生み出します。',
-    caseIds: ['istyle', 'jt'],
-  },
-]
 
 export function ServicesPage() {
   return (
@@ -51,26 +18,6 @@ export function ServicesPage() {
         <TextLink href="/lab/cases">事例を見る</TextLink>
       </section>
 
-      <section aria-labelledby="themes" className="flex flex-col gap-6">
-        <div id="themes">
-          <SubHeading>経営テーマ別のサービス</SubHeading>
-        </div>
-        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-          {themePackages.map((p) => (
-            <li key={p.title} className="flex flex-col gap-4 border bg-background p-6 md:p-8">
-              <span className="text-lg leading-snug font-bold text-balance md:text-xl">{p.title}</span>
-              <span className="leading-7 text-foreground/85"><NoOrphan>{p.desc}</NoOrphan></span>
-              <div className="mt-auto flex flex-col gap-3 border-t pt-4">
-                <span className="text-xs font-bold">関連事例</span>
-                <CaseLinks ids={p.caseIds} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <TextLink href="/lab/cases">すべての事例を見る</TextLink>
-      </section>
-
-      <MoreButton href="/contact">支援について相談する</MoreButton>
     </>
   )
 }
