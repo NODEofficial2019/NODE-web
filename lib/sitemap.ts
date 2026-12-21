@@ -102,7 +102,7 @@ export const sections: SiteSection[] = [
   {
     key: 'lab',
     label: 'Lab',
-    ja: 'Cases / Insights / Dialogue / News',
+    ja: 'Cases / Insights / Dialogue',
     href: '/lab',
     banner: '/images/banner-lab-top.jpg',
     eyebrow: '共感価値経済圏を、研究し言語化する場',
@@ -119,9 +119,16 @@ export const sections: SiteSection[] = [
       {
         slug: 'insights',
         group: 'Insights ― 共感価値研究',
-        label: '研究・レポート',
+        label: '研究・レポート一覧',
         catch: '共感が価値になる理由を、研究で確かめる',
-        summary: '調査レポート、コラム、視察レポート、対談。人の心の動きと市場の変化から、共感が新しい事業とサービスを生む仕組みを探る研究メディアです。',
+        summary: '調査レポート、コラム、視察レポート。人の心の動きと市場の変化から、共感が新しい事業とサービスを生む仕組みを探る研究メディアです。',
+      },
+      {
+        slug: 'dialogue',
+        group: 'Dialogue',
+        label: '対談一覧',
+        catch: '考え方と実践を、対話から深める',
+        summary: '有識者との対談と、支援企業との対談。共感価値経営の考え方と、実装の現場で起きたことを語り合います。',
       },
     ],
   },

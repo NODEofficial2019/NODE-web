@@ -5,7 +5,6 @@ import { SectionIndex } from '@/components/site/page-shells'
 import { CasePickup, OriginTag } from '@/components/sections/home-blocks'
 import { InsightsList, WellbeingLabSection } from '@/components/sections/insights-block'
 import { LabTabs } from '@/components/sections/lab-tabs'
-import { NewsTopics } from '@/components/sections/news-topics'
 import { MoreButton, NoOrphan, TextLink } from '@/components/site/ui-parts'
 
 const section = getSection('lab')
@@ -61,7 +60,7 @@ function OriginGroup({ origin }: { origin: CaseOrigin }) {
       ) : (
         <div className="flex flex-col gap-3 bg-muted p-6">
           <p className="text-sm leading-relaxed">
-            <NoOrphan>{'社会起点の事例は、現在まとめています。地域・大学との連携などの取り組みは、News でもお知らせしています。'}</NoOrphan>
+            <NoOrphan>{'社会起点の事例は、現在まとめています。地域・大学との連携などの取り組みについては、お気軽にお問い合わせください。'}</NoOrphan>
           </p>
           <TextLink href="/contact">取り組みについて問い合わせる</TextLink>
         </div>
@@ -96,7 +95,7 @@ export default function LabIndex() {
           <PanelIntro>{'人と市場の変化を調べ、共感価値経済圏の成功パターンを言葉にしていきます。'}</PanelIntro>
           <TypeChips label="研究・調査の種類" items={insightTypes} />
           <InsightsList excludeKinds={['対談']} />
-          <MoreButton href="/lab/insights">研究・レポートを見る</MoreButton>
+          <MoreButton href="/lab/insights">研究・レポート一覧を見る</MoreButton>
         </>
       ),
     },
@@ -116,17 +115,7 @@ export default function LabIndex() {
             ))}
           </ul>
           <InsightsList kinds={['対談']} />
-        </>
-      ),
-    },
-    {
-      id: 'news',
-      label: 'News',
-      ja: 'お知らせ',
-      content: (
-        <>
-          <PanelIntro>{'イベント登壇やプレスリリースなど、NODEの最新のお知らせです。'}</PanelIntro>
-          <NewsTopics />
+          <MoreButton href="/lab/dialogue">対談一覧を見る</MoreButton>
         </>
       ),
     },
