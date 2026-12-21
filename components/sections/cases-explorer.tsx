@@ -5,6 +5,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { cases, domains, focusThemes, type CaseItem, type ThemeId } from '@/lib/content'
+import { OriginTag } from '@/components/sections/home-blocks'
 import { cn } from '@/lib/utils'
 
 function FilterRow<T extends string | number>({
@@ -74,6 +75,7 @@ export function CaseCard({ item }: { item: CaseItem }) {
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2">
             <p className="flex flex-wrap gap-2 text-xs">
+              <OriginTag origin={item.origin} />
               {item.themes.map((t) => (
                 <span key={t} className="bg-primary px-2 py-0.5 font-bold text-primary-foreground">
                   {focusThemes.find((f) => f.id === t)?.label}

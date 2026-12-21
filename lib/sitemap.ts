@@ -104,7 +104,7 @@ export const sections: SiteSection[] = [
   {
     key: 'lab',
     label: 'Lab',
-    ja: 'Insights / Cases',
+    ja: 'Cases / Insights / Dialogue / News',
     href: '/lab',
     banner: '/images/banner-lab-top.jpg',
     eyebrow: '共感価値経済圏を、研究し言語化する場',

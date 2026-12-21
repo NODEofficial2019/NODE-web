@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { cases, domains, focusThemes, type CaseItem } from '@/lib/content'
+import { caseOrigins, cases, domains, focusThemes, type CaseItem } from '@/lib/content'
 import { casesHref } from '@/components/sections/related-cases'
+import { OriginTag } from '@/components/sections/home-blocks'
 import { PartyChain } from '@/components/sections/cases-explorer'
 import { SubHeading, NoOrphan } from '@/components/site/ui-parts'
 
@@ -63,6 +64,13 @@ export function CaseDetail({ item }: { item: CaseItem }) {
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-bold text-muted-foreground">クライアント</dt>
           <dd>{item.client}</dd>
+        </div>
+        <div className="flex flex-col gap-1">
+          <dt className="text-xs font-bold text-muted-foreground">アプローチ</dt>
+          <dd className="flex flex-wrap items-center gap-2">
+            <OriginTag origin={item.origin} />
+            {`${caseOrigins[item.origin].title}（${caseOrigins[item.origin].balance}）`}
+          </dd>
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-bold text-muted-foreground">共感のテーマ</dt>

@@ -10,8 +10,21 @@ const barlowCondensed = Barlow_Condensed({
   variable: '--font-barlow-condensed',
 })
 
-export function InsightsList({ limit, featured = false }: { limit?: number; featured?: boolean }) {
-  const items = limit ? insights.slice(0, limit) : insights
+export function InsightsList({
+  limit,
+  featured = false,
+  kinds,
+  excludeKinds,
+}: {
+  limit?: number
+  featured?: boolean
+  kinds?: string[]
+  excludeKinds?: string[]
+}) {
+  const filtered = insights.filter(
+    (item) => (!kinds || kinds.includes(item.kind)) && (!excludeKinds || !excludeKinds.includes(item.kind)),
+  )
+  const items = limit ? filtered.slice(0, limit) : filtered
   return (
     <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => {

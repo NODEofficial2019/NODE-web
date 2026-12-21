@@ -1,7 +1,7 @@
 export const mainNav = [
   { label: 'Purpose', sub: '共感価値経営について', href: '/purpose/purpose' },
   { label: 'Approach', sub: 'パーパスを事業成果へ', href: '/approach' },
-  { label: 'Lab', sub: 'Insights / Cases', href: '/lab' },
+  { label: 'Lab', sub: 'Cases / Insights / Dialogue / News', href: '/lab' },
   { label: 'Community', sub: 'ともにゆく仲間', href: '/community' },
 ]
 
