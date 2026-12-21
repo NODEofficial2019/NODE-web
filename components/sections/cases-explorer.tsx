@@ -148,7 +148,7 @@ export function CasesExplorer({
       {showFilter && (
         <div className="flex flex-col gap-4 bg-muted p-5 md:p-6">
           <FilterRow
-            label="共感のテーマ"
+            label="注力テーマ"
             options={focusThemes.map((t) => ({ value: t.id, label: t.label }))}
             value={theme}
             onChange={setTheme}

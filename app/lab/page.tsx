@@ -92,7 +92,7 @@ export default function LabIndex() {
       ja: '研究・調査',
       content: (
         <>
-          <PanelIntro>{'人と市場の変化を調べ、共感価値経済圏の成功パターンを言葉にしていきます。'}</PanelIntro>
+          <PanelIntro>{'人と市場の変化を調べ、ウェルビーイングとサステナビリティを経済価値につなげる道筋を言葉にしていきます。'}</PanelIntro>
           <TypeChips label="研究・調査の種類" items={insightTypes} />
           <InsightsList excludeKinds={['対談']} />
           <MoreButton href="/lab/insights">研究・レポート一覧を見る</MoreButton>
@@ -105,7 +105,7 @@ export default function LabIndex() {
       ja: '対談',
       content: (
         <>
-          <PanelIntro>{'考え方を語る対談と、実装を語る対談の2つがあります。'}</PanelIntro>
+          <PanelIntro>{'ウェルビーイングとサステナビリティを事業にする考え方を語る対談と、実装を語る対談の2つがあります。'}</PanelIntro>
           <ul className="grid gap-4 md:grid-cols-2">
             {dialogueTypes.map((type) => (
               <li key={type.title} className="flex flex-col gap-2 bg-muted p-5">

@@ -88,11 +88,11 @@ export const focusThemes = [
     tag: 'ウェルビーイング',
   },
   {
-    id: 'cocreation',
-    label: '共創',
-    service: '共創による事業・サービス創造支援',
-    desc: '1社だけでは届けられない価値がある。企業・業界・組織の枠を越え、思いを共有する仲間とともに新しい価値をつくる。',
-    tag: '共創',
+    id: 'sustainability',
+    label: 'サステナビリティ',
+    service: 'サステナビリティ事業創造支援',
+    desc: '環境や社会のしくみを壊さず、人の幸せを持続的につくり続ける。その営みを、続けられる事業とサービスに変えていく。',
+    tag: 'サステナビリティ',
   },
 ] as const
 
@@ -373,7 +373,7 @@ export const cases: CaseItem[] = [
     client: '住友生命保険相互会社',
     title: '保険を「健康に寄り添い続ける存在」へ。信頼から生まれた、新しい顧客体験',
     image: '/images/4498_image.jpeg',
-    themes: ['wellbeing'],
+    themes: ['wellbeing', 'sustainability'],
     domains: [1, 2],
     summary:
       '健康増進型保険「Vitality」を、お客さまの健康に人として寄り添い続けるサービスへ。社員とお客さまの信頼関係を起点に、新しいカスタマーサクセスのかたちを共創しました。',
@@ -430,7 +430,7 @@ export const cases: CaseItem[] = [
     client: '日本たばこ産業株式会社',
     title: '顧客と事業部、経営を一つの顧客像でつなぐ「共創のハブ」を社内に生み出す',
     image: '/images/2514_image.jpeg',
-    themes: ['cocreation'],
+    themes: ['sustainability'],
     domains: [3, 4],
     summary:
       '部門を越えて顧客への共感を共有し、事業部と経営がともに意思決定できる組織へ。社内のキーパーソンとともに、新しいチームを立ち上げました。',
@@ -456,7 +456,7 @@ export const cases: CaseItem[] = [
     client: 'アイスタイル×NODE',
     title: '生活者とブランドが共感でつながる、共創マーケティングの新会社を立ち上げる',
     image: '/images/6779_image.jpeg',
-    themes: ['cocreation'],
+    themes: ['wellbeing', 'sustainability'],
     domains: [1, 2, 4],
     summary:
       '生活者の思いや感性をブランドが受け止め、ともに商品や体験を磨いていく。その共創を事業にするため、アイスタイルとNODEで新会社を共同設立しました。',
@@ -477,7 +477,7 @@ export const cases: CaseItem[] = [
   },
 ]
 
-export const insightThemes = ['共感価値経済圏', 'ウェルビーイング', '心の動きの研究', '共創・コマーケティング'] as const
+export const insightThemes = ['ウェルビーイング', 'サステナビリティ', 'ウェルビーイング × サステナビリティ'] as const
 
 export const insights: {
   kind: string
@@ -490,7 +490,7 @@ export const insights: {
 }[] = [
   {
     kind: '調査レポート',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/',
     title: '生活者の「心の動き」から読む、次の市場の兆し',
     summary:
@@ -499,7 +499,7 @@ export const insights: {
   },
   {
     kind: 'コラム',
-    theme: '共創・コマーケティング',
+    theme: 'ウェルビーイング × サステナビリティ',
     url: 'https://node-labo.com/column/19/',
     title: '“Co-Marketing”という新しい打ち手 ― 単体CXの限界を超える',
     summary: '1社だけの顧客体験改善には限界がある。思いの近い企業どうしが体験を持ち寄る、共感価値経済圏の広げ方を考えます。',
@@ -508,7 +508,7 @@ export const insights: {
   },
   {
     kind: '視察レポート',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/18/',
     title: '熱を生む国の“お店”から考える、これからの買い物体験 ― 韓国視察現地レポート',
     summary: '人が集まり、熱が生まれる売り場には何があるのか。現地の店舗から、共感が購買につながる体験の条件を探ります。',
@@ -517,7 +517,7 @@ export const insights: {
   },
   {
     kind: 'コラム',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/14/',
     title: 'AI時代に効果的なUX設計の3ステップ ― ユーザニーズを外さない秘訣',
     summary: '合理性がコモディティ化するAI時代に、言葉にならない顧客の本音をどう捉え、体験の設計に活かすか。',
@@ -526,7 +526,7 @@ export const insights: {
   },
   {
     kind: '対談',
-    theme: '共感価値経済圏',
+    theme: 'サステナビリティ',
     url: 'https://node-labo.com/column/13/',
     title: 'サステナビリティをどうマネタイズするのか ― 金 均 × 菱木信介',
     summary: '社会価値と経済価値は、どうすれば両立できるのか。サステナビリティを事業の成果につなげる道筋を語り合います。',

@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
-import { caseOrigins, cases, domains, focusThemes, type CaseItem } from '@/lib/content'
-import { casesHref } from '@/components/sections/related-cases'
+import { caseOrigins, cases, focusThemes, type CaseItem } from '@/lib/content'
 import { OriginTag } from '@/components/sections/home-blocks'
 import { PartyChain } from '@/components/sections/cases-explorer'
 import { SubHeading, NoOrphan } from '@/components/site/ui-parts'
@@ -73,12 +72,10 @@ export function CaseDetail({ item }: { item: CaseItem }) {
           </dd>
         </div>
         <div className="flex flex-col gap-1">
-          <dt className="text-xs font-bold text-muted-foreground">共感のテーマ</dt>
+          <dt className="text-xs font-bold text-muted-foreground">注力テーマ</dt>
           <dd className="flex flex-wrap gap-x-3 gap-y-1">
             {item.themes.map((t) => (
-              <Link key={t} href={casesHref({ theme: t })} className="hover:text-primary hover:underline">
-                {focusThemes.find((f) => f.id === t)?.label}
-              </Link>
+              <span key={t}>{focusThemes.find((f) => f.id === t)?.label}</span>
             ))}
           </dd>
         </div>
@@ -91,19 +88,10 @@ export function CaseDetail({ item }: { item: CaseItem }) {
         </div>
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-bold text-muted-foreground">支えたアプローチ</dt>
-          <dd className="flex flex-col gap-2">
-            <span className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
-              {item.supports.map((s) => (
-                <span key={s}>{`#${s}`}</span>
-              ))}
-            </span>
-            <span className="flex flex-wrap gap-x-3 gap-y-1">
-              {item.domains.map((id) => (
-                <Link key={id} href={casesHref({ domain: id })} className="text-xs text-primary hover:underline">
-                  {`${domains.find((d) => d.id === id)?.title}の事例`}
-                </Link>
-              ))}
-            </span>
+          <dd className="flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
+            {item.supports.map((s) => (
+              <span key={s}>{`#${s}`}</span>
+            ))}
           </dd>
         </div>
       </dl>
