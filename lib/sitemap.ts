@@ -52,7 +52,7 @@ export const sections: SiteSection[] = [
     children: [
       {
         slug: 'purpose',
-        label: 'パーパス',
+        label: 'Purpose',
         catch: '人の思いから、価値が巡る経営へ',
         summary: 'NODEはなぜ存在するのか。企業と働く人の思いが、顧客・パートナー・社会の共感を呼び、新しい事業とサービスとなって巡っていく ― 私たちが信じる経営のかたちと、その背景にある思想をお伝えします。',
       },

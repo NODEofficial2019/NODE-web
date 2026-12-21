@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, SubHeading, NoOrphan } from '@/components/site/ui-parts'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
-import { companyProfile } from '@/lib/content'
 
 const backgrounds = [
   {
@@ -44,12 +43,6 @@ const walls = [
 const bridges = [
   { from: '経済価値', to: '社会価値', title: '事業起点', body: '既存の事業に、社会への価値を組み込んでいく。' },
   { from: '社会価値', to: '経済的な持続性', title: '社会起点', body: '社会のための活動を、続けられる収益モデルへ変えていく。' },
-]
-
-const firmContrast = [
-  { axis: 'チームのつくり方', closed: '社内の固定チームで対応する', open: 'テーマごとに、社内外の専門家が集まる' },
-  { axis: '知恵の扱い方', closed: 'ノウハウを自社に抱え込む', open: '協働を通じて、クライアントと共有する' },
-  { axis: 'ゴール', closed: '正解を納品して終わる', open: 'クライアントが自走できる状態をつくる' },
 ]
 
 export function PurposeContent() {
@@ -160,49 +153,6 @@ export function PurposeContent() {
         </p>
       </div>
 
-      <section aria-labelledby="firm-heading" className="flex flex-col gap-6">
-        <div id="firm-heading">
-          <SubHeading>Open Community Firm ― 社内外の知恵をつなぐ組織</SubHeading>
-        </div>
-        <p className="prose-width leading-8">
-          <NoOrphan>{'NODEは、従来のクローズドなコンサルティングファームとは違う形を選んでいます。経営テーマに合わせて社内外の知恵をつなぎ、クライアントと一緒に事業をつくります。'}</NoOrphan>
-        </p>
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
-            <caption className="sr-only">従来のファームとオープンコミュニティ型ファームの比較</caption>
-            <thead>
-              <tr className="border-b-2 border-primary">
-                <th scope="col" className="w-36 py-3 pr-4 font-bold">観点</th>
-                <th scope="col" className="py-3 pr-4 font-bold text-muted-foreground">従来のファーム</th>
-                <th scope="col" className="py-3 font-bold text-primary">NODE</th>
-              </tr>
-            </thead>
-            <tbody>
-              {firmContrast.map((row) => (
-                <tr key={row.axis} className="border-b">
-                  <th scope="row" className="py-4 pr-4 font-bold">{row.axis}</th>
-                  <td className="py-4 pr-4 leading-relaxed text-muted-foreground">{row.closed}</td>
-                  <td className="py-4 leading-relaxed font-bold">{row.open}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section aria-labelledby="profile-heading" className="flex flex-col gap-6">
-        <div id="profile-heading">
-          <SubHeading>会社概要</SubHeading>
-        </div>
-        <dl className="flex flex-col border-t">
-          {companyProfile.map((row) => (
-            <div key={row.term} className="flex flex-col gap-1 border-b py-4 md:flex-row md:gap-8">
-              <dt className="shrink-0 text-sm font-bold md:w-36">{row.term}</dt>
-              <dd className="text-sm leading-relaxed">{row.desc}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
     </>
   )
 }
@@ -223,6 +173,14 @@ const expansions = [
     body: '利害関係と共感を組み合わせ、リテールメディアやコマーケティングで広げる。',
   },
 ]
+
+function FlowArrow() {
+  return (
+    <li aria-hidden="true" className="flex justify-center text-primary lg:items-center">
+      <ArrowRight className="size-5 rotate-90 lg:rotate-0" />
+    </li>
+  )
+}
 
 function ExpansionCard({ item }: { item: (typeof expansions)[number] }) {
   return (
@@ -319,35 +277,36 @@ export function EmpathyEconomyContent() {
           <NoOrphan>{'熱源になるのは、社内と社外にまたがる「思いを共有するコミュニティ」です。そこから、お客さまとの関係（BtoC）と取引先との関係（BtoB）の両方向へ、熱量と経済的な成果が広がっていきます。'}</NoOrphan>
         </p>
         <figure aria-labelledby="mechanism-caption" className="flex flex-col gap-4">
-          <div className="grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)]">
-            <div className="order-3 flex md:order-1">
+          <ol
+            aria-label="着火からコミュニティ、BtoC・BtoBの拡大、共感経路のデザインへ進む流れ"
+            className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,0.8fr)_auto_minmax(0,1fr)_auto_minmax(0,1.3fr)_auto_minmax(0,0.9fr)]"
+          >
+            <li className="flex flex-col items-center justify-center gap-1 border border-dashed border-primary p-4 text-center">
+              <span className="text-xs font-bold text-muted-foreground">STEP 1</span>
+              <span className="font-bold text-primary">パーパス・リーダーシップによる着火</span>
+            </li>
+            <FlowArrow />
+            <li className="flex flex-col items-center justify-center gap-2 bg-primary p-5 text-center text-primary-foreground">
+              <span className="text-xs font-bold opacity-90">STEP 2｜共感経済圏の熱源</span>
+              <span className="text-lg leading-snug font-bold">思いを共有するコミュニティ</span>
+              <span className="border border-primary-foreground/60 px-2 py-0.5 text-xs font-bold">社内 ＋ 社外</span>
+            </li>
+            <FlowArrow />
+            <li className="flex flex-col gap-2">
+              <span className="text-center text-xs font-bold text-primary">STEP 3｜両方向へ広がる</span>
               <ExpansionCard item={expansions[0]} />
-            </div>
-            <div aria-hidden="true" className="order-2 flex justify-center text-primary md:items-center">
-              <ArrowRight className="size-5 rotate-90 md:rotate-180" />
-            </div>
-            <div className="order-1 flex flex-col gap-2 md:order-3">
-              <div className="border border-dashed border-primary px-4 py-3 text-center text-sm font-bold text-primary">
-                パーパス・リーダーシップによる着火
-              </div>
-              <div aria-hidden="true" className="flex justify-center text-primary">
-                <ArrowRight className="size-4 rotate-90" />
-              </div>
-              <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-primary p-5 text-center text-primary-foreground">
-                <span className="text-xs font-bold opacity-90">共感経済圏の熱源</span>
-                <span className="text-lg leading-snug font-bold md:text-xl">思いを共有するコミュニティ</span>
-                <span className="border border-primary-foreground/60 px-2 py-0.5 text-xs font-bold">社内 ＋ 社外</span>
-              </div>
-            </div>
-            <div aria-hidden="true" className="order-4 flex justify-center text-primary md:items-center">
-              <ArrowRight className="size-5 rotate-90 md:rotate-0" />
-            </div>
-            <div className="order-5 flex">
               <ExpansionCard item={expansions[1]} />
-            </div>
-          </div>
-          <figcaption id="mechanism-caption" className="border-t-2 border-primary pt-4 text-center text-lg leading-relaxed font-bold text-balance">
-            商品・サービスが届くだけでなく、思いが伝わる「共感経路」のデザインとマネジメントへ
+            </li>
+            <FlowArrow />
+            <li className="flex flex-col items-center justify-center gap-2 border-2 border-primary bg-muted p-5 text-center">
+              <span className="text-xs font-bold text-primary">STEP 4｜目指す姿</span>
+              <span className="leading-relaxed font-bold text-balance">
+                商品・サービスが届くだけでなく、思いが伝わる「共感経路」のデザインとマネジメントへ
+              </span>
+            </li>
+          </ol>
+          <figcaption id="mechanism-caption" className="sr-only">
+            パーパス・リーダーシップで着火し、社内外の思いを共有するコミュニティが熱源となり、BtoCとBtoBの両方向へ広がって、思いが伝わる共感経路のデザインとマネジメントにつながる。
           </figcaption>
         </figure>
       </section>
