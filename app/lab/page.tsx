@@ -79,7 +79,7 @@ export default function LabIndex() {
       content: (
         <>
           <PanelIntro>
-            {'社会価値と経済価値のどちらから始めたかで、2つの切り口に分けています。既存の事業に社会価値を組み込む「事業起点」と、社会活動を続けられる収益モデルへ変える「社会起点」です。'}
+            {'社会価値と経済価値のどちらから始めたかで、2つの切り口に分けてご紹介。既存の事業に社会価値を組み込む「事業起点」と、社会活動を続けられる収益モデルへ変える「社会起点」のご支援事例です。'}
           </PanelIntro>
           <OriginGroup origin="economic" />
           <OriginGroup origin="social" />
