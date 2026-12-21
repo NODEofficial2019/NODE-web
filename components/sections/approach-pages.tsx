@@ -1,4 +1,4 @@
-import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
+import { OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceSystem, TrialPacks } from '@/components/sections/service-system'
@@ -115,10 +115,6 @@ export function HowWeWorkPage() {
         </div>
         <OpenCommunityContent />
         <TextLink href="/community">ともにゆく仲間（Community）を見る</TextLink>
-      </section>
-
-      <section className="flex flex-col gap-6">
-        <CxExContent />
       </section>
 
       <section aria-labelledby="strengths" className="flex flex-col gap-6">
