@@ -107,7 +107,7 @@ export const sections: SiteSection[] = [
     banner: '/images/banner-lab-top.jpg',
     eyebrow: '共感価値経済圏を、研究し言語化する場',
     title: '共感を起点に、事業とサービスの可能性をひらく。',
-    lead: '事例（Cases）、研究・調査（Insights）、対談（Dialogue）、お知らせ（News）を通じて、社会価値と経済価値を両立させる方法を探ります。Well-living Lab「すべての人が活きる社会へ」とも連動しています。',
+    lead: '顧客・パートナー・社会のあいだにどんな共感が生まれ、どんな新しい事業・サービスが創られたのか。クライアントとの共創の実例と、それを裏づける人と市場の研究をお届けします。',
     children: [
       {
         slug: 'cases',
