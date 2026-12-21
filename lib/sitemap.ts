@@ -82,7 +82,7 @@ export const sections: SiteSection[] = [
       {
         slug: 'services',
         label: '支援領域',
-        catch: 'ユーザーリサーチを起点に、4つのメニューで支援する',
+        catch: '注力テーマ×支援領域',
         summary: '中心にある共感価値経営の方針を、お客さま・社員・パートナーの3つの切り口から動かす、4つのメニューで支援します。',
       },
       {
