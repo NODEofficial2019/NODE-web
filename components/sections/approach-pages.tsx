@@ -45,7 +45,7 @@ export function ServicesPage() {
           <SubHeading>注力テーマ×支援領域</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'注力テーマは「ウェルビーイング × サステナビリティ（持続的な幸せ）」。事業創造や共創は、このテーマを経済価値に変えるための手段です。すべての起点はユーザーリサーチ。中心に「どんな人たちに・どんな共感を・どんな数字で達成するか」という方針を置き、それを動かすお客さま・社員・パートナーの3つの切り口で支援します。'}</NoOrphan>
+          <NoOrphan>{'NODEの注力テーマは「ウェルビーイング × サステナビリティ」。このテーマを経済価値に変えていくために、リサーチを起点に方針立案ディスカッションで方針をそろえ、顧客・価値づくり、従業員・組織づくり、共創・仲間づくりの3つの領域で支援します。'}</NoOrphan>
         </p>
         <ServiceSystem />
         <TextLink href="/lab/cases">事例を見る</TextLink>
