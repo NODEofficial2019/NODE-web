@@ -682,7 +682,7 @@ export const nodeGroups: {
   {
     id: 'consultants',
     side: 'core',
-    title: 'NODEメンバー',
+    title: 'コンサルタント',
     short: 'メンバー',
     desc: '経営と現場の間に立ち、クライアントの社員とともに汗をかきながら、共感価値経営への変革を成果まで運びます。',
     members: [
@@ -747,7 +747,7 @@ export const nodeGroups: {
     id: 'social-entrepreneurs',
     side: 'social',
     title: '社会起業家ネットワーク',
-    short: 'Well-living Lab',
+    short: 'Well-living Lab（社会起業家ネットワーク）',
     desc: '社会課題に向き合う起業家・実践者・研究者が集まるコミュニティの場です。ここで生まれる問いと知見が、NODEの支援の源泉になります。',
     members: [],
   },
