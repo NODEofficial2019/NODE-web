@@ -258,7 +258,6 @@ export const processPhases: {
   node: string
   client: string
   topics?: string[]
-  trial?: string
 }[] = [
   {
     stage: 'vision',
@@ -271,14 +270,12 @@ export const processPhases: {
       '社会価値への投資を、どう成果として測り説明するか',
       '社内の誰を、どう巻き込むべきか',
     ],
-    trial: '経営課題・仮説ディスカッション／経営層向け勉強会',
   },
   {
     stage: 'vision',
     title: '現状把握・ユーザーリサーチ',
     node: '経営層・社員・お客さまの声を聞き、共感が生まれている所と止まっている所を可視化',
     client: '経営と現場が、同じ事実をもとに課題を語れている',
-    trial: '2週間クイック顧客理解調査',
   },
   {
     stage: 'vision',
@@ -291,7 +288,6 @@ export const processPhases: {
     title: 'プロトタイピング',
     node: '新しい体験や業務を、AIも使ってすばやく試作し、お客さまと社員の反応で磨き込む',
     client: '仮説を自分たちで立て、反応から学ぶ進め方を体感している',
-    trial: '3週間クイックプロトタイプ開発＆検証',
   },
   {
     stage: 'proof',
@@ -310,7 +306,6 @@ export const processPhases: {
     title: '自走化・継続改善',
     node: '改善サイクルの業務設計と、実践を通じた人材育成（PBL・OJT）で、自分たちで回せる状態をつくる',
     client: '生まれた価値を確かめながら、自分たちで改善を回し続けている',
-    trial: '4週間クイックPBL（課題解決型の研修）',
   },
 ]
 

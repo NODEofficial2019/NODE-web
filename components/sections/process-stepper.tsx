@@ -73,13 +73,6 @@ export function ProcessStepper() {
             </ul>
           </div>
         )}
-        {phase.trial && (
-          <p className="prose-width text-sm leading-relaxed md:col-span-2">
-            <span className="mr-2 text-xs font-bold text-primary">小さく始めるなら</span>
-            {phase.trial}
-          </p>
-        )}
-
       </div>
 
       <div className="flex items-center justify-between">
