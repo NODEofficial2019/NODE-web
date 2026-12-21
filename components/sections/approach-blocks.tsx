@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, SubHeading, NoOrphan } from '@/components/site/ui-parts'
 import { CycleDiagram } from '@/components/sections/cycle-diagram'
+import { companyProfile } from '@/lib/content'
 
 const backgrounds = [
   {
@@ -23,45 +24,103 @@ const eras = [
   { era: 'これから', focus: '共感・情熱の経営', assets: 'パーパス・人的資本・コミュニティ' },
 ]
 
+const walls = [
+  {
+    tone: 'economic',
+    label: 'ビジネス活動',
+    sub: '経済活動の増幅',
+    wall: '数字のためだけに働く虚しさ',
+    body: '売上や利益は欠かせない。けれど、その先が誰かのお金儲けだけなら、働く人もお客さまも意味を感じられなくなります。',
+  },
+  {
+    tone: 'social',
+    label: '社会活動',
+    sub: '人の幸せの増幅',
+    wall: '続けられない、という壁',
+    body: '人の幸せのための活動も、無償の頑張りに頼れば燃え尽き、資金が尽きれば続けられません。',
+  },
+] as const
+
+const bridges = [
+  { from: '経済価値', to: '社会価値', title: '事業起点', body: '既存の事業に、社会への価値を組み込んでいく。' },
+  { from: '社会価値', to: '経済的な持続性', title: '社会起点', body: '社会のための活動を、続けられる収益モデルへ変えていく。' },
+]
+
+const firmContrast = [
+  { axis: 'チームのつくり方', closed: '社内の固定チームで対応する', open: 'テーマごとに、社内外の専門家が集まる' },
+  { axis: '知恵の扱い方', closed: 'ノウハウを自社に抱え込む', open: '協働を通じて、クライアントと共有する' },
+  { axis: 'ゴール', closed: '正解を納品して終わる', open: 'クライアントが自走できる状態をつくる' },
+]
+
 export function PurposeContent() {
   return (
     <>
       <ContentBlock className="items-center text-center">
         <p className="text-2xl leading-snug font-bold text-primary md:text-3xl">
           <span className="inline-block">わが未知をゆく人と、</span>
-          <span className="inline-block">ともにゆく</span>
+          <span className="inline-block">共にゆく</span>
         </p>
-        <p className="max-w-2xl text-sm leading-relaxed text-pretty">
-          <NoOrphan>{'前例のない変革に挑む経営者や事業責任者の隣で、ともに考え、ともに汗をかき、成果が出るまで歩みを止めない。ともにゆく先は、共感価値経済圏です。'}</NoOrphan>
+        <p className="max-w-2xl leading-relaxed font-bold text-pretty">
+          <span className="inline-block">「共感価値経営」のCX伴走者 ―</span>{' '}
+          <span className="inline-block">経済価値と社会価値の両立をデザインし、</span>
+          <span className="inline-block">共感価値経済圏を最大化する</span>
         </p>
       </ContentBlock>
 
       <div className="flex flex-col items-center gap-5 text-center">
         <h1 className="text-2xl leading-snug font-bold text-balance md:text-3xl">
-          <span className="inline-block">共感でつながり、価値が巡るほど、</span>
-          <span className="inline-block">新しい事業が生まれる。</span>
+          <span className="inline-block">社会価値と経済価値を、</span>
+          <span className="inline-block">どう両立するか。</span>
         </h1>
         <p className="prose-width leading-8 text-pretty">
-          <NoOrphan>{'顧客・パートナー・社会が共感でつながり、価値を循環させながら、ともに新しい事業とサービスを創造していく。NODEは、この「共感価値経営」を企業とともに実現するために存在しています。'}</NoOrphan>
+          <NoOrphan>{'企業経営に、売上・利益・KGI/KPIといった数字は欠かせません。一方で、数字だけを追いかけると、社員もお客さまも虚しさを感じてしまう時代です。相反しがちなこの2つに、どう折り合いをつけ、両立させるか。それがNODEの主題です。'}</NoOrphan>
         </p>
       </div>
 
-      <div className="flex flex-col gap-6">
-        <SubHeading>私たちが向き合う、根源的な問い</SubHeading>
-        <p className="prose-width text-lg leading-relaxed font-bold text-balance md:text-xl">
-          企業は、経済的な合理性だけを追い求める組織ではない。
-          <br className="hidden md:block" />
-          人々の幸せを広く生み出すための組織である。
-        </p>
-        <p className="prose-width leading-8">
-          <NoOrphan>{'では、AIが当たり前になり、物価も働き方も大きく変わるこの時代に、人々の幸せをつくる経営とはどのような経営なのか。NODEは、2019年の創業以来この問いに向き合い、その答えのひとつが「共感価値経営」だと考えています。'}</NoOrphan>
-        </p>
-      </div>
+      <section aria-labelledby="walls-heading" className="flex flex-col gap-6">
+        <div id="walls-heading">
+          <SubHeading>根源的な問い ― 両極にある、2つの壁</SubHeading>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {walls.map((w) => (
+            <li
+              key={w.label}
+              className={`flex flex-col gap-3 border-t-4 bg-muted p-6 md:p-8 ${w.tone === 'economic' ? 'border-secondary' : 'border-accent'}`}
+            >
+              <p className="flex flex-wrap items-baseline gap-x-2">
+                <span className={`text-lg font-bold ${w.tone === 'economic' ? 'text-secondary' : 'text-accent'}`}>{w.label}</span>
+                <span className="text-sm text-muted-foreground">{`（${w.sub}）`}</span>
+              </p>
+              <h3 className="text-xl leading-snug font-bold">{w.wall}</h3>
+              <p className="text-sm leading-relaxed"><NoOrphan>{w.body}</NoOrphan></p>
+            </li>
+          ))}
+        </ul>
+        <div className="flex flex-col gap-5 border-2 border-primary p-6 md:p-8">
+          <p className="text-sm font-bold text-primary">NODEの役割</p>
+          <p className="text-lg leading-relaxed font-bold text-balance md:text-xl">
+            経済的な合理性を否定するのではなく、両極をつなぎ、価値と経済がともに循環・拡大する経営をつくる。
+          </p>
+          <ul className="grid gap-3 md:grid-cols-2">
+            {bridges.map((b) => (
+              <li key={b.title} className="flex flex-col gap-2 bg-muted p-5">
+                <span className="text-sm font-bold text-primary">{b.title}</span>
+                <span className="flex flex-wrap items-center gap-2 font-bold">
+                  {b.from}
+                  <ArrowRight className="size-4 text-primary" aria-label="から" />
+                  {b.to}
+                </span>
+                <span className="text-sm leading-relaxed"><NoOrphan>{b.body}</NoOrphan></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       <div className="flex flex-col gap-6">
-        <SubHeading>NODEが信じる、価値が循環する経営のかたち</SubHeading>
+        <SubHeading>価値が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。私たちは、社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できると信じています。'}</NoOrphan>
+          <NoOrphan>{'顧客・パートナー・自社（社会）の三者が、価値を循環させながらともに成長していく。社会価値と経済価値はどちらかを選ぶものではなく、ひとつの循環として両立できる。それを、数字で確かめながら進めます。'}</NoOrphan>
         </p>
         <CycleDiagram />
       </div>
@@ -101,52 +160,80 @@ export function PurposeContent() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-6">
-        <SubHeading>NODEが存在する理由</SubHeading>
-        <p className="text-lg leading-relaxed font-bold text-balance text-primary md:text-xl">
-          人と人との意思をつなぎ、社会を変える
+      <section aria-labelledby="firm-heading" className="flex flex-col gap-6">
+        <div id="firm-heading">
+          <SubHeading>Open Community Firm ― 社内外の知恵をつなぐ組織</SubHeading>
+        </div>
+        <p className="prose-width leading-8">
+          <NoOrphan>{'NODEは、従来のクローズドなコンサルティングファームとは違う形を選んでいます。経営テーマに合わせて社内外の知恵をつなぎ、クライアントと一緒に事業をつくります。'}</NoOrphan>
         </p>
-        <p className="prose-width leading-loose">
-          <NoOrphan>{'日本企業がパーパス経営の時代の扉を開け、新しい世代が「お金のため」だけでなく「人のため」に働くことを、当たり前の選択肢として持てる時代をつくる。それが、NODEが存在する理由です。'}</NoOrphan>
-        </p>
-        <p className="prose-width leading-loose">
-          <NoOrphan>{'その道のりは決して平坦ではありません。けれど私たちにとってそれは、営利のための事業ではなく、存在意義そのものです。前例のない道に挑む人の隣で、小さな、しかし粘り強い一歩を踏み出し続けます。'}</NoOrphan>
-        </p>
-      </div>
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-sm">
+            <caption className="sr-only">従来のファームとオープンコミュニティ型ファームの比較</caption>
+            <thead>
+              <tr className="border-b-2 border-primary">
+                <th scope="col" className="w-36 py-3 pr-4 font-bold">観点</th>
+                <th scope="col" className="py-3 pr-4 font-bold text-muted-foreground">従来のファーム</th>
+                <th scope="col" className="py-3 font-bold text-primary">NODE</th>
+              </tr>
+            </thead>
+            <tbody>
+              {firmContrast.map((row) => (
+                <tr key={row.axis} className="border-b">
+                  <th scope="row" className="py-4 pr-4 font-bold">{row.axis}</th>
+                  <td className="py-4 pr-4 leading-relaxed text-muted-foreground">{row.closed}</td>
+                  <td className="py-4 leading-relaxed font-bold">{row.open}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="profile-heading" className="flex flex-col gap-6">
+        <div id="profile-heading">
+          <SubHeading>会社概要</SubHeading>
+        </div>
+        <dl className="flex flex-col border-t">
+          {companyProfile.map((row) => (
+            <div key={row.term} className="flex flex-col gap-1 border-b py-4 md:flex-row md:gap-8">
+              <dt className="shrink-0 text-sm font-bold md:w-36">{row.term}</dt>
+              <dd className="text-sm leading-relaxed">{row.desc}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </>
   )
 }
 
-const ripples = [
-  { who: '社員', role: '共感の熱源', body: 'パーパスに共感した社員が、自社の商品やサービスを自分の言葉で語る。' },
+const expansions = [
   {
-    who: 'お客様（生活者）',
-    role: '共感を受け取り、広げる',
-    body: 'ブランドの想いを商品や体験から受け取り、選ぶ。共感を身近な人へ伝え、次のつながりを生む。',
+    channel: 'BtoCを通じた拡大',
+    who: 'ファン・友人',
+    bond: '感謝・共感',
+    focus: 'こと中心',
+    body: '豊かな生活文化と共感を組み合わせ、CX/EXトータルエクスペリエンスで広げる。',
   },
-  { who: '社会全体', role: '共感価値経済圏', body: '共感でつながる人の輪が、継続購入・推奨・取引拡大として事業を支える。' },
+  {
+    channel: 'BtoBを通じた拡大',
+    who: '取引先',
+    bond: '理解・共感',
+    focus: 'もの中心',
+    body: '利害関係と共感を組み合わせ、リテールメディアやコマーケティングで広げる。',
+  },
 ]
 
-function RippleCard({
-  item,
-  kind,
-}: {
-  item: (typeof ripples)[number]
-  kind: 'source' | 'path' | 'outcome'
-}) {
-  const cardStyle =
-    kind === 'source'
-      ? 'border-primary bg-primary text-primary-foreground'
-      : kind === 'outcome'
-        ? 'border-primary/40 bg-muted text-foreground'
-        : 'border-border bg-background text-foreground'
-  const labelStyle = kind === 'source' ? 'text-primary-foreground/80' : 'text-primary'
-
+function ExpansionCard({ item }: { item: (typeof expansions)[number] }) {
   return (
-    <div className={`flex w-full flex-col gap-2 border p-4 md:p-5 ${cardStyle}`}>
-      <span className={`text-xs font-bold ${labelStyle}`}>{item.role}</span>
-      <span className="text-base font-bold md:text-lg">{item.who}</span>
-      <span className={`text-sm leading-relaxed ${kind === 'source' ? 'text-primary-foreground/90' : 'text-foreground/85'}`}>
+    <div className="flex w-full flex-col gap-2 border bg-background p-5">
+      <span className="text-xs font-bold text-primary">{item.channel}</span>
+      <span className="text-lg font-bold">{item.who}</span>
+      <span className="flex flex-wrap gap-2 text-xs font-bold">
+        <span className="bg-muted px-2 py-0.5">{item.bond}</span>
+        <span className="bg-muted px-2 py-0.5">{item.focus}</span>
+      </span>
+      <span className="text-sm leading-relaxed text-foreground/85">
         <NoOrphan>{item.body}</NoOrphan>
       </span>
     </div>
@@ -224,32 +311,46 @@ export function EmpathyEconomyContent() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-6">
-        <SubHeading>社員を起点に、お客様（生活者）へ広がる共感</SubHeading>
+      <section aria-labelledby="mechanism-heading" className="flex flex-col gap-6">
+        <div id="mechanism-heading">
+          <SubHeading>共感価値経済圏が広がる仕組み</SubHeading>
+        </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'共感の起点は社員です。社員が自社の想いを自分の言葉で伝えることで、お客様（生活者）がその意味を受け取り、商品やサービスを選びます。その共感が周囲へ広がり、社会全体を支える力になります。'}</NoOrphan>
+          <NoOrphan>{'熱源になるのは、社内と社外にまたがる「思いを共有するコミュニティ」です。そこから、お客さまとの関係（BtoC）と取引先との関係（BtoB）の両方向へ、熱量と経済的な成果が広がっていきます。'}</NoOrphan>
         </p>
-        <ol
-          aria-label="社員からお客様（生活者）を通じて、社会全体へ共感が広がる流れ"
-          className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] md:items-stretch"
-        >
-          <li className="flex">
-            <RippleCard item={ripples[0]} kind="source" />
-          </li>
-          <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
-            <ArrowRight className="size-5 rotate-90 md:rotate-0" />
-          </li>
-          <li className="flex">
-            <RippleCard item={ripples[1]} kind="path" />
-          </li>
-          <li aria-hidden="true" className="flex justify-center text-primary md:items-center">
-            <ArrowRight className="size-5 rotate-90 md:rotate-0" />
-          </li>
-          <li className="flex">
-            <RippleCard item={ripples[2]} kind="outcome" />
-          </li>
-        </ol>
-      </div>
+        <figure aria-labelledby="mechanism-caption" className="flex flex-col gap-4">
+          <div className="grid items-stretch gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)_auto_minmax(0,1fr)]">
+            <div className="order-3 flex md:order-1">
+              <ExpansionCard item={expansions[0]} />
+            </div>
+            <div aria-hidden="true" className="order-2 flex justify-center text-primary md:items-center">
+              <ArrowRight className="size-5 rotate-90 md:rotate-180" />
+            </div>
+            <div className="order-1 flex flex-col gap-2 md:order-3">
+              <div className="border border-dashed border-primary px-4 py-3 text-center text-sm font-bold text-primary">
+                パーパス・リーダーシップによる着火
+              </div>
+              <div aria-hidden="true" className="flex justify-center text-primary">
+                <ArrowRight className="size-4 rotate-90" />
+              </div>
+              <div className="flex flex-1 flex-col items-center justify-center gap-2 bg-primary p-5 text-center text-primary-foreground">
+                <span className="text-xs font-bold opacity-90">共感経済圏の熱源</span>
+                <span className="text-lg leading-snug font-bold md:text-xl">思いを共有するコミュニティ</span>
+                <span className="border border-primary-foreground/60 px-2 py-0.5 text-xs font-bold">社内 ＋ 社外</span>
+              </div>
+            </div>
+            <div aria-hidden="true" className="order-4 flex justify-center text-primary md:items-center">
+              <ArrowRight className="size-5 rotate-90 md:rotate-0" />
+            </div>
+            <div className="order-5 flex">
+              <ExpansionCard item={expansions[1]} />
+            </div>
+          </div>
+          <figcaption id="mechanism-caption" className="border-t-2 border-primary pt-4 text-center text-lg leading-relaxed font-bold text-balance">
+            商品・サービスが届くだけでなく、思いが伝わる「共感経路」のデザインとマネジメントへ
+          </figcaption>
+        </figure>
+      </section>
 
       <div className="flex flex-col gap-6">
         <SubHeading>鍵となるキーワード</SubHeading>

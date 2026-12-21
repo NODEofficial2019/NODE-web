@@ -327,8 +327,26 @@ export const processPhases: {
   },
 ]
 
+export const caseOrigins = {
+  economic: {
+    label: '経済起点',
+    title: '事業起点アプローチ',
+    balance: '経済価値 ＞ 社会価値',
+    desc: '既存の事業に、社会価値を組み込んでいく。',
+  },
+  social: {
+    label: '社会起点',
+    title: '社会起点アプローチ',
+    balance: '経済価値 ＜ 社会価値',
+    desc: '社会活動を、持続できる収益モデルへ変えていく。',
+  },
+} as const
+
+export type CaseOrigin = keyof typeof caseOrigins
+
 export type CaseItem = {
   id: string
+  origin: CaseOrigin
   client: string
   title: string
   image: string
@@ -349,6 +367,7 @@ export type CaseItem = {
 export const cases: CaseItem[] = [
   {
     id: 'sumitomo',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/05/',
     client: '住友生命保険相互会社',
     title: '保険を「健康に寄り添い続ける存在」へ。信頼から生まれた、新しい顧客体験',
@@ -377,6 +396,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'tokyu',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/07/',
     client: '東急リゾーツ＆ステイ株式会社',
     title: '満足の先の「感動」を、会員とスタッフがともに創るリゾート体験へ',
@@ -404,6 +424,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'jt',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/04/',
     client: '日本たばこ産業株式会社',
     title: '顧客と事業部、経営を一つの顧客像でつなぐ「共創のハブ」を社内に生み出す',
@@ -429,6 +450,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'istyle',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/08/',
     client: 'アイスタイル×NODE',
     title: '生活者とブランドが共感でつながる、共創マーケティングの新会社を立ち上げる',

@@ -10,7 +10,7 @@ function CtaBand() {
     <section aria-label="お問い合わせ" className="mx-auto w-full max-w-5xl px-5 pb-16">
       <div className="flex flex-col items-center gap-5 bg-cta px-5 py-8 text-center text-cta-foreground">
         <p className="leading-relaxed font-bold text-pretty md:text-lg">
-          わが未知をゆく人と、ともにゆく。
+          わが未知をゆく人と、共にゆく。
           <br />
           経営・事業の変革について、まずは壁打ちからご相談ください。
         </p>

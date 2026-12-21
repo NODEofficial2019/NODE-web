@@ -242,7 +242,7 @@ export function CommunityContent() {
           <SubHeading>全体像 ― 共感価値経済圏をつくるための組織体制</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。'}</NoOrphan>
+          <NoOrphan>{'「わが未知をゆく人と、共にゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。'}</NoOrphan>
         </p>
         <NodeDiagram />
         <div className="flex flex-wrap gap-x-8 gap-y-2">
