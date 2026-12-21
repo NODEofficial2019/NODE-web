@@ -220,9 +220,9 @@ export const kpiValues = [
 ]
 
 export const researchFoundation = {
-  label: 'すべての起点',
+  label: '方針を深めるリサーチ',
   title: 'ユーザーリサーチ',
-  body: 'お客さまや社員の感情・些細な機微を紐解く。数字だけでは見えない「なぜ」を、すべての支援の出発点にします。',
+  body: 'お客さまや社員の声を捉え、方針立案ディスカッションの問いを深めます。',
 }
 
 export const serviceMenus = [

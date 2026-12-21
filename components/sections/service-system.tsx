@@ -29,14 +29,21 @@ function FlowArrow() {
   )
 }
 
-function AreaBox({ no, title, note }: { no: string; title: string; note?: string }) {
+function AreaBox({ title, role, items }: { title: string; role: string; items: string[] }) {
   return (
-    <div className="flex h-full flex-col gap-1 border bg-muted p-4">
-      <span className="text-xs font-bold text-primary">{`支援領域 ${no}`}</span>
-      <span className="leading-snug font-bold text-balance">
+    <div className="flex h-full flex-col gap-3 border bg-muted p-4 md:p-5">
+      <span className="text-xs font-bold text-primary">{role}</span>
+      <span className="text-lg leading-snug font-bold text-balance">
         <PhraseTitle text={title} />
       </span>
-      {note && <span className="text-xs leading-relaxed text-muted-foreground">{note}</span>}
+      <ul className="flex flex-col gap-2 border-t pt-3">
+        {items.map((item) => (
+          <li key={item} className="flex gap-2 text-sm leading-relaxed">
+            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -51,7 +58,7 @@ export function ServiceSystem() {
 
       <div className="flex flex-col gap-6 p-5 md:p-8">
         <div className="flex flex-col gap-3">
-          <p className="text-xs font-bold text-primary">注力テーマ（何を実現するか）</p>
+          <p className="text-xs font-bold text-primary">注力テーマ</p>
           <div className="grid items-center gap-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
             {focusThemeCards.map((theme, i) => (
               <Fragment key={theme.title}>
@@ -81,31 +88,59 @@ export function ServiceSystem() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <p className="text-xs font-bold text-primary">支援領域（テーマを実現する手段）</p>
-          <ol className="grid gap-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1.25fr)_auto_minmax(0,1.35fr)] lg:items-stretch">
-            <li className="lg:self-center">
-              <AreaBox no="1" title={researchFoundation.title} note={researchFoundation.label} />
-            </li>
-            <FlowArrow />
-            <li className="lg:self-center">
-              <AreaBox no="2" title={axis.title} note={axis.question} />
-            </li>
-            <FlowArrow />
-            <li>
-              <ul className="flex h-full flex-col gap-2">
-                {areas.map((area, i) => (
-                  <li key={area.no}>
-                    <AreaBox no={String(i + 3)} title={area.title} note={area.role} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          </ol>
+          <div className="flex flex-col gap-2 rounded-sm border bg-muted/60 p-4 md:flex-row md:items-center md:justify-center md:gap-4">
+            <span className="text-xs font-bold text-primary">{researchFoundation.label}</span>
+            <span className="font-bold">{researchFoundation.title}</span>
+            <span className="text-sm leading-relaxed text-muted-foreground">
+              <NoOrphan>{researchFoundation.body}</NoOrphan>
+            </span>
+          </div>
+
+          <div aria-hidden="true" className="flex justify-center text-primary">
+            <ArrowDown className="size-5" />
+          </div>
+
+          <div className="flex flex-col gap-4 bg-primary p-5 text-primary-foreground md:p-7">
+            <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
+              <div>
+                <span className="text-xs font-bold opacity-90">方針を定める</span>
+                <h3 className="mt-1 text-xl leading-snug font-bold text-balance md:text-2xl">
+                  <PhraseTitle text={axis.title} />
+                </h3>
+              </div>
+              <p className="border-l-2 border-primary-foreground/60 pl-4 text-sm leading-relaxed font-bold md:max-w-sm">
+                {axis.question}
+              </p>
+            </div>
+            <ul className="grid gap-2 border-t border-primary-foreground/30 pt-4 sm:grid-cols-3">
+              {axis.items.map((item) => (
+                <li key={item} className="flex gap-2 text-sm leading-relaxed">
+                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary-foreground" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div aria-hidden="true" className="flex justify-center text-primary">
+          <ArrowDown className="size-5" />
+        </div>
+
+        <div className="flex flex-col gap-3">
+          <p className="text-xs font-bold text-primary">方針を、お客さま・社員・パートナーとの取り組みへ</p>
+          <ul className="grid gap-3 md:grid-cols-3">
+            {areas.map((area) => (
+              <li key={area.no}>
+                <AreaBox title={area.title} role={area.role} items={area.items} />
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
       <figcaption id="service-system-caption" className="sr-only">
-        注力テーマであるウェルビーイングとサステナビリティを実現するために、ユーザーリサーチから方針立案ディスカッションへ進み、顧客・価値づくり、従業員・組織づくり、共創・仲間づくりの3つの支援領域につなげる構成。
+        ウェルビーイングとサステナビリティをテーマに、ユーザーリサーチで方針を深め、方針立案ディスカッションで事業の軸を定める。その方針を、お客さま・社員・パートナーとの3つの具体的な支援へ展開する構成。
       </figcaption>
     </figure>
   )
