@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, SubHeading, NoOrphan } from '@/components/site/ui-parts'
-import { CycleDiagram } from '@/components/sections/cycle-diagram'
+import { ValueNumberDiagram } from '@/components/sections/value-number-diagram'
 
 const backgrounds = [
   {
@@ -113,9 +113,9 @@ export function PurposeContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>価値と数字が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'顧客・パートナー・社会の三者のあいだを巡るのは、共感という価値だけではありません。その価値は、購入や推奨、取引の拡大、売上・利益といった数字となって返ってきます。価値と数字がともに巡ることで、社会価値と経済価値は両立します。'}</NoOrphan>
+          <NoOrphan>{'理念・思いを土台に、お客さまの価値と社員の価値が互いを高め合う。その社会価値が経済価値として成果に返り、生まれた成果を再び社会価値へ投資する。価値と数字をひとつの循環として結びつけることで、社会価値と経済価値は両立します。'}</NoOrphan>
         </p>
-        <CycleDiagram />
+        <ValueNumberDiagram />
       </div>
 
       <div className="flex flex-col gap-6">
