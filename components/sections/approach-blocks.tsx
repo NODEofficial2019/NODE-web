@@ -113,7 +113,7 @@ export function PurposeContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>価値と数字が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'顧客・パートナー・自社（社会）の三者のあいだを巡るのは、共感という価値だけではありません。その価値は、購入や推奨、取引の拡大、売上・利益といった数字となって返ってきます。価値と数字がともに巡ることで、社会価値と経済価値は両立します。'}</NoOrphan>
+          <NoOrphan>{'顧客・パートナー・社会の三者のあいだを巡るのは、共感という価値だけではありません。その価値は、購入や推奨、取引の拡大、売上・利益といった数字となって返ってきます。価値と数字がともに巡ることで、社会価値と経済価値は両立します。'}</NoOrphan>
         </p>
         <CycleDiagram />
       </div>

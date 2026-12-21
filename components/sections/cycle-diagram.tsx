@@ -20,7 +20,7 @@ function arc(from: number, to: number) {
 }
 
 const nodes = [
-  { name: '自社・社会', en: 'COMPANY', angle: -90 },
+  { name: '社会', en: 'SOCIETY', angle: -90 },
   { name: '顧客', en: 'CUSTOMER', angle: 30 },
   { name: 'パートナー', en: 'PARTNER', angle: 150 },
 ]

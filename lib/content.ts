@@ -21,12 +21,12 @@ export const pathSteps = [
 // Set `image` to a file under /public (e.g. '/images/sanpo-yoshi.png') to replace the drawn diagram with a custom illustration.
 export const sanpoYoshiVisual = {
   image: '',
-  alt: '共感価値経営の循環図。自社・社会が顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が自社と社会に新しい価値をもたらす。三者が価値を循環させながら共に成長する様子。',
+  alt: '共感価値経営の循環図。社会から顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が社会に新しい価値をもたらす。価値と数字が循環しながら共に成長する様子。',
 }
 
 export const sanpoYoshiFlows = [
   {
-    from: '自社・社会',
+    from: '社会',
     to: '顧客',
     label: '共感される価値を届ける',
     desc: '「誰かを幸せにしたい」という思いを込めた商品・サービスが、お客さまに共感される体験として届きます。',
@@ -41,9 +41,9 @@ export const sanpoYoshiFlows = [
   },
   {
     from: 'パートナー',
-    to: '自社・社会',
+    to: '社会',
     label: '共創が新しい価値を生む',
-    desc: '組織や業界を越えた共創が、1社ではつくれない価値を生み、自社の成長と社会の豊かさへ還っていきます。',
+    desc: '組織や業界を越えた共創が、1社ではつくれない価値を生み、事業の成長と社会の豊かさへ還っていきます。',
     metric: '売上・利益・社員のやりがい',
   },
 ]
