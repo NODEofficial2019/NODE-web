@@ -132,20 +132,20 @@ export function PurposeContent() {
         <div className="flex flex-col gap-3">
           <p className="text-sm font-bold">経営の焦点は、こう移り変わっています</p>
           <ol className="grid gap-px bg-border md:grid-cols-3">
-            {eras.map((e, i) => (
+          {eras.map((e, i) => {
+            const isFuture = i === eras.length - 1
+            const isPast = i === 0
+            return (
               <li
                 key={e.era}
-                className={
-                  i === eras.length - 1
-                    ? 'flex flex-col gap-1 bg-primary p-5 text-primary-foreground'
-                    : 'flex flex-col gap-1 bg-background p-5'
-                }
+                className={`flex flex-col gap-1 p-5 ${isFuture ? 'bg-primary text-primary-foreground' : isPast ? 'bg-muted text-foreground' : 'bg-primary/20 text-foreground'}`}
               >
-                <span className="text-xs font-bold opacity-80">{e.era}</span>
+                <span className={`text-xs font-bold ${isFuture ? 'text-primary-foreground' : 'text-primary'}`}>{e.era}</span>
                 <span className="text-lg font-bold">{e.focus}</span>
-                <span className="text-sm leading-relaxed opacity-80">{`競争力の源泉：${e.assets}`}</span>
+                <span className={`text-sm leading-relaxed ${isFuture ? 'text-primary-foreground' : 'text-muted-foreground'}`}>{`競争力の源泉：${e.assets}`}</span>
               </li>
-            ))}
+            )
+          })}
           </ol>
         </div>
         <p className="mx-auto max-w-3xl text-center text-lg leading-relaxed font-bold text-balance">
