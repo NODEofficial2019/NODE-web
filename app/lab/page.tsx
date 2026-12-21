@@ -54,7 +54,7 @@ function OriginGroup({ origin }: { origin: CaseOrigin }) {
         <h3 id={`origin-${origin}`} className="text-lg font-bold md:text-xl">
           {meta.title}
         </h3>
-        <p className="text-sm text-muted-foreground">{`${meta.balance}｜${meta.desc}`}</p>
+        <p className="text-sm text-muted-foreground">{meta.desc}</p>
       </div>
       {ids.length > 0 ? (
         <CasePickup ids={ids} />
