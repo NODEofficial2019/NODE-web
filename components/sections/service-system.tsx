@@ -82,9 +82,7 @@ export function ServiceSystem() {
         </div>
 
         <div aria-hidden="true" className="flex justify-center">
-          <span className="flex size-9 items-center justify-center rounded-full border border-primary text-primary">
-            <ArrowDown className="size-4" />
-          </span>
+          <ArrowDown className="size-5" />
         </div>
 
         <div className="flex flex-col gap-3">
@@ -100,22 +98,22 @@ export function ServiceSystem() {
             <ArrowDown className="size-5" />
           </div>
 
-          <div className="flex flex-col gap-4 bg-primary p-5 text-primary-foreground md:p-7">
+          <div className="flex flex-col gap-4 border border-primary/30 bg-primary/15 p-5 text-foreground md:p-7">
             <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
               <div>
-                <span className="text-xs font-bold opacity-90">方針を定める</span>
+                <span className="text-xs font-bold text-primary">方針を定める</span>
                 <h3 className="mt-1 text-xl leading-snug font-bold text-balance md:text-2xl">
                   <PhraseTitle text={axis.title} />
                 </h3>
               </div>
-              <p className="border-l-2 border-primary-foreground/60 pl-4 text-sm leading-relaxed font-bold md:max-w-sm">
+              <p className="border-l-2 border-primary/40 pl-4 text-sm leading-relaxed font-bold md:max-w-sm">
                 {axis.question}
               </p>
             </div>
-            <ul className="grid gap-2 border-t border-primary-foreground/30 pt-4 sm:grid-cols-3">
+            <ul className="grid gap-2 border-t border-primary/25 pt-4 sm:grid-cols-3">
               {axis.items.map((item) => (
                 <li key={item} className="flex gap-2 text-sm leading-relaxed">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary-foreground" />
+                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary" />
                   <span>{item}</span>
                 </li>
               ))}
