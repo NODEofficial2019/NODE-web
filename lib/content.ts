@@ -95,49 +95,6 @@ export const focusThemes = [
 
 export type ThemeId = (typeof focusThemes)[number]['id']
 
-export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseIds: string[] }>> = {
-  1: {
-    wellbeing: {
-      text: 'ウェルビーイング調査や深層インタビューで、生活者の「幸せの実感」を捉え、新しい事業機会を見つける',
-      caseIds: ['sumitomo'],
-    },
-    cocreation: {
-      text: '複数企業の購買・クチコミ・感性のデータを掛け合わせ、市場の兆しを共同で読み解く',
-      caseIds: ['istyle'],
-    },
-  },
-  2: {
-    wellbeing: {
-      text: '健康増進や心の豊かさを、続けたくなる体験と、事業として成り立つ収益モデルとして設計する',
-      caseIds: ['sumitomo', 'tokyu'],
-    },
-    cocreation: {
-      text: '思いの近い企業どうしが顧客体験とデータを持ち寄り、1社では届けられない価値をつくる（コマーケティング）',
-      caseIds: ['istyle'],
-    },
-  },
-  3: {
-    wellbeing: {
-      text: 'お客さまと社員のウェルビーイング実感を、売上・利益と並べて測れる経営指標に落とし込む',
-      caseIds: ['tokyu'],
-    },
-    cocreation: {
-      text: '共創先との協業の成果を共通のものさしで測り、継続投資の判断につなげる',
-      caseIds: ['jt'],
-    },
-  },
-  4: {
-    wellbeing: {
-      text: '社員の働きがいとお客さまの感動体験が響き合う現場を、改善サイクルの中で育てる',
-      caseIds: ['tokyu'],
-    },
-    cocreation: {
-      text: '部門や企業を越えた横断チームを立ち上げ、自分たちで回せるようになるまで伴走する',
-      caseIds: ['jt', 'istyle'],
-    },
-  },
-}
-
 export type KpiValueId = 'economic' | 'customer' | 'employee'
 
 export const stakeholderIssues: {
@@ -257,6 +214,46 @@ export const kpiValues = [
     question: '社員は、自分の仕事に誇りとやりがいを感じているか？',
     sample: 58,
   },
+]
+
+export const researchFoundation = {
+  label: 'すべての起点',
+  title: 'ユーザーリサーチ',
+  body: 'お客さまや社員の感情・些細な機微を紐解く。数字だけでは見えない「なぜ」を、すべての支援の出発点にします。',
+}
+
+export const serviceMenus = [
+  {
+    no: '01',
+    title: '共感価値経営 方針立案ディスカッション',
+    role: '全支援の軸',
+    items: ['ユーザーの感情を紐解くユーザーリサーチ', 'パーパス・ブランドディスカッション', 'KGI・KPI立案支援（CSVを数値化する設計）'],
+  },
+  {
+    no: '02',
+    title: '顧客・価値づくり支援',
+    role: 'CXコンサル',
+    items: ['CXデザイン（啓発・習慣化・ロイヤル化）', 'AI等を活用した高速プロトタイプ開発・検証', '実証実験の伴走支援'],
+  },
+  {
+    no: '03',
+    title: '従業員・組織づくり支援',
+    role: 'EXコンサル',
+    items: ['EXリサーチ（eNPS・変革意欲）', '人材育成・パーパス浸透', 'CX組織・変革推進チームの立ち上げ（ミドルマネジメント伴走）'],
+  },
+  {
+    no: '04',
+    title: '共創・仲間づくり支援',
+    role: 'コマーケティング・コンサル',
+    items: ['リテール・メーカーのコマーケティング支援', '異業種共創・共感価値経済圏の拡大支援', 'BtoBtoCの拡大支援'],
+  },
+]
+
+export const trialPacks = [
+  { period: '2週間', title: 'クイックユーザー調査', body: 'お客さまの本音と、共感が止まっている場所をすばやく見える化します。' },
+  { period: '3週間', title: 'クイックプロトタイプ 開発＆検証', body: 'アイデアをAIも使って形にし、お客さまの反応で確かめます。' },
+  { period: '4週間', title: 'クイックPBL', body: '実際の課題に取り組みながら、自分たちで回せるチームを育てます。' },
+  { period: '単発〜', title: '経営層向け勉強会', body: '共感価値経営の考え方と事例を、経営層で共有する場をつくります。' },
 ]
 
 export const processStages = [

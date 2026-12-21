@@ -1,7 +1,7 @@
 import { CxExContent, OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { CaseLinks, RelatedCaseCards } from '@/components/sections/related-cases'
-import { ServiceMatrix } from '@/components/sections/service-matrix'
+import { ServiceSystem, TrialPacks } from '@/components/sections/service-system'
 import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 
 const themePackages = [
@@ -40,14 +40,14 @@ const themePackages = [
 export function ServicesPage() {
   return (
     <>
-      <section aria-labelledby="matrix" className="flex flex-col gap-6">
-        <div id="matrix">
-          <SubHeading>注力テーマ × 支援領域</SubHeading>
+      <section aria-labelledby="menus" className="flex flex-col gap-6">
+        <div id="menus">
+          <SubHeading>4つのサービスメニュー</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'NODEの支援の主軸は、新しい時代の事業とサービスの創造です。企業が向き合う社会課題にあわせて「ウェルビーイング事業創造支援」と「共創による事業・サービス創造支援」の2つを掲げ、4つの支援領域を、それを実現するための構成パーツとして組み合わせます。'}</NoOrphan>
+          <NoOrphan>{'注力テーマは「ウェルビーイング × サステナビリティ（持続的な幸せ）」。事業創造や共創は、このテーマを経済価値に変えるための手段です。すべての起点はユーザーリサーチ。方針立案ディスカッションを軸に、顧客・従業員・共創の3つの領域で支援します。'}</NoOrphan>
         </p>
-        <ServiceMatrix />
+        <ServiceSystem />
         <TextLink href="/lab/cases">事例を見る</TextLink>
       </section>
 
@@ -85,6 +85,15 @@ export function ProcessPage() {
         </p>
       </div>
       <ProcessStepper />
+      <section aria-labelledby="trial" className="flex flex-col gap-6">
+        <div id="trial">
+          <SubHeading>まず試せる、4つの入り口</SubHeading>
+        </div>
+        <p className="prose-width leading-8">
+          <NoOrphan>{'いきなり大きなプロジェクトにする必要はありません。期間と目的を絞ったお試しパックから始められます。'}</NoOrphan>
+        </p>
+        <TrialPacks />
+      </section>
       <RelatedCaseCards ids={['sumitomo', 'jt', 'tokyu']} title="構想から自走までを伴走した事例" />
       <div className="flex flex-col gap-4 bg-muted p-6 md:p-8">
         <p className="font-bold">最初から大きな投資を決める必要はありません。</p>
@@ -114,7 +123,7 @@ export function HowWeWorkPage() {
 
       <section aria-labelledby="strengths" className="flex flex-col gap-6">
         <div id="strengths">
-          <SubHeading>NODEの強み</SubHeading>
+          <SubHeading>NODEならではの3つの強み</SubHeading>
         </div>
         <StrengthsContent />
       </section>
