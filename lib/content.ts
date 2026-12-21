@@ -189,37 +189,62 @@ export const kpiValues = [
   },
 ]
 
-export const researchFoundation = {
-  label: '方針を深めるリサーチ',
-  title: 'ユーザーリサーチ',
-  body: 'お客さまや社員の声を捉え、方針立案ディスカッションの問いを深めます。',
-}
+export const researchNotes = ['海外視察などによる、世界の先端アプローチの研究', 'AI・データ活用の、絶え間ない研究']
 
-export const serviceMenus = [
+export type ServiceItem = { name: string; detail?: string }
+
+export const serviceMenus: {
+  no: string
+  title: string
+  consult: string
+  role: string
+  question?: string
+  items: ServiceItem[]
+}[] = [
   {
     no: '01',
     title: '共感価値経営 方針立案ディスカッション',
+    consult: '全支援の軸',
     role: '中心にある方針',
-    question: 'どんな人たちに・どんな共感を・どんな数字で達成するか',
-    items: ['パーパス・ブランドディスカッション', 'KGI・KPI立案支援（社会価値を数値化する設計）', '経営層向け勉強会'],
+    question: 'CSVを数値化し、業績と共感のファンコミュニティの拡大へ',
+    items: [
+      { name: 'ユーザーの感情を紐解くユーザーリサーチ' },
+      { name: 'パーパス・ブランドディスカッション' },
+      { name: 'KGI・KPI立案支援' },
+    ],
   },
   {
     no: '02',
     title: '顧客・価値づくり支援',
+    consult: 'CXコンサル',
     role: 'お客さまとともに',
-    items: ['お客さまの体験デザイン（知る・続ける・ファンになる）', 'AI等を活用した高速プロトタイプ開発・検証', '実証実験の伴走支援'],
+    items: [
+      { name: 'CXデザイン', detail: '啓発・習慣化・ロイヤル化' },
+      { name: 'プロトタイプ開発・検証', detail: '施策・サービス・コミュニティ' },
+      { name: '実証実験伴走支援', detail: '伴走・データPDCA支援' },
+    ],
   },
   {
     no: '03',
     title: '従業員・組織づくり支援',
+    consult: 'EXコンサル',
     role: '社員とともに',
-    items: ['社員の意識調査（eNPS・変革意欲）', '人材育成・パーパス浸透', '変革推進チームの立ち上げ（ミドルマネジメント伴走）'],
+    items: [
+      { name: 'EXリサーチ', detail: 'eNPS・変革意欲' },
+      { name: '人材育成・パーパス浸透', detail: '研修・ワークショップ・コーチング' },
+      { name: 'CX組織・変革推進チーム立ち上げ', detail: '立ち上げ伴走・協働チーム化・PBL' },
+    ],
   },
   {
     no: '04',
     title: '共創・仲間づくり支援',
+    consult: 'コマーケティング・コンサル',
     role: 'パートナーとともに',
-    items: ['小売・メーカーの共同マーケティング支援', '異業種共創・共感価値経済圏の拡大支援', '取引先を通じてお客さまへ届ける拡大支援（BtoBtoC）'],
+    items: [
+      { name: 'リテール・メーカーのコマーケティング支援' },
+      { name: '異業種共創・共感価値経済圏の拡大支援' },
+      { name: 'BtoBtoC・共感価値経済圏の拡大支援' },
+    ],
   },
 ]
 

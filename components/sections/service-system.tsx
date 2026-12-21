@@ -1,7 +1,8 @@
 import { Fragment } from 'react'
-import { ArrowDown, ArrowRight, X } from 'lucide-react'
-import { researchFoundation, serviceMenus, trialPacks } from '@/lib/content'
+import { ArrowDown, X } from 'lucide-react'
+import { researchNotes, serviceMenus, trialPacks, type ServiceItem } from '@/lib/content'
 import { NoOrphan } from '@/components/site/ui-parts'
+import { cn } from '@/lib/utils'
 
 function PhraseTitle({ text }: { text: string }) {
   return (
@@ -21,26 +22,34 @@ const focusThemeCards = [
   { title: 'サステナビリティ', body: '環境や社会のしくみを壊さず、その幸せを持続的につくり続けること。' },
 ]
 
-function FlowArrow() {
+function AreaBox({
+  title,
+  consult,
+  role,
+  items,
+  className,
+}: {
+  title: string
+  consult: string
+  role: string
+  items: ServiceItem[]
+  className?: string
+}) {
   return (
-    <li aria-hidden="true" className="flex justify-center text-primary lg:items-center">
-      <ArrowRight className="size-4 rotate-90 lg:rotate-0" />
-    </li>
-  )
-}
-
-function AreaBox({ title, role, items }: { title: string; role: string; items: string[] }) {
-  return (
-    <div className="flex h-full flex-col gap-3 border bg-muted p-4 md:p-5">
-      <span className="text-xs font-bold text-primary">{role}</span>
-      <span className="text-lg leading-snug font-bold text-balance">
-        <PhraseTitle text={title} />
-      </span>
-      <ul className="flex flex-col gap-2 border-t pt-3">
+    <div className={cn('relative z-10 flex flex-col gap-3 border-2 border-primary bg-background p-5', className)}>
+      <div className="flex flex-col gap-0.5 text-center">
+        <span className="text-xs font-bold text-muted-foreground">{role}</span>
+        <h3 className="text-lg leading-snug font-bold text-primary">{title}</h3>
+        <span className="text-sm font-bold text-primary">{`（${consult}）`}</span>
+      </div>
+      <ul className="flex flex-col gap-2 border-t border-primary/25 pt-3">
         {items.map((item) => (
-          <li key={item} className="flex gap-2 text-sm leading-relaxed">
-            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary" />
-            <span>{item}</span>
+          <li key={item.name} className="flex gap-2 text-sm leading-relaxed">
+            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
+            <span className="flex flex-col">
+              <span className="font-bold">{item.name}</span>
+              {item.detail && <span className="text-xs text-muted-foreground">{item.detail}</span>}
+            </span>
           </li>
         ))}
       </ul>
@@ -48,8 +57,16 @@ function AreaBox({ title, role, items }: { title: string; role: string; items: s
   )
 }
 
+function ResearchNote({ text, className }: { text: string; className?: string }) {
+  return (
+    <p className={cn('relative z-10 text-sm leading-relaxed font-bold text-foreground/80', className)}>
+      <span className="bg-background px-1">{text}</span>
+    </p>
+  )
+}
+
 export function ServiceSystem() {
-  const [axis, ...areas] = serviceMenus
+  const [axis, customer, employee, partner] = serviceMenus
   return (
     <figure aria-labelledby="service-system-caption" className="flex flex-col border border-primary">
       <div className="bg-foreground px-5 py-3 text-center text-sm font-bold text-background">
@@ -86,59 +103,47 @@ export function ServiceSystem() {
         </div>
 
         <div className="flex flex-col gap-3">
-          <div className="flex flex-col gap-2 rounded-sm border bg-muted/60 p-4 md:flex-row md:items-center md:justify-center md:gap-4">
-            <span className="text-xs font-bold text-primary">{researchFoundation.label}</span>
-            <span className="font-bold">{researchFoundation.title}</span>
-            <span className="text-sm leading-relaxed text-muted-foreground">
-              <NoOrphan>{researchFoundation.body}</NoOrphan>
-            </span>
-          </div>
+          <p className="text-xs font-bold text-primary">アプローチ ― 方針を軸に、3つの支援を連動させる</p>
 
-          <div aria-hidden="true" className="flex justify-center text-primary">
-            <ArrowDown className="size-5" />
-          </div>
+          <div className="relative grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:items-center lg:gap-x-6 lg:gap-y-4 lg:px-4 lg:py-6">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-[16%] inset-y-[14%] hidden rounded-full border-2 border-dashed border-primary/35 lg:block"
+            />
 
-          <div className="flex flex-col gap-4 border border-primary/30 bg-primary/15 p-5 text-foreground md:p-7">
-            <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-6">
-              <div>
-                <span className="text-xs font-bold text-primary">方針を定める</span>
-                <h3 className="mt-1 text-xl leading-snug font-bold text-balance md:text-2xl">
-                  <PhraseTitle text={axis.title} />
+            <div className="relative z-10 flex flex-col items-center gap-3 lg:col-start-2 lg:row-start-2">
+              <div className="flex size-64 flex-col items-center justify-center gap-2 rounded-full bg-primary p-7 text-center text-primary-foreground shadow-sm">
+                <span className="rounded-full bg-primary-foreground/20 px-2.5 py-0.5 text-xs font-bold">{axis.consult}</span>
+                <h3 className="flex flex-col text-base leading-snug font-bold">
+                  {axis.title.split(' ').map((line) => (
+                    <span key={line} className="whitespace-nowrap">
+                      {line}
+                    </span>
+                  ))}
                 </h3>
+                <p className="text-xs leading-relaxed font-bold">{axis.question}</p>
               </div>
-              <p className="border-l-2 border-primary/40 pl-4 text-sm leading-relaxed font-bold md:max-w-sm">
-                {axis.question}
-              </p>
+              <ul className="flex flex-wrap justify-center gap-2">
+                {axis.items.map((item) => (
+                  <li key={item.name} className="rounded-full border border-primary/40 bg-background px-3 py-1 text-xs font-bold text-primary">
+                    {item.name}
+                  </li>
+                ))}
+              </ul>
             </div>
-            <ul className="grid gap-2 border-t border-primary/25 pt-4 sm:grid-cols-3">
-              {axis.items.map((item) => (
-                <li key={item} className="flex gap-2 text-sm leading-relaxed">
-                  <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 bg-primary" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+
+            <AreaBox {...customer} className="lg:col-start-2 lg:row-start-1" />
+            <AreaBox {...employee} className="lg:col-start-1 lg:row-start-3" />
+            <AreaBox {...partner} className="lg:col-start-3 lg:row-start-3" />
+
+            <ResearchNote text={researchNotes[0]} className="text-center lg:col-start-1 lg:row-start-2 lg:text-right" />
+            <ResearchNote text={researchNotes[1]} className="text-center lg:col-start-3 lg:row-start-2 lg:text-left" />
           </div>
-        </div>
-
-        <div aria-hidden="true" className="flex justify-center text-primary">
-          <ArrowDown className="size-5" />
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <p className="text-xs font-bold text-primary">方針を、お客さま・社員・パートナーとの取り組みへ</p>
-          <ul className="grid gap-3 md:grid-cols-3">
-            {areas.map((area) => (
-              <li key={area.no}>
-                <AreaBox title={area.title} role={area.role} items={area.items} />
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
 
       <figcaption id="service-system-caption" className="sr-only">
-        ウェルビーイングとサステナビリティをテーマに、ユーザーリサーチで方針を深め、方針立案ディスカッションで事業の軸を定める。その方針を、お客さま・社員・パートナーとの3つの具体的な支援へ展開する構成。
+        ウェルビーイングとサステナビリティを注力テーマに、中心の共感価値経営 方針立案ディスカッション（ユーザーリサーチ、パーパス・ブランドディスカッション、KGI・KPI立案支援）を軸として、顧客・価値づくり支援（CXコンサル）、従業員・組織づくり支援（EXコンサル）、共創・仲間づくり支援（コマーケティング・コンサル）の3つの支援を連動させる構成。海外視察などによる世界の先端アプローチの研究と、AI・データ活用の研究が、それぞれの支援を支える。
       </figcaption>
     </figure>
   )
