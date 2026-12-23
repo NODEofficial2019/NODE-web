@@ -113,7 +113,7 @@ export function PurposeContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>価値と数字が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'理念・思いを土台に、お客さまの価値と社員の価値が互いを高め合う。その社会価値が経済価値として成果に返り、生まれた成果を再び社会価値へ投資する。価値と数字をひとつの循環として結びつけることで、社会価値と経済価値は両立します。'}</NoOrphan>
+          <NoOrphan>{'変革を志す一部の社員と、社会への貢献やより良い暮らしを求める生活者が共感し合い、まずは小さな「数値成果（経済価値）」を生み出す。その確かな成果が経営陣や他の社員を動かし、組織全体と社会へ循環が広がっていきます。'}</NoOrphan>
         </p>
         <ValueNumberDiagram />
       </div>
