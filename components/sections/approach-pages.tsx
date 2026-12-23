@@ -12,7 +12,7 @@ export function ServicesPage() {
           <SubHeading>注力テーマ×支援領域</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'ウェルビーイング × サステナビリティを経済価値につなげる方針を定め、お客さま・社員・パートナーとの取り組みを支援します。リサーチは方針を深めるために活用し、方針立案ディスカッションから具体的な実践まで伴走します。'}</NoOrphan>
+          <NoOrphan>{'ウェルビーイング × サステナビリティを経済価値につなげる方針を定め、お客さま・社員・パートナーとの取り組みを支援します。リサーチは共感の源泉を見つけ、方針を深めるために活用し、方針立案ディスカッションから具体的な設計・実践まで伴走します。'}</NoOrphan>
         </p>
         <ServiceSystem />
         <TextLink href="/lab/cases">事例を見る</TextLink>
