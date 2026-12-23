@@ -171,7 +171,7 @@ function CycleSvg({ active }: { active: number }) {
       <Pill x={280} y={74} text="共感・働きかけ" active={s1} />
       <Pill x={280} y={226} text="共感・賛同・共創" active={s1} />
       <Tag x={140} y={244} text="従業員の価値づくり" />
-      <Tag x={420} y={244} text="顧客づくり" />
+      <Tag x={420} y={244} text="顧客価値づくり" />
       <Pill x={280} y={286} text="数値成果 ＝ 経済価値（クイックウィン）" active={s2} tone="accent" />
       <Pill x={96} y={330} text="組織全体へ拡大・再投資" active={s3} />
     </svg>
