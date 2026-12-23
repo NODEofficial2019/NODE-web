@@ -110,7 +110,9 @@ export function WellbeingLabSection() {
           {wellbeingLab.points.map((p) => (
             <li key={p.en} className="flex items-baseline gap-6 border-t border-wll-ink py-3">
               <span className="w-20 shrink-0 font-condensed text-base tracking-[0.15em] uppercase">{p.en}</span>
-              <span className="text-sm tracking-wider text-wll-sub">{p.ja}</span>
+              <span className="text-sm tracking-wider text-wll-sub">
+                <NoOrphan tail={4}>{p.ja}</NoOrphan>
+              </span>
             </li>
           ))}
         </ul>

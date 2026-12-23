@@ -34,7 +34,9 @@ function AreaBox({
           <li key={item.name} className="flex gap-2 text-sm leading-relaxed">
             <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" />
             <span className="flex flex-col">
-              <span className="font-bold">{item.name}</span>
+              <span className="font-bold">
+                <NoOrphan tail={4}>{item.name}</NoOrphan>
+              </span>
               {item.detail && <span className="text-xs text-muted-foreground">{item.detail}</span>}
             </span>
           </li>

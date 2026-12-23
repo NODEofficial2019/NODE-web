@@ -448,8 +448,10 @@ export function StrengthsContent() {
   return (
     <ul className="flex flex-col border-t">
       {strengths.map((s) => (
-        <li key={s.title} className="flex flex-col gap-2 border-b py-6 md:flex-row md:gap-10">
-          <h3 className="shrink-0 text-lg leading-snug font-bold text-primary md:w-80">{s.title}</h3>
+        <li key={s.title} className="flex flex-col gap-2 border-b py-6 lg:flex-row lg:gap-10">
+          <h3 className="shrink-0 text-lg leading-snug font-bold text-primary lg:w-80">
+            <Phrases text={s.title} />
+          </h3>
           <p className="prose-width leading-8"><NoOrphan>{s.body}</NoOrphan></p>
         </li>
       ))}

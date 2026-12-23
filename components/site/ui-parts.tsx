@@ -182,7 +182,7 @@ export function PageTitle({
           {title}
         </h1>
       )}
-      {!hideLead && lead && <p className="prose-width leading-8 text-pretty text-foreground/85 md:text-center md:text-[1.0625rem]"><NoOrphan>{lead}</NoOrphan></p>}
+      {!hideLead && lead && <p className="max-w-4xl leading-8 text-pretty text-foreground/85 md:text-center md:text-[1.0625rem]"><NoOrphan>{lead}</NoOrphan></p>}
       {foundation && foundation.length > 0 && <FoundationStrip items={foundation} />}
     </header>
   )

@@ -82,8 +82,12 @@ export function CaseDetail({ item }: { item: CaseItem }) {
         <div className="flex flex-col gap-1">
           <dt className="text-xs font-bold text-muted-foreground">価値の循環がもたらした成果</dt>
           <dd className="flex flex-col gap-1 leading-relaxed">
-            <span>{`経済価値：${item.outcomes.economic}`}</span>
-            <span>{`社会価値：${item.outcomes.social}`}</span>
+            <span>
+              <NoOrphan tail={4}>{`経済価値：${item.outcomes.economic}`}</NoOrphan>
+            </span>
+            <span>
+              <NoOrphan tail={4}>{`社会価値：${item.outcomes.social}`}</NoOrphan>
+            </span>
           </dd>
         </div>
         <div className="flex flex-col gap-1">

@@ -100,7 +100,9 @@
   h1,
   h2,
   h3,
-  .phrase-break {
+  h4,
+  .phrase-break,
+  .text-balance {
     word-break: auto-phrase;
   }
   p,
@@ -109,7 +111,6 @@
   figcaption,
   blockquote {
     text-wrap: pretty;
-    word-break: auto-phrase;
   }
 }
 
@@ -135,7 +136,7 @@
   }
 }
 
-/* Caps Japanese body copy at roughly 40 full-width characters per line for comfortable reading. */
+/* Body copy spans its section's content width so paragraphs wrap to fewer, fuller lines. */
 @utility prose-width {
-  max-width: 42rem;
+  max-width: 100%;
 }
