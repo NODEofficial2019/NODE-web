@@ -67,7 +67,9 @@ export function PurposeContent() {
           <span className="inline-block">どう両立するか。</span>
         </h1>
         <p className="prose-width leading-8 text-pretty">
-          <NoOrphan>{'売上や利益は、企業が活動を続けるために欠かせません。一方で、数字だけを追っていては、働く人やお客さまから長く選ばれ続けることは難しい。社会への思いも収益を生む仕組みがなければ続けられません。'}</NoOrphan>
+          <NoOrphan>{'売上や利益は、企業が活動を続けるために欠かせません。一方で、数字だけを追っていては、'}</NoOrphan>
+          <br />
+          <NoOrphan>{'働く人やお客さまから長く選ばれ続けることは難しい。社会への思いも収益を生む仕組みがなければ続けられません。'}</NoOrphan>
           <br />
           <NoOrphan>{'経済価値と社会価値をどう両立するか。それがNODEの考える共感価値経営です。'}</NoOrphan>
         </p>
