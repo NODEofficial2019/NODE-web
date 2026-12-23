@@ -2,7 +2,7 @@ import { OpenCommunityContent, StrengthsContent } from '@/components/sections/ap
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceSystem } from '@/components/sections/service-system'
-import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
+import { SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 
 export function ServicesPage() {
   return (
@@ -33,13 +33,6 @@ export function ProcessPage() {
       </div>
       <ProcessStepper />
       <RelatedCaseCards ids={['sumitomo', 'jt', 'tokyu']} title="構想から自走までを伴走した事例" />
-      <div className="flex flex-col gap-4 bg-muted p-6 md:p-8">
-        <p className="font-bold">最初から大きな投資を決める必要はありません。</p>
-        <p className="prose-width text-sm leading-relaxed">
-          <NoOrphan>{'まずは発注を前提としない方針立案のディスカッションから。まだ言葉になっていない問題意識でも構いません。'}</NoOrphan>
-        </p>
-        <MoreButton href="/contact">ディスカッションを申し込む</MoreButton>
-      </div>
     </>
   )
 }
