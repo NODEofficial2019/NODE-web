@@ -50,10 +50,6 @@ export function ServiceSystem() {
   const [axis, customer, employee, partner] = serviceMenus
   return (
     <figure aria-labelledby="service-system-caption" className="flex flex-col border border-primary">
-      <div className="bg-foreground px-5 py-3 text-center text-sm font-bold text-background">
-        主軸 ― ウェルビーイング × サステナビリティを、経済価値に変えていく
-      </div>
-
       <div className="flex flex-col gap-6 p-5 md:p-8">
         <div className="flex flex-col gap-3">
           <p className="text-xs font-bold text-primary">注力テーマ</p>
