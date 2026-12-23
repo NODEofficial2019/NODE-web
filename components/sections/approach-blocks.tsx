@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, SubHeading, NoOrphan, Phrases, TextLink } from '@/components/site/ui-parts'
 import { ValueNumberDiagram } from '@/components/sections/value-number-diagram'
@@ -29,14 +30,14 @@ const walls = [
     label: 'ビジネス活動',
     sub: '経済活動の増幅',
     wall: '数字だけでは、長く選ばれにくい壁',
-    body: '売上や利益は欠かせない。けれど、数字や効率だけを追う事業では、働く人もお客さまも意味を感じにくく、成熟市場では差別化も難しい。長く選ばれ続けることが困難です。',
+    body: '売上や利益は欠かせない。/けれど、数字や効率だけを追う事業では、働く人もお客さまも意味を感じにくく、成熟市場では差別化も難しくなる。',
   },
   {
     tone: 'social',
     label: '社会活動',
     sub: '人の幸せの増幅',
     wall: '思いだけでは、続けられない壁',
-    body: '社会や人の幸せへの思いは欠かせない。けれど、善意や無償の頑張りだけでは、現場も資金も尽きてしまう。収益を生む仕組みがなければ、価値を届け続けることが困難です。',
+    body: '社会や人の幸せへの思いは欠かせない。/けれど、善意や無償の頑張りだけでは現場も資金も尽きてしまうし、収益を生む仕組みがなければ価値を届け続けることが困難です。',
   },
 ] as const
 
@@ -85,20 +86,13 @@ export function PurposeContent() {
                 <span className="text-sm text-muted-foreground">{`（${w.sub}）`}</span>
               </p>
               <h3 className="text-xl leading-snug font-bold">{w.wall}</h3>
-              <p className="text-sm leading-relaxed">
-                {w.body
-                  .slice(0, -4)
-                  .split(/(成熟市場|事業では|差別化も|頑張り|仕組み)/)
-                  .map((part, i) =>
-                    i % 2 === 1 ? (
-                      <span key={i} className="whitespace-nowrap">
-                        {part}
-                      </span>
-                    ) : (
-                      part
-                    ),
-                  )}
-                <span className="whitespace-nowrap">{w.body.slice(-4)}</span>
+              <p className="phrase-break text-sm leading-relaxed">
+                {w.body.split('/').map((line, i) => (
+                  <Fragment key={line}>
+                    {i > 0 && <br />}
+                    <NoOrphan tail={4}>{line}</NoOrphan>
+                  </Fragment>
+                ))}
               </p>
             </li>
           ))}
