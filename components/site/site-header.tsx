@@ -13,7 +13,7 @@ const navItemClass = cn(
 )
 
 const utilityLinks = [
-  { label: 'Company', ja: 'NODEについて', href: '/about' },
+  { label: 'About', ja: 'NODEについて', href: '/about' },
   { label: 'Contact', ja: 'お問い合わせ', href: '/contact' },
 ]
 
