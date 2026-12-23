@@ -28,15 +28,15 @@ const walls = [
     tone: 'economic',
     label: 'ビジネス活動',
     sub: '経済活動の増幅',
-    wall: '数字のためだけに働く虚しさ',
-    body: '売上や利益は欠かせない。けれど、その先が誰かのお金儲けだけなら、働く人もお客さまも意味を感じられなくなります。',
+    wall: '数字だけでは、長く選ばれにくい壁',
+    body: '売上や利益は欠かせない。けれど、その先が誰かのお金儲けだけなら、働く人もお客さまも意味を感じられなくなります。成熟市場のいまでは機能や効率・数字だけを追い続けても差別化は難しく、顧客や社会から長く選ばれ続けることが困難になっています。',
   },
   {
     tone: 'social',
     label: '社会活動',
     sub: '人の幸せの増幅',
-    wall: '続けられない、という壁',
-    body: '人の幸せのための活動も、無償の頑張りに頼れば燃え尽き、資金が尽きれば続けられません。',
+    wall: '思いだけでは、続けられない壁',
+    body: '社会や人の幸せへの思いは欠かせない。けれど、無償の頑張りや善意だけに頼れば、現場が燃え尽き、資金も尽きてしまいます。どれほど共感される理念があっても、収益を生む仕組みが伴わなければ、社会へ価値を届け続けることが困難になっています。',
   },
 ] as const
 
@@ -85,7 +85,21 @@ export function PurposeContent() {
                 <span className="text-sm text-muted-foreground">{`（${w.sub}）`}</span>
               </p>
               <h3 className="text-xl leading-snug font-bold">{w.wall}</h3>
-              <p className="text-sm leading-relaxed"><NoOrphan>{w.body}</NoOrphan></p>
+              <p className="text-sm leading-relaxed">
+                {w.body
+                  .slice(0, -4)
+                  .split(/(成熟市場|燃え尽き)/)
+                  .map((part, i) =>
+                    i % 2 === 1 ? (
+                      <span key={i} className="whitespace-nowrap">
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    ),
+                  )}
+                <span className="whitespace-nowrap">{w.body.slice(-4)}</span>
+              </p>
             </li>
           ))}
         </ul>
