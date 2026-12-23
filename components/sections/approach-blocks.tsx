@@ -1,5 +1,5 @@
 import { ArrowRight } from 'lucide-react'
-import { ContentBlock, SubHeading, NoOrphan, Phrases } from '@/components/site/ui-parts'
+import { ContentBlock, SubHeading, NoOrphan, Phrases, TextLink } from '@/components/site/ui-parts'
 import { ValueNumberDiagram } from '@/components/sections/value-number-diagram'
 
 const backgrounds = [
@@ -274,22 +274,28 @@ export function EmpathyEconomyContent() {
           <SubHeading>共感価値経済圏が広がる仕組み</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'熱源になるのは、社内と社外にまたがる「思いを共有するコミュニティ」です。そこから、お客さまとの関係（BtoC）と取引先との関係（BtoB）の両方向へ、熱量と経済的な成果が広がっていきます。'}</NoOrphan>
+          <NoOrphan>{'起点は、変革を志す一部の社員と、より良い暮らしや社会への貢献を求める生活者の共感です。そこから生まれた小さな数値成果（クイックウィン）が経営陣や他の社員を動かし、社内外にまたがる「思いを共有するコミュニティ」が熱源になります。その熱量と経済的な成果は、お客さまとの関係（BtoC）と取引先との関係（BtoB）の両方向へ広がっていきます。'}</NoOrphan>
         </p>
         <figure aria-labelledby="mechanism-caption" className="flex flex-col gap-4">
           <ol
-            aria-label="着火からコミュニティ、BtoC・BtoBの拡大、共感経路のデザインへ進む流れ"
-            className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,0.8fr)_auto_minmax(0,1fr)_auto_minmax(0,1.3fr)_auto_minmax(0,0.9fr)]"
+            aria-label="社員と生活者の共感から、クイックウィンを経てコミュニティが熱源となり、BtoC・BtoBへ広がり、共感経路のデザインへ進む流れ"
+            className="grid items-stretch gap-3 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1fr)_auto_minmax(0,1.3fr)_auto_minmax(0,0.9fr)]"
           >
-            <li className="flex flex-col items-center justify-center gap-1 border border-dashed border-primary p-4 text-center">
-              <span className="text-xs font-bold text-muted-foreground">STEP 1</span>
-              <span className="font-bold text-primary">パーパス・リーダーシップによる着火</span>
+            <li className="flex flex-col items-center justify-center gap-2 border border-dashed border-primary p-4 text-center">
+              <span className="text-xs font-bold text-muted-foreground">STEP 1｜小さな起点</span>
+              <span className="leading-snug font-bold text-primary">
+                <Phrases text="変革を志す社員 × 生活者の共感" />
+              </span>
+              <span className="bg-wll-accent/20 px-2 py-0.5 text-xs font-bold">数値成果＝クイックウィン</span>
             </li>
             <FlowArrow />
             <li className="flex flex-col items-center justify-center gap-2 bg-primary p-5 text-center text-primary-foreground">
               <span className="text-xs font-bold opacity-90">STEP 2｜共感経済圏の熱源</span>
               <span className="text-lg leading-snug font-bold">思いを共有するコミュニティ</span>
               <span className="border border-primary-foreground/60 px-2 py-0.5 text-xs font-bold">社内 ＋ 社外</span>
+              <span className="text-xs leading-relaxed opacity-90">
+                <Phrases text="成果を見た経営陣・他の社員も加わり、組織全体へ" />
+              </span>
             </li>
             <FlowArrow />
             <li className="flex flex-col gap-2">
@@ -300,15 +306,20 @@ export function EmpathyEconomyContent() {
             <FlowArrow />
             <li className="flex flex-col items-center justify-center gap-2 border-2 border-primary bg-muted p-5 text-center">
               <span className="text-xs font-bold text-primary">STEP 4｜目指す姿</span>
-              <span className="leading-relaxed font-bold text-balance">
-                商品・サービスが届くだけでなく、思いが伝わる「共感経路」のデザインとマネジメントへ
+              <span className="leading-relaxed font-bold">
+                {['思いが伝わる', '「共感経路」を、', '数字で確かめながら', 'デザイン・', 'マネジメントする'].map((part) => (
+                  <span key={part} className="inline-block">
+                    {part}
+                  </span>
+                ))}
               </span>
             </li>
           </ol>
           <figcaption id="mechanism-caption" className="sr-only">
-            パーパス・リーダーシップで着火し、社内外の思いを共有するコミュニティが熱源となり、BtoCとBtoBの両方向へ広がって、思いが伝わる共感経路のデザインとマネジメントにつながる。
+            変革を志す社員と生活者の共感から小さな数値成果（クイックウィン）が生まれ、成果を見た経営陣や他の社員も加わって、社内外の思いを共有するコミュニティが熱源となる。そこからBtoCとBtoBの両方向へ広がり、思いが伝わる共感経路を数字で確かめながらデザイン・マネジメントする。
           </figcaption>
         </figure>
+        <TextLink href="/purpose/purpose">価値と数字が循環する、共感価値経営のかたちを見る</TextLink>
       </section>
 
       <div className="flex flex-col gap-6">
