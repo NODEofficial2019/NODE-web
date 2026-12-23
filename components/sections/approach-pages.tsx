@@ -1,77 +1,8 @@
-import { Fragment } from 'react'
-import { ArrowRight } from 'lucide-react'
 import { OpenCommunityContent, StrengthsContent } from '@/components/sections/approach-blocks'
 import { ProcessStepper } from '@/components/sections/process-stepper'
 import { RelatedCaseCards } from '@/components/sections/related-cases'
 import { ServiceSystem } from '@/components/sections/service-system'
-import { SubHeading, TextLink, NoOrphan, Phrases } from '@/components/site/ui-parts'
-import { serviceMenus } from '@/lib/content'
-
-const approachSteps = [
-  { label: '構想の具現化', body: 'リサーチで捉えた顧客・社員の機微から、方針と変革の構想を描く。' },
-  { label: 'クイックウィン', body: '小さく試し、数値成果として効果を実証する。' },
-  { label: '変革への伴走', body: '成果を起点に経営陣と全社を巻き込み、自走まで伴走する。' },
-]
-
-const researchRoles: Record<string, string> = {
-  '01': 'リサーチで捉えた顧客・社員の機微をもとに、どんな人に、どんな共感を、どんな数字で届けるかを定めます。',
-  '02': 'お客さまの情緒・機微から体験を設計し、プロトタイプと実証実験で数値成果につなげます。',
-  '03': '社員の思いや変革意欲を可視化し、やりがいと変革を推進するチームを育てます。',
-  '04': '生活者の共感を起点に、思いの近い企業と価値を持ち寄り、共感価値経済圏を広げます。',
-}
-
-export function ApproachIntro() {
-  return (
-    <>
-      <section aria-labelledby="approach-steps" className="flex flex-col gap-6">
-        <div id="approach-steps">
-          <SubHeading>ユーザーリサーチを起点にした3ステップ</SubHeading>
-        </div>
-        <ol className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-stretch">
-          <li className="flex flex-col justify-center gap-1 border-2 border-primary bg-background p-5">
-            <span className="text-xs font-bold text-muted-foreground">起点｜共感の源泉</span>
-            <span className="text-lg font-bold text-primary">ユーザーリサーチ</span>
-            <span className="text-sm leading-relaxed text-foreground/85">
-              <Phrases text="人の心の機微を捉える洞察" />
-            </span>
-          </li>
-          {approachSteps.map((step, i) => (
-            <Fragment key={step.label}>
-              <li aria-hidden="true" className="flex justify-center text-primary lg:items-center">
-                <ArrowRight className="size-5 rotate-90 lg:rotate-0" />
-              </li>
-              <li className={`flex flex-col gap-1 p-5 ${i === 1 ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                <span className={`text-xs font-bold ${i === 1 ? 'text-primary-foreground' : 'text-primary'}`}>{`STEP ${i + 1}`}</span>
-                <span className="text-lg font-bold">{step.label}</span>
-                <span className="phrase-break text-sm leading-relaxed">{step.body}</span>
-              </li>
-            </Fragment>
-          ))}
-        </ol>
-      </section>
-
-      <section aria-labelledby="approach-menus" className="flex flex-col gap-6">
-        <div id="approach-menus">
-          <SubHeading>ユーザーリサーチを起点に機能する、4つのサービスメニュー</SubHeading>
-        </div>
-        <ul className="grid gap-4 md:grid-cols-2">
-          {serviceMenus.map((menu) => (
-            <li key={menu.no} className="flex flex-col gap-3 border bg-background p-6">
-              <span className="text-xs font-bold text-primary">{`${menu.no}｜${menu.consult}`}</span>
-              <h3 className="text-lg leading-snug font-bold">
-                <Phrases text={menu.title} />
-              </h3>
-              <p className="border-t pt-3 text-sm leading-7 text-foreground/85">
-                <NoOrphan tail={4}>{researchRoles[menu.no]}</NoOrphan>
-              </p>
-            </li>
-          ))}
-        </ul>
-        <TextLink href="/approach/services">支援領域とメニューの詳細を見る</TextLink>
-      </section>
-    </>
-  )
-}
+import { SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
 
 export function ServicesPage() {
   return (
