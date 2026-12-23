@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 import { ContentBlock, SubHeading, NoOrphan, Phrases, TextLink } from '@/components/site/ui-parts'
 import { ValueNumberDiagram } from '@/components/sections/value-number-diagram'
@@ -125,10 +126,31 @@ export function PurposeContent() {
       <div className="flex flex-col gap-6">
         <SubHeading>価値と数字が循環する、共感価値経営のかたち</SubHeading>
         <p className="prose-width leading-8">
-          <NoOrphan>{'変革を志す一部の社員と、社会への貢献やより良い暮らしを求める生活者が共感し合い、まずは小さな「数値成果（経済価値）」を生み出す。その確かな成果が経営陣や他の社員を動かし、組織全体と社会へ循環が広がっていきます。'}</NoOrphan>
+          <NoOrphan>{'変革を志す社員と生活者は、いきなり共感し合うわけではありません。人が日常のどこに心を動かし、何に違和感や幸せを感じているのか。その情緒・機微を捉えるユーザーリサーチこそが、共感の源泉です。そこで同じ景色を共有した社員と生活者が、まずは小さな「数値成果（経済価値）」を生み出し、その確かな成果が経営陣や他の社員を動かして、組織全体と社会へ循環が広がっていきます。'}</NoOrphan>
         </p>
         <ValueNumberDiagram />
       </div>
+
+      <section
+        aria-labelledby="handoff-heading"
+        className="flex flex-col gap-6 bg-primary p-7 text-primary-foreground md:p-10 lg:flex-row lg:items-center lg:justify-between lg:gap-10"
+      >
+        <div className="flex flex-col gap-3">
+          <h3 id="handoff-heading" className="text-xl leading-snug font-bold text-balance md:text-2xl">
+            <Phrases text="だからNODEは、「ユーザーリサーチ」を起点に支援します。" />
+          </h3>
+          <p className="leading-8">
+            <NoOrphan>{'共感の源泉を見つけ、まずは小さな「数値成果（クイックウィン）」を生み、経営陣と全社を動かしていく。NODEがどのようにその変革を設計・伴走するのか、具体的なアプローチをご覧ください。'}</NoOrphan>
+          </p>
+        </div>
+        <Link
+          href="/approach"
+          className="group inline-flex w-fit shrink-0 items-center gap-2 bg-background px-6 py-3.5 text-sm font-bold text-primary transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+        >
+          NODEの支援アプローチ（Approach）を見る
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" aria-hidden="true" />
+        </Link>
+      </section>
 
       <div className="flex flex-col gap-6">
         <SubHeading>なぜ今、共感が経営の要になるのか</SubHeading>
