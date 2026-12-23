@@ -273,7 +273,7 @@ export function EmpathyEconomyContent() {
         <div id="mechanism-heading">
           <SubHeading>共感価値経済圏が広がる仕組み</SubHeading>
         </div>
-        <p className="prose-width leading-8">
+        <p className="leading-8">
           <NoOrphan>{'起点は、変革を志す一部の社員と、より良い暮らしや社会への貢献を求める生活者の共感です。そこから生まれた小さな数値成果（クイックウィン）が経営陣や他の社員を動かし、社内外にまたがる「思いを共有するコミュニティ」が熱源になります。その熱量と経済的な成果は、お客さまとの関係（BtoC）と取引先との関係（BtoB）の両方向へ広がっていきます。'}</NoOrphan>
         </p>
         <figure aria-labelledby="mechanism-caption" className="flex flex-col gap-4">
@@ -286,7 +286,6 @@ export function EmpathyEconomyContent() {
               <span className="leading-snug font-bold text-primary">
                 <Phrases text="変革を志す社員 × 生活者の共感" />
               </span>
-              <span className="bg-wll-accent/20 px-2 py-0.5 text-xs font-bold">数値成果＝クイックウィン</span>
             </li>
             <FlowArrow />
             <li className="flex flex-col items-center justify-center gap-2 bg-primary p-5 text-center text-primary-foreground">
