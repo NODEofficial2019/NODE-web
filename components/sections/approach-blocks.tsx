@@ -75,10 +75,7 @@ export function PurposeContent() {
         </p>
       </div>
 
-      <section aria-labelledby="walls-heading" className="flex flex-col gap-6">
-        <div id="walls-heading">
-          <SubHeading>根源的な問い ― 両極にある、2つの壁</SubHeading>
-        </div>
+      <section aria-label="経営における2つの壁" className="flex flex-col gap-6">
         <ul className="grid gap-4 md:grid-cols-2">
           {walls.map((w) => (
             <li

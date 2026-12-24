@@ -30,8 +30,9 @@ export default function Home() {
                 <span className="inline-block">どう両立するか。</span>
               </p>
               <p className="prose-width leading-8 text-pretty">
-                NODEは「共感価値経営」の伴走者です。
-経済価値と社会価値の両輪をマネジメントし、正解を納品するのではなく、クライアントが自走できる状態を共に創ります。
+                NODEは「共感価値経営」の伴走者です。 経済価値と社会価値の両輪をマネジメントし、
+                <br />
+                正解を納品するのではなく、クライアントが自走できる状態を共に創ります。
               </p>
             </div>
             <MoreButton href="/purpose/purpose">NODEについて詳しく</MoreButton>
