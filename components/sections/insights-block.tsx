@@ -10,8 +10,21 @@ const barlowCondensed = Barlow_Condensed({
   variable: '--font-barlow-condensed',
 })
 
-export function InsightsList({ limit, featured = false }: { limit?: number; featured?: boolean }) {
-  const items = limit ? insights.slice(0, limit) : insights
+export function InsightsList({
+  limit,
+  featured = false,
+  kinds,
+  excludeKinds,
+}: {
+  limit?: number
+  featured?: boolean
+  kinds?: string[]
+  excludeKinds?: string[]
+}) {
+  const filtered = insights.filter(
+    (item) => (!kinds || kinds.includes(item.kind)) && (!excludeKinds || !excludeKinds.includes(item.kind)),
+  )
+  const items = limit ? filtered.slice(0, limit) : filtered
   return (
     <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
       {items.map((item, i) => {
@@ -97,7 +110,9 @@ export function WellbeingLabSection() {
           {wellbeingLab.points.map((p) => (
             <li key={p.en} className="flex items-baseline gap-6 border-t border-wll-ink py-3">
               <span className="w-20 shrink-0 font-condensed text-base tracking-[0.15em] uppercase">{p.en}</span>
-              <span className="text-sm tracking-wider text-wll-sub">{p.ja}</span>
+              <span className="text-sm tracking-wider text-wll-sub">
+                <NoOrphan tail={4}>{p.ja}</NoOrphan>
+              </span>
             </li>
           ))}
         </ul>

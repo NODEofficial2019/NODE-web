@@ -5,6 +5,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { cases, domains, focusThemes, type CaseItem, type ThemeId } from '@/lib/content'
+import { OriginTag } from '@/components/sections/home-blocks'
 import { cn } from '@/lib/utils'
 
 function FilterRow<T extends string | number>({
@@ -74,6 +75,7 @@ export function CaseCard({ item }: { item: CaseItem }) {
         <div className="flex flex-col gap-3">
           <div className="flex flex-col gap-2">
             <p className="flex flex-wrap gap-2 text-xs">
+              <OriginTag origin={item.origin} />
               {item.themes.map((t) => (
                 <span key={t} className="bg-primary px-2 py-0.5 font-bold text-primary-foreground">
                   {focusThemes.find((f) => f.id === t)?.label}
@@ -97,7 +99,9 @@ export function CaseCard({ item }: { item: CaseItem }) {
           </div>
           <div className="flex flex-col gap-1.5 border-l-2 border-primary pl-4">
             <dt className="text-xs font-bold text-primary">創出した事業・サービス</dt>
-            <dd className="line-clamp-3 leading-7 font-bold">{item.created}</dd>
+            <dd className="line-clamp-3 leading-7 font-bold">
+              <NoOrphan tail={4}>{item.created}</NoOrphan>
+            </dd>
           </div>
         </dl>
 
@@ -146,7 +150,7 @@ export function CasesExplorer({
       {showFilter && (
         <div className="flex flex-col gap-4 bg-muted p-5 md:p-6">
           <FilterRow
-            label="共感のテーマ"
+            label="注力テーマ"
             options={focusThemes.map((t) => ({ value: t.id, label: t.label }))}
             value={theme}
             onChange={setTheme}

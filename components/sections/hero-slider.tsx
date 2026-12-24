@@ -21,7 +21,7 @@ export function HeroSlider() {
 
   return (
     <section aria-roledescription="carousel" aria-label="共感価値経営の実践事例" className="relative">
-      <div className="relative grid w-full overflow-hidden bg-hero">
+      <div className="relative grid w-full overflow-hidden bg-hero md:min-h-[calc(100vw*525/1440)]">
         {slides.map((c, i) => (
           <Link
             key={c.id}
@@ -29,14 +29,14 @@ export function HeroSlider() {
             aria-hidden={i !== index}
             tabIndex={i === index ? 0 : -1}
             className={cn(
-              'group col-start-1 row-start-1 grid transition-opacity duration-700 md:aspect-[1440/525] md:grid-cols-[1.35fr_1fr]',
+              'group col-start-1 row-start-1 grid min-w-0 transition-opacity duration-700 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]',
               i === index ? 'opacity-100' : 'pointer-events-none opacity-0',
             )}
           >
             <div className="relative aspect-[16/9] overflow-hidden md:aspect-auto">
               <img src={c.image || '/placeholder.svg'} alt="" className="absolute inset-0 size-full object-cover" />
             </div>
-            <div className="flex flex-col justify-center gap-4 px-6 py-8 text-hero-foreground md:gap-5 md:px-10 lg:px-14">
+            <div className="flex min-w-0 flex-col justify-center gap-4 px-6 py-8 text-hero-foreground md:gap-5 md:px-10 lg:px-14">
               <p className="text-xs font-bold tracking-widest opacity-80">{`CASE｜共感価値経営の実践`}</p>
               <div className="flex flex-col gap-2">
                 <p className="text-xs opacity-80 md:text-sm">{c.client}</p>

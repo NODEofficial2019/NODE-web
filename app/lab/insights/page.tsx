@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 export default function InsightsPage() {
   return (
     <SubpageShell section={section} current={child}>
-      <InsightsList featured />
+      <InsightsList featured excludeKinds={['対談']} />
       <WellbeingLabSection />
     </SubpageShell>
   )

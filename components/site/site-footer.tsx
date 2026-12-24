@@ -10,7 +10,7 @@ function CtaBand() {
     <section aria-label="お問い合わせ" className="mx-auto w-full max-w-5xl px-5 pb-16">
       <div className="flex flex-col items-center gap-5 bg-cta px-5 py-8 text-center text-cta-foreground">
         <p className="leading-relaxed font-bold text-pretty md:text-lg">
-          わが未知をゆく人と、ともにゆく。
+          わが未知をゆく人と、共にゆく。
           <br />
           経営・事業の変革について、まずは壁打ちからご相談ください。
         </p>
@@ -37,7 +37,7 @@ export function SiteFooter() {
         <nav aria-label="パンくずリスト" className="bg-muted">
           <ol className="mx-auto flex max-w-5xl flex-wrap items-center gap-2 px-5 py-4 text-xs">
             {trail.map((t, i) => (
-              <li key={`${t.href}-${t.label}`} className="flex items-center gap-2">
+              <li key={`${i}-${t.href}`} className="flex items-center gap-2">
                 {i > 0 && <ChevronRight className="size-3 text-muted-foreground" aria-hidden="true" />}
                 {i === trail.length - 1 ? (
                   <span aria-current="page">{t.label}</span>

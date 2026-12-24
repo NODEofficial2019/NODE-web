@@ -1,7 +1,7 @@
 export const mainNav = [
   { label: 'Purpose', sub: '共感価値経営について', href: '/purpose/purpose' },
   { label: 'Approach', sub: 'パーパスを事業成果へ', href: '/approach' },
-  { label: 'Lab', sub: 'Insights / Cases', href: '/lab' },
+  { label: 'Lab', sub: 'Cases / Insights / Dialogue', href: '/lab' },
   { label: 'Community', sub: 'ともにゆく仲間', href: '/community' },
 ]
 
@@ -16,33 +16,6 @@ export const pathSteps = [
   { step: 'STEP 2', verb: '理解する', desc: 'パーパスを事業成果に変える進め方', href: '/approach', label: 'Approach' },
   { step: 'STEP 3', verb: '確信する', desc: '経営の現場で成果を出した変革の実例', href: '/lab', label: 'Lab' },
   { step: 'STEP 4', verb: '関わる', desc: '組織を超えて、ともに挑む仲間たち', href: '/community', label: 'Community' },
-]
-
-// Set `image` to a file under /public (e.g. '/images/sanpo-yoshi.png') to replace the drawn diagram with a custom illustration.
-export const sanpoYoshiVisual = {
-  image: '',
-  alt: '共感価値経営の循環図。自社・社会が顧客に共感される価値と体験を届け、顧客の共感と推奨がパートナーの機会を広げ、パートナーとの共創が自社と社会に新しい価値をもたらす。三者が価値を循環させながら共に成長する様子。',
-}
-
-export const sanpoYoshiFlows = [
-  {
-    from: '自社・社会',
-    to: '顧客',
-    label: '共感される価値を届ける',
-    desc: '「誰かを幸せにしたい」という思いを込めた商品・サービスが、お客さまに共感される体験として届きます。',
-  },
-  {
-    from: '顧客',
-    to: 'パートナー',
-    label: '共感と推奨が広がる',
-    desc: 'お客さまの共感と推奨が、取引先や協業パートナーにとっての新しい需要と事業機会を広げます。',
-  },
-  {
-    from: 'パートナー',
-    to: '自社・社会',
-    label: '共創が新しい価値を生む',
-    desc: '組織や業界を越えた共創が、1社ではつくれない価値を生み、自社の成長と社会の豊かさへ還っていきます。',
-  },
 ]
 
 export const domains = [
@@ -85,58 +58,15 @@ export const focusThemes = [
     tag: 'ウェルビーイング',
   },
   {
-    id: 'cocreation',
-    label: '共創',
-    service: '共創による事業・サービス創造支援',
-    desc: '1社だけでは届けられない価値がある。企業・業界・組織の枠を越え、思いを共有する仲間とともに新しい価値をつくる。',
-    tag: '共創',
+    id: 'sustainability',
+    label: 'サステナビリティ',
+    service: 'サステナビリティ事業創造支援',
+    desc: '環境や社会のしくみを壊さず、人の幸せを持続的につくり続ける。その営みを、続けられる事業とサービスに変えていく。',
+    tag: 'サステナビリティ',
   },
 ] as const
 
 export type ThemeId = (typeof focusThemes)[number]['id']
-
-export const serviceMatrix: Record<number, Record<ThemeId, { text: string; caseIds: string[] }>> = {
-  1: {
-    wellbeing: {
-      text: 'ウェルビーイング調査や深層インタビューで、生活者の「幸せの実感」を捉え、新しい事業機会を見つける',
-      caseIds: ['sumitomo'],
-    },
-    cocreation: {
-      text: '複数企業の購買・クチコミ・感性のデータを掛け合わせ、市場の兆しを共同で読み解く',
-      caseIds: ['istyle'],
-    },
-  },
-  2: {
-    wellbeing: {
-      text: '健康増進や心の豊かさを、続けたくなる体験と、事業として成り立つ収益モデルとして設計する',
-      caseIds: ['sumitomo', 'tokyu'],
-    },
-    cocreation: {
-      text: '思いの近い企業どうしが顧客体験とデータを持ち寄り、1社では届けられない価値をつくる（コマーケティング）',
-      caseIds: ['istyle'],
-    },
-  },
-  3: {
-    wellbeing: {
-      text: 'お客さまと社員のウェルビーイング実感を、売上・利益と並べて測れる経営指標に落とし込む',
-      caseIds: ['tokyu'],
-    },
-    cocreation: {
-      text: '共創先との協業の成果を共通のものさしで測り、継続投資の判断につなげる',
-      caseIds: ['jt'],
-    },
-  },
-  4: {
-    wellbeing: {
-      text: '社員の働きがいとお客さまの感動体験が響き合う現場を、改善サイクルの中で育てる',
-      caseIds: ['tokyu'],
-    },
-    cocreation: {
-      text: '部門や企業を越えた横断チームを立ち上げ、自分たちで回せるようになるまで伴走する',
-      caseIds: ['jt', 'istyle'],
-    },
-  },
-}
 
 export type KpiValueId = 'economic' | 'customer' | 'employee'
 
@@ -259,6 +189,63 @@ export const kpiValues = [
   },
 ]
 
+export type ServiceItem = { name: string; detail?: string }
+
+export const serviceMenus: {
+  no: string
+  title: string
+  consult: string
+  role: string
+  question?: string
+  items: ServiceItem[]
+}[] = [
+  {
+    no: '01',
+    title: '共感価値経営 方針立案ディスカッション',
+    consult: '全支援の軸',
+    role: '中心にある方針',
+    question: 'CSVを数値化し、業績と共感のファンコミュニティの拡大へ',
+    items: [
+      { name: 'ユーザーの感情を紐解くユーザーリサーチ' },
+      { name: 'パーパス・ブランドディスカッション' },
+      { name: 'KGI・KPI立案支援' },
+    ],
+  },
+  {
+    no: '02',
+    title: '顧客・価値づくり支援',
+    consult: 'CXコンサル',
+    role: 'お客さまとともに',
+    items: [
+      { name: 'CXデザイン', detail: '啓発・習慣化・ロイヤル化' },
+      { name: 'プロトタイプ開発・検証', detail: '施策・サービス・コミュニティ' },
+      { name: '実証実験伴走支援', detail: '伴走・データPDCA支援' },
+    ],
+  },
+  {
+    no: '03',
+    title: '従業員・組織づくり支援',
+    consult: 'EXコンサル',
+    role: '社員とともに',
+    items: [
+      { name: 'EXリサーチ', detail: 'eNPS・変革意欲' },
+      { name: '人材育成・パーパス浸透', detail: '研修・ワークショップ・コーチング' },
+      { name: 'CX組織・変革推進チーム立ち上げ', detail: '立ち上げ伴走・協働チーム化・PBL' },
+    ],
+  },
+  {
+    no: '04',
+    title: '共創・仲間づくり支援',
+    consult: 'コマーケティング・コンサル',
+    role: 'パートナーとともに',
+    items: [
+      { name: 'リテール・メーカーのコマーケティング支援' },
+      { name: '異業種共創・共感価値経済圏の拡大支援' },
+      { name: 'BtoBtoC・共感価値経済圏の拡大支援' },
+    ],
+  },
+]
+
 export const processStages = [
   { id: 'vision', label: '構想', en: 'Vision' },
   { id: 'proof', label: '実証', en: 'Proof' },
@@ -271,7 +258,6 @@ export const processPhases: {
   node: string
   client: string
   topics?: string[]
-  trial?: string
 }[] = [
   {
     stage: 'vision',
@@ -284,14 +270,12 @@ export const processPhases: {
       '社会価値への投資を、どう成果として測り説明するか',
       '社内の誰を、どう巻き込むべきか',
     ],
-    trial: '経営課題・仮説ディスカッション／経営層向け勉強会',
   },
   {
     stage: 'vision',
     title: '現状把握・ユーザーリサーチ',
     node: '経営層・社員・お客さまの声を聞き、共感が生まれている所と止まっている所を可視化',
     client: '経営と現場が、同じ事実をもとに課題を語れている',
-    trial: '2週間クイック顧客理解調査',
   },
   {
     stage: 'vision',
@@ -304,7 +288,6 @@ export const processPhases: {
     title: 'プロトタイピング',
     node: '新しい体験や業務を、AIも使ってすばやく試作し、お客さまと社員の反応で磨き込む',
     client: '仮説を自分たちで立て、反応から学ぶ進め方を体感している',
-    trial: '3週間クイックプロトタイプ開発＆検証',
   },
   {
     stage: 'proof',
@@ -321,14 +304,31 @@ export const processPhases: {
   {
     stage: 'implement',
     title: '自走化・継続改善',
-    node: '改善サイクルの業務設計と、実践を通じた人材育成（PBL・OJT）で、自分たちで回せる状態をつくる',
+    node: '改善サイクルの業務設計と実践を通じて、クライアント社内で回せる状態をつくる',
     client: '生まれた価値を確かめながら、自分たちで改善を回し続けている',
-    trial: '4週間クイックPBL（課題解決型の研修）',
   },
 ]
 
+export const caseOrigins = {
+  economic: {
+    label: '経済起点',
+    title: '事業起点アプローチ',
+    balance: '経済価値 ＞ 社会価値',
+    desc: '既存の事業に、社会価値を組み込んでいく。',
+  },
+  social: {
+    label: '社会起点',
+    title: '社会起点アプローチ',
+    balance: '経済価値 ＜ 社会価値',
+    desc: '社会活動を、持続できる収益モデルへ変えていく。',
+  },
+} as const
+
+export type CaseOrigin = keyof typeof caseOrigins
+
 export type CaseItem = {
   id: string
+  origin: CaseOrigin
   client: string
   title: string
   image: string
@@ -349,11 +349,12 @@ export type CaseItem = {
 export const cases: CaseItem[] = [
   {
     id: 'sumitomo',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/05/',
     client: '住友生命保険相互会社',
     title: '保険を「健康に寄り添い続ける存在」へ。信頼から生まれた、新しい顧客体験',
     image: '/images/4498_image.jpeg',
-    themes: ['wellbeing'],
+    themes: ['wellbeing', 'sustainability'],
     domains: [1, 2],
     summary:
       '健康増進型保険「Vitality」を、お客さまの健康に人として寄り添い続けるサービスへ。社員とお客さまの信頼関係を起点に、新しいカスタマーサクセスのかたちを共創しました。',
@@ -377,6 +378,7 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'tokyu',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/07/',
     client: '東急リゾーツ＆ステイ株式会社',
     title: '満足の先の「感動」を、会員とスタッフがともに創るリゾート体験へ',
@@ -404,11 +406,12 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'jt',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/04/',
     client: '日本たばこ産業株式会社',
     title: '顧客と事業部、経営を一つの顧客像でつなぐ「共創のハブ」を社内に生み出す',
     image: '/images/2514_image.jpeg',
-    themes: ['cocreation'],
+    themes: ['sustainability'],
     domains: [3, 4],
     summary:
       '部門を越えて顧客への共感を共有し、事業部と経営がともに意思決定できる組織へ。社内のキーパーソンとともに、新しいチームを立ち上げました。',
@@ -429,11 +432,12 @@ export const cases: CaseItem[] = [
   },
   {
     id: 'istyle',
+    origin: 'economic',
     sourceUrl: 'https://node-labo.com/works/08/',
     client: 'アイスタイル×NODE',
     title: '生活者とブランドが共感でつながる、共創マーケティングの新会社を立ち上げる',
     image: '/images/6779_image.jpeg',
-    themes: ['cocreation'],
+    themes: ['wellbeing', 'sustainability'],
     domains: [1, 2, 4],
     summary:
       '生活者の思いや感性をブランドが受け止め、ともに商品や体験を磨いていく。その共創を事業にするため、アイスタイルとNODEで新会社を共同設立しました。',
@@ -454,7 +458,7 @@ export const cases: CaseItem[] = [
   },
 ]
 
-export const insightThemes = ['共感価値経済圏', 'ウェルビーイング', '心の動きの研究', '共創・コマーケティング'] as const
+export const insightThemes = ['ウェルビーイング', 'サステナビリティ', 'ウェルビーイング × サステナビリティ'] as const
 
 export const insights: {
   kind: string
@@ -467,7 +471,7 @@ export const insights: {
 }[] = [
   {
     kind: '調査レポート',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/',
     title: '生活者の「心の動き」から読む、次の市場の兆し',
     summary:
@@ -476,7 +480,7 @@ export const insights: {
   },
   {
     kind: 'コラム',
-    theme: '共創・コマーケティング',
+    theme: 'ウェルビーイング × サステナビリティ',
     url: 'https://node-labo.com/column/19/',
     title: '“Co-Marketing”という新しい打ち手 ― 単体CXの限界を超える',
     summary: '1社だけの顧客体験改善には限界がある。思いの近い企業どうしが体験を持ち寄る、共感価値経済圏の広げ方を考えます。',
@@ -485,7 +489,7 @@ export const insights: {
   },
   {
     kind: '視察レポート',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/18/',
     title: '熱を生む国の“お店”から考える、これからの買い物体験 ― 韓国視察現地レポート',
     summary: '人が集まり、熱が生まれる売り場には何があるのか。現地の店舗から、共感が購買につながる体験の条件を探ります。',
@@ -494,7 +498,7 @@ export const insights: {
   },
   {
     kind: 'コラム',
-    theme: '心の動きの研究',
+    theme: 'ウェルビーイング',
     url: 'https://node-labo.com/column/14/',
     title: 'AI時代に効果的なUX設計の3ステップ ― ユーザニーズを外さない秘訣',
     summary: '合理性がコモディティ化するAI時代に、言葉にならない顧客の本音をどう捉え、体験の設計に活かすか。',
@@ -503,7 +507,7 @@ export const insights: {
   },
   {
     kind: '対談',
-    theme: '共感価値経済圏',
+    theme: 'サステナビリティ',
     url: 'https://node-labo.com/column/13/',
     title: 'サステナビリティをどうマネタイズするのか ― 金 均 × 菱木信介',
     summary: '社会価値と経済価値は、どうすれば両立できるのか。サステナビリティを事業の成果につなげる道筋を語り合います。',
@@ -663,7 +667,7 @@ export const nodeGroups: {
   {
     id: 'consultants',
     side: 'core',
-    title: 'NODEメンバー',
+    title: 'コンサルタント',
     short: 'メンバー',
     desc: '経営と現場の間に立ち、クライアントの社員とともに汗をかきながら、共感価値経営への変革を成果まで運びます。',
     members: [
@@ -728,7 +732,7 @@ export const nodeGroups: {
     id: 'social-entrepreneurs',
     side: 'social',
     title: '社会起業家ネットワーク',
-    short: 'Well-living Lab',
+    short: 'Well-living Lab（社会起業家ネットワーク）',
     desc: '社会課題に向き合う起業家・実践者・研究者が集まるコミュニティの場です。ここで生まれる問いと知見が、NODEの支援の源泉になります。',
     members: [],
   },

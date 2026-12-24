@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   internStories,
   membersSourceUrl,
@@ -8,7 +8,7 @@ import {
   type NodeSide,
 } from '@/lib/content'
 import { WellbeingLabSection } from '@/components/sections/insights-block'
-import { MoreButton, SubHeading, TextLink, NoOrphan } from '@/components/site/ui-parts'
+import { MoreButton, SubHeading, TextLink, NoOrphan, Phrases } from '@/components/site/ui-parts'
 import { cn } from '@/lib/utils'
 
 const sideTone: Record<Exclude<NodeSide, 'core'>, { chip: string; text: string }> = {
@@ -23,7 +23,9 @@ function SideColumn({ side }: { side: 'economic' | 'social' }) {
   return (
     <div className={cn('flex flex-col gap-3', side === 'economic' ? 'md:items-end md:text-right' : 'md:items-start')}>
       <span className={cn('w-fit px-2 py-0.5 text-xs font-bold', sideTone[side].chip)}>{`${meta.en}｜${meta.role}`}</span>
-      <p className="text-lg font-bold">{meta.label}</p>
+      <p className="text-lg font-bold">
+        <Phrases text={meta.label} />
+      </p>
       <ul className="flex w-full flex-col gap-2">
         {groups.map((g) => (
           <li key={g.id}>
@@ -75,15 +77,17 @@ export function NodeDiagram() {
             <SideColumn side="social" />
           </div>
         </div>
-        <div className="flex flex-col items-center gap-1 border-t border-border pt-6 text-center">
+        <div aria-hidden="true" className="flex justify-center text-primary">
+          <ArrowDown className="size-5" />
+        </div>
+        <div className="flex flex-col items-center gap-2 border-2 border-secondary bg-background px-5 py-5 text-center">
           <span className="text-xs font-bold tracking-widest text-muted-foreground">BUSINESS MARKET</span>
-          <p className="text-sm leading-relaxed text-pretty">
-            クライアント企業 ― このつながり全体で、NODEとともに事業の成功と社会の豊かさを目指します
-          </p>
+          <p className="text-lg font-bold">クライアント企業</p>
+          <p className="text-sm leading-relaxed text-pretty">このつながり全体で、事業の成功と社会の豊かさを目指します。</p>
         </div>
       </div>
       <figcaption className="text-sm leading-relaxed text-pretty">
-        中心にいるのは、実践の場を運営する社員＝コアノード。その周りを、経済価値の側から事業成果づくりを支える仲間と、社会価値の側から人の幸せにつながる価値づくりを支える仲間＝オープンノードが取り巻き、組織の枠を越えて一つの共感価値経済圏をつくっています。
+        中心にいるのは、実践の場を運営するCore NODE。左側に経済価値を支える仲間（顧問・客員、共創パートナー企業）、右側に社会価値を支える仲間（Well-living Lab、インターン・学生）が集まり、組織の枠を越えてクライアント企業の事業を支えています。
       </figcaption>
     </figure>
   )
@@ -146,7 +150,9 @@ function CoreMemberGrid({ members }: { members: NodeMember[] }) {
             <div className="flex flex-col gap-1">
               {m.quote && <InterviewQuote linked={!!m.interview}>{m.quote}</InterviewQuote>}
               <p className="text-sm font-bold">{m.name}</p>
-              <p className="text-sm leading-7"><NoOrphan>{m.role}</NoOrphan></p>
+              <p className="text-sm leading-7">
+                <Phrases text={m.role} />
+              </p>
             </div>
           </InterviewCard>
         </li>
@@ -161,7 +167,9 @@ function MemberList({ members }: { members: NodeMember[] }) {
       {members.map((m) => (
         <li key={m.name} className="flex flex-col gap-1 border-b py-4 sm:flex-row sm:gap-8">
           <span className="shrink-0 font-bold sm:w-72">{m.name}</span>
-          <span className="text-sm leading-relaxed text-muted-foreground"><NoOrphan>{m.role}</NoOrphan></span>
+          <span className="text-sm leading-relaxed text-muted-foreground">
+            <Phrases text={m.role} />
+          </span>
         </li>
       ))}
     </ul>
@@ -242,7 +250,7 @@ export function CommunityContent() {
           <SubHeading>全体像 ― 共感価値経済圏をつくるための組織体制</SubHeading>
         </div>
         <p className="prose-width leading-8">
-          <NoOrphan>{'「わが未知をゆく人と、ともにゆく」。NODEは、共感価値経営を一緒に創る仲間が集う場です。社員だけで完結せず、経営者・実務家、パートナー企業、社会起業家、次の世代を担う学生まで、立場や組織を越えた仲間が、それぞれの役割で経済価値と社会価値の両立を支えています。'}</NoOrphan>
+          <NoOrphan>{'NODEは、社員だけで完結しないOpen Community Firmです。Core NODEを中心に、経済価値を支える仲間と社会価値を支える仲間が、それぞれの役割でクライアント企業の事業を支えています。'}</NoOrphan>
         </p>
         <NodeDiagram />
         <div className="flex flex-wrap gap-x-8 gap-y-2">
